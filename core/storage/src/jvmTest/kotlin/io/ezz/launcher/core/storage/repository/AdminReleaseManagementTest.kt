@@ -3,8 +3,6 @@ package io.ezz.launcher.core.storage.repository
 import io.ezz.launcher.core.storage.github.GitHubAssetDto
 import io.ezz.launcher.core.storage.github.GitHubReleaseDto
 import io.ezz.launcher.core.storage.github.GitHubReleaseService
-import io.ezz.launcher.core.storage.supabase.SupabaseClient
-import io.ezz.launcher.core.storage.supabase.SupabaseConfig
 import io.ktor.client.HttpClient
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -18,8 +16,7 @@ class AdminReleaseManagementTest {
 
     @Test
     fun testSemanticVersionComparison() {
-        val mockClient = SupabaseClient(SupabaseConfig(), HttpClient())
-        val repo = SupabaseLauncherReleaseRepository(mockClient)
+        val repo = GitHubLauncherReleaseRepository(HttpClient())
 
         // Basic version increments
         assertTrue("1.0.1 should be newer than 1.0.0", repo.isNewerVersion("1.0.1", "1.0.0"))

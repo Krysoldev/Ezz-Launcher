@@ -98,10 +98,7 @@ fun HomeScreen(
     val selectedAccount by viewModel.accountRepository.selectedAccount.collectAsState()
     val processState by viewModel.processState.collectAsState()
     val updateCheckResult by viewModel.updateCheckResult.collectAsState()
-    val isMaintenanceMode by viewModel.isMaintenanceMode.collectAsState()
-    val maintenanceMessage by viewModel.maintenanceMessage.collectAsState()
     val runningSessions by viewModel.runningSessions.collectAsState()
-    val announcements by viewModel.announcements.collectAsState()
 
     val selectedStartedAt = selectedInstance?.let { runningSessions[it.id]?.startedAt }
     val launchProgress by viewModel.launchProgressState.collectAsState()
@@ -127,29 +124,6 @@ fun HomeScreen(
                 .padding(horizontal = 24.dp, vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Maintenance Notification (if active)
-            if (isMaintenanceMode) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF1C1012))
-                        .border(1.dp, Color(0xFFEF4444).copy(alpha = 0.4f), RoundedCornerShape(8.dp))
-                        .padding(horizontal = 14.dp, vertical = 10.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Color(0xFFEF4444)))
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "MAINTENANCE ACTIVE: $maintenanceMessage",
-                            color = Color(0xFFFCA5A5),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
-
             // User Update Notification Card (if update available)
             if (updateCheckResult?.hasUpdate == true && updateCheckResult?.latestRelease != null && !isUpdateDismissedForSession) {
                 val latest = updateCheckResult!!.latestRelease!!
@@ -284,14 +258,6 @@ fun HomeScreen(
                     viewModel.navigateTo(screen)
                 }
             )
-
-            // 4. Latest News & Announcements (if any)
-            if (announcements.isNotEmpty()) {
-                AnnouncementsSection(
-                    announcements = announcements,
-                    onOpenUrl = { url -> viewModel.platformBridge.openUrl(url) }
-                )
-            }
         }
 
         // Modal: Update Details & What's New
@@ -1098,71 +1064,5 @@ private fun TargetPillBadge(text: String) {
             maxLines = 1,
             softWrap = false
         )
-    }
-}
-
-/**
- * 3. Announcements Section
- */
-@Composable
-private fun AnnouncementsSection(
-    announcements: List<io.ezz.launcher.core.storage.supabase.SupabaseAnnouncementDto>,
-    onOpenUrl: (String) -> Unit
-) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Text(
-            text = "LATEST ANNOUNCEMENTS",
-            color = Color(0xFF64748B),
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.8.sp
-        )
-
-        announcements.take(2).forEach { item ->
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
-                    .padding(14.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Campaign,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Column {
-                            Text(
-                                text = item.title,
-                                color = Color.White,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                            if (item.message.isNotBlank()) {
-                                Text(
-                                    text = item.message,
-                                    color = Color(0xFF94A3B8),
-                                    fontSize = 11.sp
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
     }
 }

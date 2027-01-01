@@ -33,10 +33,10 @@ class ModBytecodeValidatorTest {
     @Test
     fun testValidateIncompatibleJar() {
         val jarBytes = createFakeJar(classMajorVersion = 70) // Java 26 class
-        val result = ModBytecodeValidator.validateJarBytes("ezz-skin-mod-1.21.jar", jarBytes, javaMajorVersion = 21)
+        val result = ModBytecodeValidator.validateJarBytes("test-incompatible-mod.jar", jarBytes, javaMajorVersion = 21)
         assertTrue(result is ModCompatibilityResult.Incompatible)
         val incompatible = result as ModCompatibilityResult.Incompatible
-        assertEquals("ezz-skin-mod-1.21.jar", incompatible.modName)
+        assertEquals("test-incompatible-mod.jar", incompatible.modName)
         assertEquals(70, incompatible.maxMajorVersionFound)
         assertEquals(26, incompatible.requiredJavaVersion)
         assertEquals(21, incompatible.currentJavaVersion)

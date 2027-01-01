@@ -290,10 +290,6 @@ class LocalInstanceManager(
     }
 
     suspend fun deleteMod(instanceId: String, fileName: String): Boolean = withContext(dispatcher) {
-        if (fileName.startsWith("ezz-skin-mod", ignoreCase = true) || fileName.contains("ezzskin", ignoreCase = true)) {
-            println("[LocalInstanceManager] Prevented delete of protected system mod: $fileName")
-            return@withContext false
-        }
         val modsDir = File(getGameDir(instanceId), "mods")
         val file = File(modsDir, fileName)
         if (file.exists()) file.delete() else false

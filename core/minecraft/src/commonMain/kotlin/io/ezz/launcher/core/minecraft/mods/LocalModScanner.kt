@@ -78,10 +78,6 @@ class LocalModScanner(
     }
 
     suspend fun deleteMod(instanceId: String, fileName: String): Boolean = withContext(dispatcher) {
-        if (fileName.startsWith("ezz-skin-mod", ignoreCase = true) || fileName.contains("ezzskin", ignoreCase = true)) {
-            println("[LocalModScanner] Prevented deletion of protected launcher-integrated mod: $fileName")
-            return@withContext false
-        }
         val modsDir = pathProvider.getInstanceDirectory(instanceId).resolve(".minecraft").resolve("mods").toFile()
         val file = File(modsDir, fileName)
         if (file.exists()) {

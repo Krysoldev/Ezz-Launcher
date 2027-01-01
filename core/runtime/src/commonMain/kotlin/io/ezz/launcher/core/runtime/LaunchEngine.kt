@@ -484,16 +484,6 @@ class LaunchEngine(
                     activeVaultSkinModel = activeSkin.modelType.name
                 }
 
-                // Prepare Fabric client skin mod and per-account config
-                io.ezz.launcher.core.minecraft.mod.FabricSkinModManager.prepareInstanceSkinMod(
-                    instance = instance,
-                    account = validAccount,
-                    skin = activeSkin,
-                    skinBytes = skinBytes,
-                    pathProvider = pathProvider,
-                    fileSystem = fileSystem
-                )
-
                 // Sync deterministic profile-keyed skin cache for offline operation
                 io.ezz.launcher.core.runtime.skin.OfflineSkinManager.syncOfflineSkin(
                     instance = instance,
@@ -504,7 +494,7 @@ class LaunchEngine(
                     fileSystem = fileSystem
                 )
             } catch (e: Exception) {
-                println("[LaunchEngine] Notice during skin mod preparation: ${e.message}")
+                println("[LaunchEngine] Notice during skin cache preparation: ${e.message}")
             }
 
             var effectiveJavaRuntime = javaRuntime
@@ -544,13 +534,6 @@ class LaunchEngine(
                         javaMajorVersion = effectiveJavaRuntime.majorVersion
                     )
                     if (compatCheck is io.ezz.launcher.core.minecraft.mod.ModCompatibilityResult.Incompatible) {
-                        if (modJar.name.startsWith("ezz-skin-mod", ignoreCase = true) || modJar.name.contains("ezzskin", ignoreCase = true)) {
-                            emit(LaunchEvent.LogReceived("[EZZ SKIN NOTICE] Ezz Skin is unavailable for Java ${effectiveJavaRuntime.majorVersion} (requires Java ${compatCheck.requiredJavaVersion}+). Disabling Ezz Skin for this session to ensure safe launch.", isError = false))
-                            val disabledTarget = File(modJar.parentFile, "${modJar.name}.disabled")
-                            modJar.renameTo(disabledTarget)
-                            continue
-                        }
-
                         val errMsg = compatCheck.errorMessage
                         emit(LaunchEvent.LogReceived(errMsg, isError = true))
                         emit(LaunchEvent.StateChanged(ProcessState.Failed(LaunchError.ExecutionFailed(errMsg))))

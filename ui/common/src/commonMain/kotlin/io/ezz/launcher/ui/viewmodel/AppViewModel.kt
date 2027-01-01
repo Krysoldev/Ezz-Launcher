@@ -22,24 +22,11 @@ import io.ezz.launcher.core.runtime.LaunchEvent
 import io.ezz.launcher.core.runtime.detector.JavaRuntimeDetector
 import io.ezz.launcher.core.storage.path.PathProvider
 import io.ezz.launcher.core.storage.repository.AccountRepository
-import io.ezz.launcher.core.storage.repository.AnnouncementRepository
-import io.ezz.launcher.core.storage.repository.EzzProfile
-import io.ezz.launcher.core.storage.repository.FabricVersionRepository
-import io.ezz.launcher.core.storage.repository.FeatureFlagRepository
 import io.ezz.launcher.core.storage.repository.InstanceRepository
-import io.ezz.launcher.core.storage.repository.LauncherConfigRepository
+import io.ezz.launcher.core.storage.repository.LauncherReleaseDto
 import io.ezz.launcher.core.storage.repository.LauncherReleaseRepository
-import io.ezz.launcher.core.storage.repository.MinecraftVersionRepository
-import io.ezz.launcher.core.storage.repository.ModRepository
-import io.ezz.launcher.core.storage.repository.OptiFineVersionRepository
-import io.ezz.launcher.core.storage.repository.ProfileRepository
 import io.ezz.launcher.core.storage.repository.SettingsRepository
 import io.ezz.launcher.core.storage.repository.UpdateCheckResult
-import io.ezz.launcher.core.storage.supabase.SupabaseAnnouncementDto
-import io.ezz.launcher.core.storage.supabase.SupabaseLauncherReleaseDto
-import io.ezz.launcher.core.storage.supabase.SupabaseFeatureFlagDto
-import io.ezz.launcher.core.storage.supabase.SupabaseLauncherConfigDto
-import io.ezz.launcher.core.storage.supabase.SupabaseClient
 import io.ezz.launcher.core.auth.admin.AdminAuthorizationService
 import io.ezz.launcher.core.auth.admin.AdminStatus
 import io.ezz.launcher.core.storage.github.GitHubReleaseService
@@ -157,11 +144,6 @@ enum class NavigationScreen {
 
 data class AdminDashboardStats(
     val totalReleases: Int = 0,
-    val activeAnnouncements: Int = 0,
-    val totalFeatureFlags: Int = 0,
-    val enabledFeatureFlags: Int = 0,
-    val isMaintenanceMode: Boolean = false,
-    val maintenanceMessage: String = "",
     val adminUsername: String = "KrysolDev",
     val adminUuid: String = "ad17221c-781d-4ec5-aca6-f5069fbced7b",
     val verifiedAt: Long = System.currentTimeMillis()
@@ -209,7 +191,6 @@ sealed class ReleasePublishStep {
         val currentFileIndex: Int = 1,
         val totalFiles: Int = 1
     ) : ReleasePublishStep()
-    data class SyncingSupabase(val version: String = "") : ReleasePublishStep()
     data class Success(val releaseUrl: String, val version: String = "") : ReleasePublishStep()
     data class PartialSuccess(val message: String, val existingRelease: io.ezz.launcher.core.storage.github.GitHubReleaseDto? = null) : ReleasePublishStep()
     data class Failed(val error: String, val stateBeforeFailure: String = "") : ReleasePublishStep()
@@ -224,16 +205,7 @@ class AppViewModel(
     val authManager: AuthManager,
     val launchEngine: LaunchEngine,
     val pathProvider: PathProvider,
-    val supabaseClient: SupabaseClient? = null,
-    val profileRepository: ProfileRepository? = null,
-    val modRepository: ModRepository? = null,
     val releaseRepository: LauncherReleaseRepository? = null,
-    val minecraftVersionRepository: MinecraftVersionRepository? = null,
-    val fabricVersionRepository: FabricVersionRepository? = null,
-    val optifineVersionRepository: OptiFineVersionRepository? = null,
-    val announcementRepository: AnnouncementRepository? = null,
-    val launcherConfigRepository: LauncherConfigRepository? = null,
-    val featureFlagRepository: FeatureFlagRepository? = null,
     val localModScanner: io.ezz.launcher.core.minecraft.mods.LocalModScanner? = null,
     val skinManager: io.ezz.launcher.core.minecraft.skin.MinecraftSkinManager? = null,
     val processSessionTracker: io.ezz.launcher.core.runtime.process.ProcessSessionTracker? = null,
@@ -358,23 +330,6 @@ class AppViewModel(
         }
     }
 
-    private val _isSupabaseConnected = MutableStateFlow<Boolean?>(null)
-    val isSupabaseConnected: StateFlow<Boolean?> = _isSupabaseConnected.asStateFlow()
-
-    val isTestingSupabaseConnection = MutableStateFlow(false)
-    val supabaseStatusMessage = MutableStateFlow<String?>(null)
-
-    val currentProfile: StateFlow<EzzProfile?> = profileRepository?.currentProfile ?: MutableStateFlow(null)
-
-    // Public Supabase Data Flows
-    val announcements: StateFlow<List<SupabaseAnnouncementDto>> = announcementRepository?.announcements ?: MutableStateFlow(emptyList())
-    
-    private val _isMaintenanceMode = MutableStateFlow(false)
-    val isMaintenanceMode: StateFlow<Boolean> = _isMaintenanceMode.asStateFlow()
-
-    private val _maintenanceMessage = MutableStateFlow("")
-    val maintenanceMessage: StateFlow<String> = _maintenanceMessage.asStateFlow()
-
     private val _updateCheckResult = MutableStateFlow<UpdateCheckResult?>(null)
     val updateCheckResult: StateFlow<UpdateCheckResult?> = _updateCheckResult.asStateFlow()
 
@@ -394,18 +349,9 @@ class AppViewModel(
     private val _releasePublishStep = MutableStateFlow<ReleasePublishStep>(ReleasePublishStep.Idle)
     val releasePublishStep: StateFlow<ReleasePublishStep> = _releasePublishStep.asStateFlow()
 
-    // Full Admin Manager Dashboard Flows
-    private val _adminReleases = MutableStateFlow<List<SupabaseLauncherReleaseDto>>(emptyList())
-    val adminReleases: StateFlow<List<SupabaseLauncherReleaseDto>> = _adminReleases.asStateFlow()
-
-    private val _adminAnnouncements = MutableStateFlow<List<SupabaseAnnouncementDto>>(emptyList())
-    val adminAnnouncements: StateFlow<List<SupabaseAnnouncementDto>> = _adminAnnouncements.asStateFlow()
-
-    private val _adminFeatureFlags = MutableStateFlow<List<SupabaseFeatureFlagDto>>(emptyList())
-    val adminFeatureFlags: StateFlow<List<SupabaseFeatureFlagDto>> = _adminFeatureFlags.asStateFlow()
-
-    private val _adminLauncherConfigs = MutableStateFlow<List<SupabaseLauncherConfigDto>>(emptyList())
-    val adminLauncherConfigs: StateFlow<List<SupabaseLauncherConfigDto>> = _adminLauncherConfigs.asStateFlow()
+    // Admin Manager Dashboard Flows (GitHub Releases)
+    private val _adminReleases = MutableStateFlow<List<LauncherReleaseDto>>(emptyList())
+    val adminReleases: StateFlow<List<LauncherReleaseDto>> = _adminReleases.asStateFlow()
 
     private val _adminDashboardStats = MutableStateFlow(AdminDashboardStats())
     val adminDashboardStats: StateFlow<AdminDashboardStats> = _adminDashboardStats.asStateFlow()
@@ -430,8 +376,6 @@ class AppViewModel(
 
     private val _isApplyingUpdate = MutableStateFlow(false)
     val isApplyingUpdate: StateFlow<Boolean> = _isApplyingUpdate.asStateFlow()
-
-    val featureFlags: StateFlow<Map<String, Boolean>> = featureFlagRepository?.flags ?: MutableStateFlow(emptyMap())
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
@@ -720,17 +664,13 @@ class AppViewModel(
 
         scope.launch(Dispatchers.IO) {
             try {
-                supabaseClient?.let {
-                    _isSupabaseConnected.value = it.checkConnection()
-                }
-                profileRepository?.loadProfile()
                 refreshAvailableVersions()
                 refreshJavaRuntimes()
                 _detectedGpus.value = io.ezz.launcher.core.runtime.detector.GpuDetector.detectGpus()
                 _systemMemoryInfo.value = io.ezz.launcher.core.runtime.detector.JavaRuntimeDetector.getSystemMemoryInfo()
 
-                // Load Public Supabase Tables
-                loadPublicData()
+                // Check GitHub Releases for updates
+                checkForUpdates()
             } catch (e: Throwable) {
                 _errorMessage.value = "Background service note: ${e.message}"
             }
@@ -995,10 +935,6 @@ class AppViewModel(
     }
 
     fun deleteMod(instanceId: String, fileName: String) {
-        if (fileName.startsWith("ezz-skin-mod", ignoreCase = true) || fileName.contains("ezzskin", ignoreCase = true)) {
-            println("[AppViewModel] Cannot delete protected Ezz Skin Mod: $fileName")
-            return
-        }
         scope.launch {
             try {
                 localModScanner?.deleteMod(instanceId, fileName)
@@ -1161,78 +1097,6 @@ class AppViewModel(
                 versionManifestError.value = e.message ?: "Unable to load Minecraft versions"
             } finally {
                 isVersionManifestLoading.value = false
-            }
-        }
-    }
-
-    fun updateSupabaseCredentials(url: String, anonKey: String) {
-        scope.launch {
-            try {
-                isTestingSupabaseConnection.value = true
-                supabaseStatusMessage.value = "Connecting to Supabase..."
-                val newConfig = io.ezz.launcher.core.storage.supabase.SupabaseConfig(
-                    supabaseUrl = url.trim(),
-                    anonKey = anonKey.trim()
-                )
-                supabaseClient?.updateConfig(newConfig)
-                val connected = supabaseClient?.checkConnection() == true
-                _isSupabaseConnected.value = connected
-                supabaseStatusMessage.value = if (connected) "Successfully connected to Supabase PostgreSQL!" else "Connection failed. Please check URL and Anon Key."
-                if (connected) {
-                    loadPublicData()
-                }
-            } catch (e: Exception) {
-                _isSupabaseConnected.value = false
-                supabaseStatusMessage.value = "Connection error: ${e.message}"
-            } finally {
-                isTestingSupabaseConnection.value = false
-            }
-        }
-    }
-
-    fun retrySupabaseConnection() {
-        scope.launch {
-            try {
-                isTestingSupabaseConnection.value = true
-                val connected = supabaseClient?.checkConnection() == true
-                _isSupabaseConnected.value = connected
-                if (connected) {
-                    loadPublicData()
-                }
-            } catch (e: Exception) {
-                _isSupabaseConnected.value = false
-            } finally {
-                isTestingSupabaseConnection.value = false
-            }
-        }
-    }
-
-    fun loadPublicData() {
-        scope.launch {
-            try {
-                // 1. Announcements
-                announcementRepository?.getActiveAnnouncements()
-
-                // 2. Maintenance Mode & Config
-                launcherConfigRepository?.let {
-                    val (maintenance, message) = it.isMaintenanceMode()
-                    _isMaintenanceMode.value = maintenance
-                    _maintenanceMessage.value = message
-                }
-
-                // 3. Update Check
-                releaseRepository?.let {
-                    val updateResult = it.checkForUpdates(currentLauncherVersion, platform = "windows")
-                    _updateCheckResult.value = updateResult
-                }
-
-                // 4. Feature Flags
-                featureFlagRepository?.loadFlags(platform = "windows")
-
-                // 5. Supported Minecraft Versions from Supabase
-                minecraftVersionRepository?.getSupportedVersions()
-            } catch (e: Throwable) {
-                println("Note: Public table sync completed with notice: ${e.message}")
             }
         }
     }
@@ -1475,9 +1339,8 @@ class AppViewModel(
                         currentFileIndex = state.currentFileIndex,
                         totalFiles = state.totalFiles
                     )
-                    is ReleasePublishState.SyncingSupabase -> _releasePublishStep.value = ReleasePublishStep.SyncingSupabase(state.version)
                     is ReleasePublishState.GitHubPublished -> {
-                        // Intermediate state, continues to SyncingSupabase
+                        // Intermediate state before Published
                     }
                     is ReleasePublishState.Published -> {
                         _releasePublishStep.value = ReleasePublishStep.Success(state.gitHubUrl, state.version)
@@ -1497,42 +1360,7 @@ class AppViewModel(
         }
     }
 
-    fun syncGitHubReleaseToSupabase(
-        release: GitHubReleaseDto,
-        isLatest: Boolean = true,
-        isRequired: Boolean = false
-    ) {
-        scope.launch {
-            val account = accountRepository.selectedAccount.value
-            if (!isAuthorizedAdmin() || account == null) {
-                handleAdminSecurityError(SecurityException("403 Forbidden: unauthorized account"))
-                return@launch
-            }
-            if (gitHubReleaseService == null) return@launch
-            _isLoadingAdminData.value = true
-            try {
-                val res = withContext(Dispatchers.IO) {
-                    gitHubReleaseService.syncReleaseToSupabase(account.username, release, isLatest, isRequired)
-                }
-                res.fold(
-                    onSuccess = {
-                        _adminActionStatus.value = "Release ${release.tagName} synced to Supabase catalog."
-                        loadAdminData(force = true)
-                        fetchGitHubReleases(force = true)
-                        checkForUpdates()
-                    },
-                    onFailure = {
-                        handleAdminSecurityError(it)
-                        _adminActionStatus.value = "Failed to sync release to Supabase: ${it.message}"
-                    }
-                )
-            } finally {
-                _isLoadingAdminData.value = false
-            }
-        }
-    }
-
-    fun downloadAndApplyUpdate(update: SupabaseLauncherReleaseDto, onFinished: (() -> Unit)? = null) {
+    fun downloadAndApplyUpdate(update: LauncherReleaseDto, onFinished: (() -> Unit)? = null) {
         val downloadUrl = update.downloadUrl ?: update.installerUrl
         if (downloadUrl.isNullOrBlank()) {
             _updateDownloadStatus.value = "No download URL available for this update."
@@ -1632,9 +1460,6 @@ class AppViewModel(
                 microsoftConnected = acc is MicrosoftAccount
             )
             _adminReleases.value = emptyList()
-            _adminAnnouncements.value = emptyList()
-            _adminFeatureFlags.value = emptyList()
-            _adminLauncherConfigs.value = emptyList()
             if (_currentScreen.value == NavigationScreen.ADMIN_MANAGER) {
                 _currentScreen.value = NavigationScreen.HOME
             }
@@ -1664,25 +1489,8 @@ class AppViewModel(
                     _adminReleases.value = releases
                     fetchGitHubReleases(force = force)
 
-                    val announcements = announcementRepository?.getAllAnnouncements(forceRefresh = force) ?: emptyList()
-                    _adminAnnouncements.value = announcements
-
-                    val flags = featureFlagRepository?.getAllFlags("windows", forceRefresh = force) ?: emptyList()
-                    _adminFeatureFlags.value = flags
-
-                    val configs = launcherConfigRepository?.getAllConfigs(forceRefresh = force) ?: emptyList()
-                    _adminLauncherConfigs.value = configs
-
-                    val isMaint = configs.find { it.key == "maintenance_mode" }?.value?.equals("true", ignoreCase = true) ?: false
-                    val maintMsg = configs.find { it.key == "maintenance_message" }?.value ?: ""
-
                     _adminDashboardStats.value = AdminDashboardStats(
                         totalReleases = releases.size,
-                        activeAnnouncements = announcements.count { it.isActive },
-                        totalFeatureFlags = flags.size,
-                        enabledFeatureFlags = flags.count { it.enabled },
-                        isMaintenanceMode = isMaint,
-                        maintenanceMessage = maintMsg,
                         adminUsername = account?.username ?: "KrysolDev",
                         adminUuid = account?.uuid ?: ""
                     )
@@ -1690,174 +1498,6 @@ class AppViewModel(
             } catch (e: Throwable) {
                 handleAdminSecurityError(e)
                 _adminActionStatus.value = "Failed to load admin data: ${e.message}"
-            } finally {
-                _isLoadingAdminData.value = false
-            }
-        }
-    }
-
-    fun deleteAdminRelease(releaseId: String) {
-        scope.launch {
-            val account = accountRepository.selectedAccount.value
-            if (!isAuthorizedAdmin() || account == null) {
-                handleAdminSecurityError(SecurityException("403 Forbidden: unauthorized account"))
-                return@launch
-            }
-            _isLoadingAdminData.value = true
-            try {
-                val res = withContext(Dispatchers.IO) {
-                    releaseRepository?.deleteRelease(account.username, releaseId) ?: Result.failure(Exception("Release repository unavailable"))
-                }
-                res.fold(
-                    onSuccess = {
-                        _adminActionStatus.value = "Release successfully deleted."
-                        loadAdminData(force = true)
-                    },
-                    onFailure = {
-                        handleAdminSecurityError(it)
-                        _adminActionStatus.value = "Failed to delete release: ${it.message}"
-                    }
-                )
-            } finally {
-                _isLoadingAdminData.value = false
-            }
-        }
-    }
-
-    fun toggleAdminReleaseLatest(releaseId: String, isLatest: Boolean) {
-        scope.launch {
-            val account = accountRepository.selectedAccount.value
-            if (!isAuthorizedAdmin() || account == null) {
-                handleAdminSecurityError(SecurityException("403 Forbidden: unauthorized account"))
-                return@launch
-            }
-            _isLoadingAdminData.value = true
-            try {
-                val res = withContext(Dispatchers.IO) {
-                    releaseRepository?.toggleReleaseLatest(account.username, releaseId, isLatest) ?: Result.failure(Exception("Release repository unavailable"))
-                }
-                res.fold(
-                    onSuccess = {
-                        _adminActionStatus.value = "Release latest status updated."
-                        loadAdminData(force = true)
-                    },
-                    onFailure = {
-                        handleAdminSecurityError(it)
-                        _adminActionStatus.value = "Failed to update release: ${it.message}"
-                    }
-                )
-            } finally {
-                _isLoadingAdminData.value = false
-            }
-        }
-    }
-
-    fun saveAdminAnnouncement(announcement: SupabaseAnnouncementDto) {
-        scope.launch {
-            val account = accountRepository.selectedAccount.value
-            if (!isAuthorizedAdmin() || account == null) {
-                handleAdminSecurityError(SecurityException("403 Forbidden: unauthorized account"))
-                return@launch
-            }
-            _isLoadingAdminData.value = true
-            try {
-                val res = withContext(Dispatchers.IO) {
-                    announcementRepository?.saveAnnouncement(account.username, announcement) ?: Result.failure(Exception("Announcement repository unavailable"))
-                }
-                res.fold(
-                    onSuccess = {
-                        _adminActionStatus.value = "Announcement saved successfully."
-                        loadAdminData(force = true)
-                    },
-                    onFailure = {
-                        handleAdminSecurityError(it)
-                        _adminActionStatus.value = "Failed to save announcement: ${it.message}"
-                    }
-                )
-            } finally {
-                _isLoadingAdminData.value = false
-            }
-        }
-    }
-
-    fun deleteAdminAnnouncement(announcementId: String) {
-        scope.launch {
-            val account = accountRepository.selectedAccount.value
-            if (!isAuthorizedAdmin() || account == null) {
-                handleAdminSecurityError(SecurityException("403 Forbidden: unauthorized account"))
-                return@launch
-            }
-            _isLoadingAdminData.value = true
-            try {
-                val res = withContext(Dispatchers.IO) {
-                    announcementRepository?.deleteAnnouncement(account.username, announcementId) ?: Result.failure(Exception("Announcement repository unavailable"))
-                }
-                res.fold(
-                    onSuccess = {
-                        _adminActionStatus.value = "Announcement deleted."
-                        loadAdminData(force = true)
-                    },
-                    onFailure = {
-                        handleAdminSecurityError(it)
-                        _adminActionStatus.value = "Failed to delete announcement: ${it.message}"
-                    }
-                )
-            } finally {
-                _isLoadingAdminData.value = false
-            }
-        }
-    }
-
-    fun updateAdminFeatureFlag(featureKey: String, enabled: Boolean) {
-        scope.launch {
-            val account = accountRepository.selectedAccount.value
-            if (!isAuthorizedAdmin() || account == null) {
-                handleAdminSecurityError(SecurityException("403 Forbidden: unauthorized account"))
-                return@launch
-            }
-            _isLoadingAdminData.value = true
-            try {
-                val res = withContext(Dispatchers.IO) {
-                    featureFlagRepository?.updateFlag(account.username, featureKey, enabled, "windows") ?: Result.failure(Exception("Feature flag repository unavailable"))
-                }
-                res.fold(
-                    onSuccess = {
-                        _adminActionStatus.value = "Feature flag '$featureKey' updated."
-                        loadAdminData(force = true)
-                    },
-                    onFailure = {
-                        handleAdminSecurityError(it)
-                        _adminActionStatus.value = "Failed to update feature flag: ${it.message}"
-                    }
-                )
-            } finally {
-                _isLoadingAdminData.value = false
-            }
-        }
-    }
-
-    fun updateAdminLauncherConfig(key: String, value: String) {
-        scope.launch {
-            val account = accountRepository.selectedAccount.value
-            if (!isAuthorizedAdmin() || account == null) {
-                handleAdminSecurityError(SecurityException("403 Forbidden: unauthorized account"))
-                return@launch
-            }
-            _isLoadingAdminData.value = true
-            try {
-                val res = withContext(Dispatchers.IO) {
-                    launcherConfigRepository?.updateConfig(account.username, key, value) ?: Result.failure(Exception("Launcher config repository unavailable"))
-                }
-                res.fold(
-                    onSuccess = {
-                        _adminActionStatus.value = "Configuration '$key' updated."
-                        loadAdminData(force = true)
-                    },
-                    onFailure = {
-                        handleAdminSecurityError(it)
-                        _adminActionStatus.value = "Failed to update config: ${it.message}"
-                    }
-                )
             } finally {
                 _isLoadingAdminData.value = false
             }
@@ -2803,11 +2443,6 @@ class AppViewModel(
     // MODS
     fun toggleManageMod(fileName: String, enable: Boolean) {
         val instance = _selectedInstance.value ?: return
-        val isEzzSkinMod = fileName.startsWith("ezz-skin-mod", ignoreCase = true) || fileName.contains("ezzskin", ignoreCase = true)
-        if (isEzzSkinMod) {
-            val updated = instance.copy(ezzSkinEnabled = enable)
-            updateInstance(updated)
-        }
         scope.launch {
             instanceManager.toggleMod(instance.id, fileName, enable)
             manageMods.value = instanceManager.getMods(instance.id)
@@ -2818,11 +2453,6 @@ class AppViewModel(
 
     fun bulkToggleMods(fileNames: List<String>, enable: Boolean) {
         val instance = _selectedInstance.value ?: return
-        val hasEzzSkinMod = fileNames.any { it.startsWith("ezz-skin-mod", ignoreCase = true) || it.contains("ezzskin", ignoreCase = true) }
-        if (hasEzzSkinMod) {
-            val updated = instance.copy(ezzSkinEnabled = enable)
-            updateInstance(updated)
-        }
         scope.launch {
             fileNames.forEach { fileName ->
                 instanceManager.toggleMod(instance.id, fileName, enable)
@@ -2835,10 +2465,6 @@ class AppViewModel(
 
     fun deleteManageMod(fileName: String) {
         val instance = _selectedInstance.value ?: return
-        if (fileName.startsWith("ezz-skin-mod", ignoreCase = true) || fileName.contains("ezzskin", ignoreCase = true)) {
-            println("[AppViewModel] Cannot delete protected Ezz Skin Mod: $fileName")
-            return
-        }
         scope.launch {
             instanceManager.deleteMod(instance.id, fileName)
             manageMods.value = instanceManager.getMods(instance.id)
@@ -2849,9 +2475,8 @@ class AppViewModel(
 
     fun bulkDeleteMods(fileNames: List<String>) {
         val instance = _selectedInstance.value ?: return
-        val filtered = fileNames.filterNot { it.startsWith("ezz-skin-mod", ignoreCase = true) || it.contains("ezzskin", ignoreCase = true) }
         scope.launch {
-            filtered.forEach { fileName ->
+            fileNames.forEach { fileName ->
                 instanceManager.deleteMod(instance.id, fileName)
             }
             manageMods.value = instanceManager.getMods(instance.id)

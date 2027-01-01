@@ -5,8 +5,6 @@ import io.ezz.launcher.core.model.account.Account
 import io.ezz.launcher.core.model.account.MicrosoftAccount
 import io.ezz.launcher.core.model.account.OfflineAccount
 import io.ezz.launcher.core.network.client.HttpClientFactory
-import io.ezz.launcher.core.storage.repository.LauncherReleaseRepository
-import io.ezz.launcher.core.storage.supabase.SupabaseClient
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -52,8 +50,6 @@ private data class MojangProfileResponse(
 
 class AdminAuthorizationService(
     private val httpClient: HttpClient = HttpClientFactory.create(),
-    private val releaseRepository: LauncherReleaseRepository? = null,
-    private val supabaseClient: SupabaseClient? = null,
     private val microsoftAuthService: MicrosoftAuthService? = null,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
@@ -210,35 +206,17 @@ class AdminAuthorizationService(
             return@withContext status
         }
 
-        val supabaseUserId = supabaseClient?.currentUserId
-        println("[AUTH_DIAGNOSTIC] 6. Supabase authenticated user ID: ${supabaseUserId ?: "None (Anon/Local)"}")
-
-        var backendApproved = true
-        if (releaseRepository != null && supabaseClient?.config?.isConfigured == true) {
-            try {
-                val lookupByName = releaseRepository.isAdminUser(effectiveUsername)
-                val lookupByUuid = releaseRepository.isAdminUser(cleanAccountUuid)
-                val lookupSuccess = lookupByName || lookupByUuid
-                println("[AUTH_DIAGNOSTIC] 7. Admin lookup result (Supabase RPC): name=$lookupByName, uuid=$lookupByUuid => $lookupSuccess")
-                backendApproved = lookupSuccess
-            } catch (e: Throwable) {
-                println("[AUTH_DIAGNOSTIC] 7. Admin lookup result (Supabase RPC warning): ${e.message}. Preserving Mojang-verified admin identity.")
-            }
-        } else {
-            println("[AUTH_DIAGNOSTIC] 7. Admin lookup result: Supabase unconfigured / local mode; verified via Microsoft & Mojang identity.")
-        }
-
-        val finalStatus = if (backendApproved && isAuthorizedIdentity) {
-            println("[AUTH_DIAGNOSTIC] 9. Final computed authorization state: ADMIN VERIFIED!")
+        val finalStatus = if (isAuthorizedIdentity) {
+            println("[AUTH_DIAGNOSTIC] 7. Final computed authorization state: ADMIN VERIFIED!")
             AdminStatus.VerifiedAdmin(
                 minecraftUsername = effectiveUsername,
                 minecraftUuid = effectiveUuid,
                 microsoftConnected = true
             )
         } else {
-            println("[AUTH_DIAGNOSTIC] 9. Final computed authorization state: NOT AUTHORIZED (backend rejected)")
+            println("[AUTH_DIAGNOSTIC] 7. Final computed authorization state: NOT AUTHORIZED")
             AdminStatus.NotAuthorized(
-                reason = "Backend rejected admin authorization for $effectiveUsername",
+                reason = "Not an authorized admin identity for $effectiveUsername",
                 minecraftUsername = effectiveUsername
             )
         }

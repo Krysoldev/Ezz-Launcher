@@ -1,7 +1,6 @@
 package io.ezz.launcher.core.storage.repository
 
 import io.ezz.launcher.core.model.runtime.LauncherSettings
-import io.ezz.launcher.core.storage.supabase.SupabaseUserSettingsDto
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
@@ -68,20 +67,5 @@ class LauncherVisibilitySettingsTest {
             deserialized.hideLauncherWhileRunning,
             "When user sets setting to ON (true), it MUST persist as ON after save and reload"
         )
-    }
-
-    @Test
-    fun testSupabaseDtoMappingPreservesVisibilitySetting() {
-        val settingsOff = LauncherSettings(hideLauncherWhileRunning = false)
-        val dtoOff = SupabaseUserSettingsDto.fromLauncherSettings(settingsOff, userId = "user-123")
-        assertFalse(dtoOff.hideLauncherWhileRunning)
-        val convertedBackOff = dtoOff.toLauncherSettings()
-        assertFalse(convertedBackOff.hideLauncherWhileRunning)
-
-        val settingsOn = LauncherSettings(hideLauncherWhileRunning = true)
-        val dtoOn = SupabaseUserSettingsDto.fromLauncherSettings(settingsOn, userId = "user-123")
-        assertTrue(dtoOn.hideLauncherWhileRunning)
-        val convertedBackOn = dtoOn.toLauncherSettings()
-        assertTrue(convertedBackOn.hideLauncherWhileRunning)
     }
 }

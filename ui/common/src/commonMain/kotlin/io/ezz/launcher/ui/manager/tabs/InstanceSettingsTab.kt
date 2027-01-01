@@ -105,7 +105,6 @@ fun InstanceSettingsTab(
     var processPriority by remember(instance.id) { mutableStateOf(instance.processPriority) }
     var gcType by remember(instance.id) { mutableStateOf(instance.gcType) }
     var enableDiagnostics by remember(instance.id) { mutableStateOf(instance.enableDiagnostics) }
-    var ezzSkinEnabled by remember(instance.id) { mutableStateOf(instance.ezzSkinEnabled) }
 
     var statusMessage by remember { mutableStateOf<String?>(null) }
 
@@ -233,11 +232,10 @@ fun InstanceSettingsTab(
                             gpuPreference = gpuPreference,
                             processPriority = processPriority,
                             gcType = gcType,
-                            enableDiagnostics = enableDiagnostics,
-                            ezzSkinEnabled = ezzSkinEnabled
+                            enableDiagnostics = enableDiagnostics
                         )
                         viewModel.updateInstance(updated)
-                        statusMessage = "Configuration, performance profile, and Ezz Skin mode saved successfully!"
+                        statusMessage = "Configuration and performance profile saved successfully!"
                     },
                     icon = Icons.Default.Save,
                     variant = EzzButtonVariant.PRIMARY,
@@ -896,73 +894,6 @@ fun InstanceSettingsTab(
                     Column {
                         Text("Enable Detailed Launch Diagnostics", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         Text("Prints complete JVM arguments, memory map, CPU context, and GPU profile to launcher console logs.", color = Color(0xFF64748B), fontSize = 11.sp)
-                    }
-                }
-            }
-        }
-
-        // Section 5.5: EZZ SKIN SYSTEM (ON / OFF TOGGLE)
-        SettingsCard(title = "EZZ SKIN") {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Ezz Skin Mod",
-                            color = Color.White,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "Launcher-integrated skin system. Use Ezz Skin features in this instance.",
-                            color = Color(0xFF64748B),
-                            fontSize = 12.sp
-                        )
-                    }
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Text(
-                            text = if (ezzSkinEnabled) "Status: ● Enabled" else "Status: ○ Disabled",
-                            color = if (ezzSkinEnabled) Color(0xFF10B981) else Color(0xFF94A3B8),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-
-                        EzzButton(
-                            text = if (ezzSkinEnabled) "ON" else "OFF",
-                            onClick = {
-                                val nextState = !ezzSkinEnabled
-                                ezzSkinEnabled = nextState
-                                val updated = instance.copy(ezzSkinEnabled = nextState)
-                                viewModel.updateInstance(updated)
-                                statusMessage = if (nextState) "Ezz Skin enabled for instance '${instance.name}'." else "Ezz Skin disabled for instance '${instance.name}' (JAR preserved)."
-                            },
-                            variant = if (ezzSkinEnabled) EzzButtonVariant.PRIMARY else EzzButtonVariant.SECONDARY,
-                            size = EzzButtonSize.SMALL
-                        )
-                    }
-                }
-
-                if (!ezzSkinEnabled) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
-                            .padding(12.dp)
-                    ) {
-                        Text(
-                            text = "Ezz Skin features are disabled for this instance. The Ezz Skin Mod is still installed and can be enabled again at any time.",
-                            color = Color(0xFF94A3B8),
-                            fontSize = 12.sp
-                        )
                     }
                 }
             }

@@ -500,11 +500,6 @@ private fun InstanceHealthSection(
                     isHealthy = true
                 )
                 HealthCheckRow(
-                    title = "Ezz Skin Engine",
-                    statusText = "Skin Engine Active",
-                    isHealthy = true
-                )
-                HealthCheckRow(
                     title = "Configuration Integrity",
                     statusText = "Valid & Verified",
                     isHealthy = true

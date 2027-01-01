@@ -827,8 +827,6 @@ private fun InstalledModRow(
                     )
                 )
 
-                val isEzzSkinMod = mod.fileName.startsWith("ezz-skin-mod", ignoreCase = true) || mod.id.contains("ezzskin", ignoreCase = true)
-
                 // Three-dot Action Menu
                 Box {
                     IconButton(
@@ -879,18 +877,16 @@ private fun InstalledModRow(
                             }
                         )
 
-                        if (!isEzzSkinMod) {
-                            DropdownMenuItem(
-                                text = { Text("Delete Mod", color = Color(0xFFEF4444), fontSize = 13.sp) },
-                                leadingIcon = {
-                                    Icon(Icons.Default.Delete, contentDescription = null, tint = Color(0xFFEF4444), modifier = Modifier.size(15.dp))
-                                },
-                                onClick = {
-                                    showMenu = false
-                                    onDelete()
-                                }
-                            )
-                        }
+                        DropdownMenuItem(
+                            text = { Text("Delete Mod", color = Color(0xFFEF4444), fontSize = 13.sp) },
+                            leadingIcon = {
+                                Icon(Icons.Default.Delete, contentDescription = null, tint = Color(0xFFEF4444), modifier = Modifier.size(15.dp))
+                            },
+                            onClick = {
+                                showMenu = false
+                                onDelete()
+                            }
+                        )
                     }
                 }
             }

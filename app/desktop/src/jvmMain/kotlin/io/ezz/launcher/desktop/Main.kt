@@ -43,21 +43,11 @@ import io.ezz.launcher.core.network.downloader.DownloadManager
 import io.ezz.launcher.core.runtime.LaunchEngine
 import io.ezz.launcher.core.runtime.process.DesktopProcessLauncher
 import io.ezz.launcher.core.storage.path.DefaultPathProvider
+import io.ezz.launcher.core.storage.repository.GitHubLauncherReleaseRepository
 import io.ezz.launcher.core.storage.repository.LocalInstanceRepository
 import io.ezz.launcher.core.storage.repository.LocalMinecraftAccountRepository
 import io.ezz.launcher.core.storage.repository.LocalSettingsRepository
 import io.ezz.launcher.core.storage.repository.LocalVaultSkinRepository
-import io.ezz.launcher.core.storage.repository.SupabaseAnnouncementRepository
-import io.ezz.launcher.core.storage.repository.SupabaseFabricVersionRepository
-import io.ezz.launcher.core.storage.repository.SupabaseFeatureFlagRepository
-import io.ezz.launcher.core.storage.repository.SupabaseLauncherConfigRepository
-import io.ezz.launcher.core.storage.repository.SupabaseLauncherReleaseRepository
-import io.ezz.launcher.core.storage.repository.SupabaseMinecraftVersionRepository
-import io.ezz.launcher.core.storage.repository.SupabaseModRepository
-import io.ezz.launcher.core.storage.repository.SupabaseOptiFineVersionRepository
-import io.ezz.launcher.core.storage.repository.SupabaseProfileRepository
-import io.ezz.launcher.core.storage.supabase.SupabaseClient
-import io.ezz.launcher.core.storage.supabase.SupabaseConfig
 import io.ezz.launcher.core.storage.vault.EncryptedFileVault
 import io.ezz.launcher.ui.MainScreen
 import io.ezz.launcher.ui.platform.DefaultPlatformBridge
@@ -189,8 +179,6 @@ fun main() {
                         val secureVault = EncryptedFileVault(pathProvider.rootDirectory.resolve("vault.dat"))
                         val httpClient = HttpClientFactory.create()
                         val downloadManager = DownloadManager(httpClient)
-                        val supabaseConfig = SupabaseConfig.fromEnvironment()
-                        val supabaseClient = SupabaseClient(supabaseConfig, httpClient)
 
                         println("-> Loading accounts")
                         LocalMinecraftAccountRepository.isStartupPhase = true
@@ -209,15 +197,7 @@ fun main() {
                         val instanceRepository = LocalInstanceRepository(pathProvider)
                         instanceRepository.loadAll()
 
-                        val profileRepository = SupabaseProfileRepository(supabaseClient)
-                        val modRepository = SupabaseModRepository(supabaseClient)
-                        val releaseRepository = SupabaseLauncherReleaseRepository(supabaseClient)
-                        val minecraftVersionRepository = SupabaseMinecraftVersionRepository(supabaseClient)
-                        val fabricVersionRepository = SupabaseFabricVersionRepository(supabaseClient)
-                        val optifineVersionRepository = SupabaseOptiFineVersionRepository(supabaseClient)
-                        val announcementRepository = SupabaseAnnouncementRepository(supabaseClient)
-                        val launcherConfigRepository = SupabaseLauncherConfigRepository(supabaseClient)
-                        val featureFlagRepository = SupabaseFeatureFlagRepository(supabaseClient)
+                        val releaseRepository = GitHubLauncherReleaseRepository(httpClient)
 
                         val versionManifestService = VersionManifestService(httpClient, pathProvider)
                         val libraryResolver = LibraryResolver(pathProvider)
@@ -276,13 +256,10 @@ fun main() {
 
                         val adminAuthorizationService = io.ezz.launcher.core.auth.admin.AdminAuthorizationService(
                             httpClient = httpClient,
-                            releaseRepository = releaseRepository,
-                            supabaseClient = supabaseClient,
                             microsoftAuthService = microsoftAuthService
                         )
                         val gitHubReleaseService = io.ezz.launcher.core.storage.github.GitHubReleaseService(
                             vault = secureVault,
-                            releaseRepository = releaseRepository,
                             httpClient = httpClient
                         )
 
@@ -295,16 +272,7 @@ fun main() {
                             authManager = authManager,
                             launchEngine = launchEngine,
                             pathProvider = pathProvider,
-                            supabaseClient = supabaseClient,
-                            profileRepository = profileRepository,
-                            modRepository = modRepository,
                             releaseRepository = releaseRepository,
-                            minecraftVersionRepository = minecraftVersionRepository,
-                            fabricVersionRepository = fabricVersionRepository,
-                            optifineVersionRepository = optifineVersionRepository,
-                            announcementRepository = announcementRepository,
-                            launcherConfigRepository = launcherConfigRepository,
-                            featureFlagRepository = featureFlagRepository,
                             localModScanner = localModScanner,
                             skinManager = skinManager,
                             processSessionTracker = processSessionTracker,

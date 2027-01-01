@@ -73,10 +73,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.ezz.launcher.core.storage.supabase.SupabaseAnnouncementDto
-import io.ezz.launcher.core.storage.supabase.SupabaseFeatureFlagDto
-import io.ezz.launcher.core.storage.supabase.SupabaseLauncherConfigDto
-import io.ezz.launcher.core.storage.supabase.SupabaseLauncherReleaseDto
+import io.ezz.launcher.core.storage.repository.LauncherReleaseDto
 import io.ezz.launcher.ui.components.EzzBadge
 import io.ezz.launcher.ui.components.EzzBadgeVariant
 import io.ezz.launcher.ui.components.EzzButton
@@ -97,8 +94,6 @@ import io.ezz.launcher.ui.viewmodel.NavigationScreen
 enum class AdminManagerTab {
     OVERVIEW,
     RELEASES,
-    ANNOUNCEMENTS,
-    FLAGS_AND_CONFIG,
     SECURITY_AUDIT
 }
 
@@ -112,19 +107,9 @@ fun AdminManagerScreen(
 
     val stats by viewModel.adminDashboardStats.collectAsState()
     val releases by viewModel.adminReleases.collectAsState()
-    val announcements by viewModel.adminAnnouncements.collectAsState()
-    val featureFlags by viewModel.adminFeatureFlags.collectAsState()
-    val launcherConfigs by viewModel.adminLauncherConfigs.collectAsState()
     val isLoading by viewModel.isLoadingAdminData.collectAsState()
     val actionStatus by viewModel.adminActionStatus.collectAsState()
     val selectedAccount by viewModel.accountRepository.selectedAccount.collectAsState()
-
-    // Modals
-    var releaseToDelete by remember { mutableStateOf<SupabaseLauncherReleaseDto?>(null) }
-    var announcementToDelete by remember { mutableStateOf<SupabaseAnnouncementDto?>(null) }
-    var announcementToEdit by remember { mutableStateOf<SupabaseAnnouncementDto?>(null) }
-    var isCreatingAnnouncement by remember { mutableStateOf(false) }
-    var configToEdit by remember { mutableStateOf<SupabaseLauncherConfigDto?>(null) }
 
     LaunchedEffect(Unit) {
         viewModel.loadAdminData()
@@ -134,8 +119,6 @@ fun AdminManagerScreen(
         listOf(
             TabItem(AdminManagerTab.OVERVIEW, "Overview", Icons.Default.Security),
             TabItem(AdminManagerTab.RELEASES, "Releases", Icons.Default.NewReleases),
-            TabItem(AdminManagerTab.ANNOUNCEMENTS, "Announcements", Icons.Default.Campaign),
-            TabItem(AdminManagerTab.FLAGS_AND_CONFIG, "Config & Flags", Icons.Default.Tune),
             TabItem(AdminManagerTab.SECURITY_AUDIT, "Security & Audit", Icons.Default.Security)
         )
     }
@@ -189,7 +172,7 @@ fun AdminManagerScreen(
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 EzzButton(
-                    text = if (isLoading) "Refreshing..." else "Sync Backend",
+                    text = if (isLoading) "Refreshing..." else "Refresh Releases",
                     icon = Icons.Default.Refresh,
                     variant = EzzButtonVariant.SECONDARY,
                     size = EzzButtonSize.SMALL,
@@ -257,305 +240,18 @@ fun AdminManagerScreen(
                 AdminManagerTab.OVERVIEW -> AdminOverviewTab(
                     stats = stats,
                     releases = releases,
-                    announcements = announcements,
-                    featureFlags = featureFlags,
-                    launcherConfigs = launcherConfigs,
                     onNavigateToTab = { selectedTab = it },
                     onRefresh = { viewModel.loadAdminData(force = true) }
                 )
                 AdminManagerTab.RELEASES -> AdminReleasesTab(
                     viewModel = viewModel,
                     releases = releases,
-                    isLoading = isLoading,
-                    onToggleLatest = { release, isLatest -> viewModel.toggleAdminReleaseLatest(release.id, isLatest) },
-                    onDeleteRelease = { release -> releaseToDelete = release }
-                )
-                AdminManagerTab.ANNOUNCEMENTS -> AdminAnnouncementsTab(
-                    announcements = announcements,
-                    isLoading = isLoading,
-                    onCreateAnnouncement = { isCreatingAnnouncement = true },
-                    onEditAnnouncement = { announcement -> announcementToEdit = announcement },
-                    onDeleteAnnouncement = { announcement -> announcementToDelete = announcement },
-                    onToggleActive = { ann, active ->
-                        viewModel.saveAdminAnnouncement(ann.copy(isActive = active))
-                    }
-                )
-                AdminManagerTab.FLAGS_AND_CONFIG -> AdminFlagsAndConfigTab(
-                    featureFlags = featureFlags,
-                    launcherConfigs = launcherConfigs,
-                    isLoading = isLoading,
-                    onToggleFlag = { key, enabled -> viewModel.updateAdminFeatureFlag(key, enabled) },
-                    onEditConfig = { config -> configToEdit = config },
-                    onToggleMaintenance = { isMaint ->
-                        viewModel.updateAdminLauncherConfig("maintenance_mode", isMaint.toString())
-                    }
+                    isLoading = isLoading
                 )
                 AdminManagerTab.SECURITY_AUDIT -> AdminSecurityAuditTab(
                     account = selectedAccount,
                     stats = stats
                 )
-            }
-        }
-    }
-
-    // Delete Release Confirmation Modal
-    if (releaseToDelete != null) {
-        val rel = releaseToDelete!!
-        EzzModal(
-            onDismiss = { releaseToDelete = null },
-            title = "DELETE LAUNCHER RELEASE"
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = "Are you sure you want to permanently delete release v${rel.version} (${rel.platform})?",
-                    color = Color.White,
-                    fontSize = 13.5.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "Target ID: ${rel.id}\nDownload URL: ${rel.downloadUrl ?: "None"}",
-                    color = Color(0xFF94A3B8),
-                    fontSize = 11.5.sp,
-                    fontFamily = FontFamily.Monospace
-                )
-                Spacer(modifier = Modifier.height(14.dp))
-                Text(
-                    text = "Warning: This action permanently removes the release from the remote catalog. Clients will no longer receive update prompts for this version.",
-                    color = Color(0xFFF59E0B),
-                    fontSize = 11.5.sp
-                )
-                Spacer(modifier = Modifier.height(20.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    EzzButton(
-                        text = "Cancel",
-                        variant = EzzButtonVariant.GHOST,
-                        onClick = { releaseToDelete = null }
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    EzzButton(
-                        text = "Confirm Delete",
-                        variant = EzzButtonVariant.DANGER,
-                        onClick = {
-                            val id = rel.id
-                            releaseToDelete = null
-                            viewModel.deleteAdminRelease(id)
-                        }
-                    )
-                }
-            }
-        }
-    }
-
-    // Delete Announcement Confirmation Modal
-    if (announcementToDelete != null) {
-        val ann = announcementToDelete!!
-        EzzModal(
-            onDismiss = { announcementToDelete = null },
-            title = "DELETE ANNOUNCEMENT"
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = "Are you sure you want to delete announcement '${ann.title}'?",
-                    color = Color.White,
-                    fontSize = 13.5.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "Announcement ID: ${ann.id}\nPriority: ${ann.priority}",
-                    color = Color(0xFF94A3B8),
-                    fontSize = 11.5.sp,
-                    fontFamily = FontFamily.Monospace
-                )
-                Spacer(modifier = Modifier.height(20.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    EzzButton(
-                        text = "Cancel",
-                        variant = EzzButtonVariant.GHOST,
-                        onClick = { announcementToDelete = null }
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    EzzButton(
-                        text = "Confirm Delete",
-                        variant = EzzButtonVariant.DANGER,
-                        onClick = {
-                            val id = ann.id
-                            announcementToDelete = null
-                            viewModel.deleteAdminAnnouncement(id)
-                        }
-                    )
-                }
-            }
-        }
-    }
-
-    // Create / Edit Announcement Modal
-    if (isCreatingAnnouncement || announcementToEdit != null) {
-        val editing = announcementToEdit
-        var title by remember(editing) { mutableStateOf(editing?.title ?: "") }
-        var message by remember(editing) { mutableStateOf(editing?.message ?: "") }
-        var type by remember(editing) { mutableStateOf(editing?.type ?: "info") }
-        var priority by remember(editing) { mutableStateOf(editing?.priority?.toString() ?: "0") }
-        var isActive by remember(editing) { mutableStateOf(editing?.isActive ?: true) }
-
-        EzzModal(
-            onDismiss = {
-                isCreatingAnnouncement = false
-                announcementToEdit = null
-            },
-            title = if (editing != null) "EDIT ANNOUNCEMENT" else "NEW ANNOUNCEMENT"
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text("Title", color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
-                Spacer(modifier = Modifier.height(4.dp))
-                EzzTextField(
-                    value = title,
-                    onValueChange = { title = it },
-                    placeholder = "Announcement headline...",
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Text("Message", color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
-                Spacer(modifier = Modifier.height(4.dp))
-                EzzTextField(
-                    value = message,
-                    onValueChange = { message = it },
-                    placeholder = "Announcement content...",
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("Type (info, warning, error)", color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
-                        Spacer(modifier = Modifier.height(4.dp))
-                        EzzTextField(
-                            value = type,
-                            onValueChange = { type = it },
-                            placeholder = "info",
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("Priority (higher = first)", color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
-                        Spacer(modifier = Modifier.height(4.dp))
-                        EzzTextField(
-                            value = priority,
-                            onValueChange = { priority = it },
-                            placeholder = "0",
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    EzzToggle(
-                        checked = isActive,
-                        onCheckedChange = { isActive = it }
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text("Announcement Active (Visible in launcher feed)", color = Color.White, fontSize = 12.5.sp)
-                }
-
-                Spacer(modifier = Modifier.height(20.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    EzzButton(
-                        text = "Cancel",
-                        variant = EzzButtonVariant.GHOST,
-                        onClick = {
-                            isCreatingAnnouncement = false
-                            announcementToEdit = null
-                        }
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    EzzButton(
-                        text = "Save Announcement",
-                        variant = EzzButtonVariant.PRIMARY,
-                        onClick = {
-                            val dto = SupabaseAnnouncementDto(
-                                id = editing?.id ?: "",
-                                title = title.trim(),
-                                message = message.trim(),
-                                type = type.trim(),
-                                priority = priority.toIntOrNull() ?: 0,
-                                isActive = isActive
-                            )
-                            isCreatingAnnouncement = false
-                            announcementToEdit = null
-                            viewModel.saveAdminAnnouncement(dto)
-                        }
-                    )
-                }
-            }
-        }
-    }
-
-    // Config Edit Modal
-    if (configToEdit != null) {
-        val conf = configToEdit!!
-        var configValue by remember(conf) { mutableStateOf(conf.value) }
-
-        EzzModal(
-            onDismiss = { configToEdit = null },
-            title = "EDIT CONFIGURATION: ${conf.key}"
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = "Description: ${conf.description ?: "Launcher setting variable"}",
-                    color = Color(0xFF94A3B8),
-                    fontSize = 12.sp
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Text("Config Value", color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
-                Spacer(modifier = Modifier.height(4.dp))
-                EzzTextField(
-                    value = configValue,
-                    onValueChange = { configValue = it },
-                    placeholder = "Configuration value...",
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(20.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    EzzButton(
-                        text = "Cancel",
-                        variant = EzzButtonVariant.GHOST,
-                        onClick = { configToEdit = null }
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    EzzButton(
-                        text = "Save Value",
-                        variant = EzzButtonVariant.PRIMARY,
-                        onClick = {
-                            val key = conf.key
-                            val newVal = configValue.trim()
-                            configToEdit = null
-                            viewModel.updateAdminLauncherConfig(key, newVal)
-                        }
-                    )
-                }
             }
         }
     }
@@ -568,10 +264,7 @@ fun AdminManagerScreen(
 @Composable
 private fun AdminOverviewTab(
     stats: io.ezz.launcher.ui.viewmodel.AdminDashboardStats,
-    releases: List<SupabaseLauncherReleaseDto>,
-    announcements: List<SupabaseAnnouncementDto>,
-    featureFlags: List<SupabaseFeatureFlagDto>,
-    launcherConfigs: List<SupabaseLauncherConfigDto>,
+    releases: List<LauncherReleaseDto>,
     onNavigateToTab: (AdminManagerTab) -> Unit,
     onRefresh: () -> Unit
 ) {
@@ -587,9 +280,9 @@ private fun AdminOverviewTab(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             AdminMetricCard(
-                title = "LAUNCHER RELEASES",
+                title = "GITHUB RELEASES",
                 value = "${stats.totalReleases}",
-                subtext = "Windows builds in database",
+                subtext = "Published builds on GitHub",
                 icon = Icons.Default.NewReleases,
                 accentColor = Color(0xFF6366F1),
                 modifier = Modifier.weight(1f),
@@ -597,33 +290,13 @@ private fun AdminOverviewTab(
             )
 
             AdminMetricCard(
-                title = "ACTIVE ANNOUNCEMENTS",
-                value = "${stats.activeAnnouncements}",
-                subtext = "Live in player feeds",
-                icon = Icons.Default.Campaign,
+                title = "LAUNCHER STATUS",
+                value = "OPERATIONAL",
+                subtext = "GitHub Releases backend",
+                icon = Icons.Default.CloudDone,
                 accentColor = Color(0xFF10B981),
                 modifier = Modifier.weight(1f),
-                onClick = { onNavigateToTab(AdminManagerTab.ANNOUNCEMENTS) }
-            )
-
-            AdminMetricCard(
-                title = "FEATURE FLAGS",
-                value = "${stats.enabledFeatureFlags} / ${stats.totalFeatureFlags}",
-                subtext = "Features currently enabled",
-                icon = Icons.Default.Flag,
-                accentColor = Color(0xFF38BDF8),
-                modifier = Modifier.weight(1f),
-                onClick = { onNavigateToTab(AdminManagerTab.FLAGS_AND_CONFIG) }
-            )
-
-            AdminMetricCard(
-                title = "LAUNCHER STATUS",
-                value = if (stats.isMaintenanceMode) "MAINTENANCE" else "OPERATIONAL",
-                subtext = if (stats.isMaintenanceMode) "Players blocked" else "All systems normal",
-                icon = if (stats.isMaintenanceMode) Icons.Default.Warning else Icons.Default.CloudDone,
-                accentColor = if (stats.isMaintenanceMode) Color(0xFFEF4444) else Color(0xFF10B981),
-                modifier = Modifier.weight(1f),
-                onClick = { onNavigateToTab(AdminManagerTab.FLAGS_AND_CONFIG) }
+                onClick = { onNavigateToTab(AdminManagerTab.RELEASES) }
             )
         }
 
@@ -730,74 +403,7 @@ private fun AdminOverviewTab(
                         }
                     } else {
                         Text(
-                            text = "No releases currently recorded in Supabase.",
-                            color = Color(0xFF64748B),
-                            fontSize = 12.sp
-                        )
-                    }
-                }
-            }
-
-            // Active Announcement Card
-            EzzCard(
-                modifier = Modifier.weight(1f),
-                variant = EzzCardVariant.OUTLINED,
-                borderColor = Color(0xFF1E222D)
-            ) {
-                Column(modifier = Modifier.padding(18.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "ACTIVE ANNOUNCEMENTS",
-                            color = Color(0xFF94A3B8),
-                            fontSize = 11.5.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "Manage →",
-                            color = Color.White,
-                            fontSize = 11.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.clickable { onNavigateToTab(AdminManagerTab.ANNOUNCEMENTS) }
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    val activeAnn = announcements.filter { it.isActive }
-                    if (activeAnn.isNotEmpty()) {
-                        activeAnn.take(2).forEach { ann ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = ann.title,
-                                        color = Color.White,
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Text(
-                                        text = ann.message,
-                                        color = Color(0xFF94A3B8),
-                                        fontSize = 11.5.sp,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                                EzzBadge(text = "Priority ${ann.priority}", variant = EzzBadgeVariant.NEUTRAL)
-                            }
-                        }
-                    } else {
-                        Text(
-                            text = "No active announcements in the broadcast stream.",
+                            text = "No releases currently found on GitHub.",
                             color = Color(0xFF64748B),
                             fontSize = 12.sp
                         )
@@ -893,23 +499,18 @@ private fun AdminSessionDetail(label: String, value: String, modifier: Modifier 
 @Composable
 private fun AdminReleasesTab(
     viewModel: AppViewModel,
-    releases: List<SupabaseLauncherReleaseDto>,
-    isLoading: Boolean,
-    onToggleLatest: (SupabaseLauncherReleaseDto, Boolean) -> Unit,
-    onDeleteRelease: (SupabaseLauncherReleaseDto) -> Unit
+    releases: List<LauncherReleaseDto>,
+    isLoading: Boolean
 ) {
     val gitHubReleases by viewModel.gitHubReleases.collectAsState()
     val isFetchingGitHub by viewModel.isFetchingGitHubReleases.collectAsState()
     val publishStep by viewModel.releasePublishStep.collectAsState()
 
     var searchQuery by remember { mutableStateOf("") }
-    var selectedFilter by remember { mutableStateOf("ALL") }
     var isCreatingRelease by remember { mutableStateOf(false) }
     var selectedGitHubReleaseForDetails by remember { mutableStateOf<GitHubReleaseDto?>(null) }
-    var selectedSupabaseReleaseForDetails by remember { mutableStateOf<SupabaseLauncherReleaseDto?>(null) }
 
-    val latestSupabase = remember(releases) { releases.find { it.isLatest } ?: releases.firstOrNull() }
-    val latestGitHub = remember(gitHubReleases) { gitHubReleases.firstOrNull() }
+    val latestRelease = remember(releases) { releases.find { it.isLatest } ?: releases.firstOrNull() }
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -931,9 +532,9 @@ private fun AdminReleasesTab(
             )
 
             AdminMetricCard(
-                title = "SUPABASE LATEST",
-                value = if (latestSupabase != null) "v${latestSupabase.version}" else "None",
-                subtext = if (latestSupabase != null) "User update target" else "No release cataloged",
+                title = "LATEST RELEASE",
+                value = if (latestRelease != null) "v${latestRelease.version}" else "None",
+                subtext = if (latestRelease != null) "User update target" else "No release found",
                 icon = Icons.Default.CloudDone,
                 accentColor = Color(0xFF6366F1),
                 modifier = Modifier.weight(1f),
@@ -967,44 +568,17 @@ private fun AdminReleasesTab(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                EzzTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = "Search releases by version or tag...",
-                    leadingIcon = Icons.Default.Search,
-                    modifier = Modifier.width(280.dp)
-                )
-
-                // Quick Filters
-                Row(
-                    modifier = Modifier
-                        .background(Color(0xFF0F1218), RoundedCornerShape(6.dp))
-                        .padding(2.dp)
-                ) {
-                    listOf("ALL" to "All", "GITHUB" to "GitHub", "SUPABASE" to "Supabase").forEach { (key, label) ->
-                        val isSelected = selectedFilter == key
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
-                                .background(if (isSelected) Color(0xFF1E2638) else Color.Transparent)
-                                .clickable { selectedFilter = key }
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = label,
-                                color = if (isSelected) Color.White else Color(0xFF94A3B8),
-                                fontSize = 11.sp,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                            )
-                        }
-                    }
-                }
-            }
+            EzzTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                placeholder = "Search releases by version or tag...",
+                leadingIcon = Icons.Default.Search,
+                modifier = Modifier.width(320.dp)
+            )
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 EzzButton(
-                    text = if (isFetchingGitHub) "Syncing..." else "Refresh",
+                    text = if (isFetchingGitHub) "Refreshing..." else "Refresh",
                     icon = Icons.Default.Refresh,
                     variant = EzzButtonVariant.SECONDARY,
                     size = EzzButtonSize.SMALL,
@@ -1046,28 +620,15 @@ private fun AdminReleasesTab(
                 CircularProgressIndicator(color = Color.White, modifier = Modifier.size(28.dp))
             }
         } else {
-            // Unify releases for display
-            val displayedGitHubReleases = remember(gitHubReleases, searchQuery, selectedFilter) {
-                if (selectedFilter == "SUPABASE") emptyList()
-                else gitHubReleases.filter {
+            val displayedGitHubReleases = remember(gitHubReleases, searchQuery) {
+                gitHubReleases.filter {
                     searchQuery.isBlank() ||
                     it.tagName.contains(searchQuery, ignoreCase = true) ||
                     (it.name?.contains(searchQuery, ignoreCase = true) == true)
                 }
             }
 
-            val displayedSupabaseReleases = remember(releases, searchQuery, selectedFilter) {
-                if (selectedFilter == "GITHUB") emptyList()
-                else releases.filter {
-                    searchQuery.isBlank() ||
-                    it.version.contains(searchQuery, ignoreCase = true) ||
-                    (it.releaseNotes?.contains(searchQuery, ignoreCase = true) == true)
-                }
-            }
-
-            val isEmpty = displayedGitHubReleases.isEmpty() && displayedSupabaseReleases.isEmpty()
-
-            if (isEmpty) {
+            if (displayedGitHubReleases.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     EzzEmptyState(
                         title = "No Releases Found",
@@ -1083,232 +644,97 @@ private fun AdminReleasesTab(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     contentPadding = PaddingValues(bottom = 16.dp)
                 ) {
-                    // GitHub Releases
-                    if (selectedFilter != "SUPABASE") {
-                        items(displayedGitHubReleases, key = { "gh-${it.id}" }) { gh ->
-                            val cleanVer = gh.tagName.removePrefix("v").trim()
-                            val matchingSupabase = releases.find { it.version.equals(cleanVer, ignoreCase = true) }
-                            val hasInstaller = gh.assets.any { it.name.contains("Setup", ignoreCase = true) && it.name.endsWith(".exe", ignoreCase = true) }
-                            val hasExe = gh.assets.any { it.name.endsWith(".exe", ignoreCase = true) && !it.name.contains("Setup", ignoreCase = true) }
+                    items(displayedGitHubReleases, key = { "gh-${it.id}" }) { gh ->
+                        val cleanVer = gh.tagName.removePrefix("v").trim()
+                        val isLatestTag = latestRelease?.version?.equals(cleanVer, ignoreCase = true) == true
+                        val hasInstaller = gh.assets.any { it.name.contains("Setup", ignoreCase = true) && it.name.endsWith(".exe", ignoreCase = true) }
+                        val hasExe = gh.assets.any { it.name.endsWith(".exe", ignoreCase = true) && !it.name.contains("Setup", ignoreCase = true) }
 
-                            EzzCard(
-                                modifier = Modifier.fillMaxWidth(),
-                                variant = EzzCardVariant.OUTLINED,
-                                borderColor = if (matchingSupabase?.isLatest == true) Color(0xFF1E3A2F) else Color(0xFF1A1E29)
+                        EzzCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            variant = EzzCardVariant.OUTLINED,
+                            borderColor = if (isLatestTag) Color(0xFF1E3A2F) else Color(0xFF1A1E29)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    // Version & Title
-                                    Column(modifier = Modifier.weight(2.2f)) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Text(
-                                                text = gh.tagName,
-                                                color = Color.White,
-                                                fontSize = 13.5.sp,
-                                                fontWeight = FontWeight.Bold
-                                            )
-                                            if (gh.draft) {
-                                                Spacer(modifier = Modifier.width(6.dp))
-                                                EzzBadge(text = "DRAFT", variant = EzzBadgeVariant.WARNING)
-                                            }
-                                            if (matchingSupabase?.isLatest == true) {
-                                                Spacer(modifier = Modifier.width(6.dp))
-                                                EzzBadge(text = "LATEST", variant = EzzBadgeVariant.SUCCESS)
-                                            }
-                                        }
-                                        Spacer(modifier = Modifier.height(2.dp))
+                                Column(modifier = Modifier.weight(2.2f)) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
-                                            text = gh.name ?: "Release ${gh.tagName}",
-                                            color = Color(0xFF94A3B8),
-                                            fontSize = 11.5.sp,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
+                                            text = gh.tagName,
+                                            color = Color.White,
+                                            fontSize = 13.5.sp,
+                                            fontWeight = FontWeight.Bold
                                         )
-                                    }
-
-                                    // Host & Status
-                                    Column(modifier = Modifier.weight(1.8f)) {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                            EzzBadge(text = "GITHUB", variant = EzzBadgeVariant.PRIMARY)
-                                            if (matchingSupabase != null) {
-                                                EzzBadge(text = "SYNCED", variant = EzzBadgeVariant.SUCCESS)
-                                            } else {
-                                                EzzBadge(text = "NOT SYNCED", variant = EzzBadgeVariant.NEUTRAL)
-                                            }
+                                        if (gh.draft) {
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                            EzzBadge(text = "DRAFT", variant = EzzBadgeVariant.WARNING)
                                         }
-                                        if (matchingSupabase?.isRequired == true) {
-                                            Spacer(modifier = Modifier.height(2.dp))
-                                            EzzBadge(text = "MANDATORY", variant = EzzBadgeVariant.DANGER)
+                                        if (isLatestTag) {
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                            EzzBadge(text = "LATEST", variant = EzzBadgeVariant.SUCCESS)
                                         }
                                     }
-
-                                    // Artifacts
-                                    Column(modifier = Modifier.weight(2f)) {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                            if (hasInstaller) {
-                                                EzzBadge(text = "Setup.exe", variant = EzzBadgeVariant.SUCCESS)
-                                            }
-                                            if (hasExe) {
-                                                EzzBadge(text = "EzzLauncher.exe", variant = EzzBadgeVariant.NEUTRAL)
-                                            }
-                                        }
-                                        Spacer(modifier = Modifier.height(2.dp))
-                                        Text(
-                                            text = "${gh.assets.size} asset(s) attached",
-                                            color = Color(0xFF64748B),
-                                            fontSize = 11.sp
-                                        )
-                                    }
-
-                                    // Published At
+                                    Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = gh.publishedAt?.take(10) ?: gh.createdAt?.take(10) ?: "Unknown",
+                                        text = gh.name ?: "Release ${gh.tagName}",
                                         color = Color(0xFF94A3B8),
                                         fontSize = 11.5.sp,
-                                        modifier = Modifier.weight(1.5f)
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
-
-                                    // Actions
-                                    Row(
-                                        modifier = Modifier.weight(2.2f),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        EzzButton(
-                                            text = "Details",
-                                            variant = EzzButtonVariant.GHOST,
-                                            size = EzzButtonSize.SMALL,
-                                            onClick = { selectedGitHubReleaseForDetails = gh }
-                                        )
-
-                                        if (gh.htmlUrl != null) {
-                                            EzzButton(
-                                                text = "GitHub",
-                                                icon = Icons.Default.OpenInNew,
-                                                variant = EzzButtonVariant.OUTLINE,
-                                                size = EzzButtonSize.SMALL,
-                                                onClick = { viewModel.platformBridge.openUrl(gh.htmlUrl) }
-                                            )
-                                        }
-
-                                        if (matchingSupabase == null) {
-                                            EzzButton(
-                                                text = "Sync",
-                                                icon = Icons.Default.Sync,
-                                                variant = EzzButtonVariant.SECONDARY,
-                                                size = EzzButtonSize.SMALL,
-                                                onClick = {
-                                                    viewModel.syncGitHubReleaseToSupabase(
-                                                        release = gh,
-                                                        isLatest = true,
-                                                        isRequired = false
-                                                    )
-                                                }
-                                            )
-                                        }
-                                    }
                                 }
-                            }
-                        }
-                    }
 
-                    // Supabase Only Releases (if not already listed in GitHub)
-                    if (selectedFilter != "GITHUB") {
-                        val supabaseOnly = displayedSupabaseReleases.filter { s ->
-                            gitHubReleases.none { it.tagName.removePrefix("v").equals(s.version.removePrefix("v"), ignoreCase = true) }
-                        }
+                                Column(modifier = Modifier.weight(1.8f)) {
+                                    EzzBadge(text = "GITHUB", variant = EzzBadgeVariant.PRIMARY)
+                                }
 
-                        items(supabaseOnly, key = { "sb-${it.id}" }) { rel ->
-                            EzzCard(
-                                modifier = Modifier.fillMaxWidth(),
-                                variant = EzzCardVariant.OUTLINED,
-                                borderColor = if (rel.isLatest) Color(0xFF1E3A2F) else Color(0xFF1A1E29)
-                            ) {
+                                Column(modifier = Modifier.weight(2f)) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        if (hasInstaller) {
+                                            EzzBadge(text = "Setup.exe", variant = EzzBadgeVariant.SUCCESS)
+                                        }
+                                        if (hasExe) {
+                                            EzzBadge(text = "EzzLauncher.exe", variant = EzzBadgeVariant.NEUTRAL)
+                                        }
+                                    }
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = "${gh.assets.size} asset(s) attached",
+                                        color = Color(0xFF64748B),
+                                        fontSize = 11.sp
+                                    )
+                                }
+
+                                Text(
+                                    text = gh.publishedAt?.take(10) ?: gh.createdAt?.take(10) ?: "Unknown",
+                                    color = Color(0xFF94A3B8),
+                                    fontSize = 11.5.sp,
+                                    modifier = Modifier.weight(1.5f)
+                                )
+
                                 Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                                    modifier = Modifier.weight(2.2f),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    // Version
-                                    Column(modifier = Modifier.weight(2.2f)) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Text(
-                                                text = "v${rel.version}",
-                                                color = Color.White,
-                                                fontSize = 13.5.sp,
-                                                fontWeight = FontWeight.Bold
-                                            )
-                                            if (rel.isLatest) {
-                                                Spacer(modifier = Modifier.width(6.dp))
-                                                EzzBadge(text = "LATEST", variant = EzzBadgeVariant.SUCCESS)
-                                            }
-                                        }
-                                        Spacer(modifier = Modifier.height(2.dp))
-                                        Text(
-                                            text = rel.title ?: "Ezz Launcher ${rel.version}",
-                                            color = Color(0xFF94A3B8),
-                                            fontSize = 11.5.sp,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
-
-                                    // Host & Status
-                                    Column(modifier = Modifier.weight(1.8f)) {
-                                        EzzBadge(text = "SUPABASE ONLY", variant = EzzBadgeVariant.NEUTRAL)
-                                        if (rel.isRequired) {
-                                            Spacer(modifier = Modifier.height(2.dp))
-                                            EzzBadge(text = "REQUIRED", variant = EzzBadgeVariant.WARNING)
-                                        }
-                                    }
-
-                                    // Artifacts
-                                    Column(modifier = Modifier.weight(2f)) {
-                                        if (rel.installerUrl != null) {
-                                            EzzBadge(text = "Setup.exe", variant = EzzBadgeVariant.SUCCESS)
-                                        } else if (rel.downloadUrl != null) {
-                                            EzzBadge(text = "Download URL", variant = EzzBadgeVariant.PRIMARY)
-                                        } else {
-                                            Text("No artifact URL", color = Color(0xFF64748B), fontSize = 11.sp)
-                                        }
-                                    }
-
-                                    // Published At
-                                    Text(
-                                        text = rel.publishedAt?.take(10) ?: rel.createdAt?.take(10) ?: "Unknown",
-                                        color = Color(0xFF94A3B8),
-                                        fontSize = 11.5.sp,
-                                        modifier = Modifier.weight(1.5f)
+                                    EzzButton(
+                                        text = "Details",
+                                        variant = EzzButtonVariant.GHOST,
+                                        size = EzzButtonSize.SMALL,
+                                        onClick = { selectedGitHubReleaseForDetails = gh }
                                     )
 
-                                    // Actions
-                                    Row(
-                                        modifier = Modifier.weight(2.2f),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        if (!rel.isLatest) {
-                                            EzzButton(
-                                                text = "Make Latest",
-                                                variant = EzzButtonVariant.OUTLINE,
-                                                size = EzzButtonSize.SMALL,
-                                                onClick = { onToggleLatest(rel, true) }
-                                            )
-                                        }
-
-                                        EzzButton(
-                                            text = "Delete",
-                                            icon = Icons.Default.Delete,
-                                            variant = EzzButtonVariant.DANGER,
-                                            size = EzzButtonSize.SMALL,
-                                            onClick = { onDeleteRelease(rel) }
-                                        )
-                                    }
+                                    EzzButton(
+                                        text = "GitHub",
+                                        icon = Icons.Default.OpenInNew,
+                                        variant = EzzButtonVariant.OUTLINE,
+                                        size = EzzButtonSize.SMALL,
+                                        onClick = { viewModel.platformBridge.openUrl(gh.htmlUrl) }
+                                    )
                                 }
                             }
                         }
@@ -1329,7 +755,7 @@ private fun AdminReleasesTab(
                 """## What's New in Ezz Launcher v1.0.1
 - Official Admin Release Management Center
 - Strict Microsoft Administrator authentication (KrysolDev canonical verification)
-- Live GitHub Release asset upload and Supabase update synchronization
+- Live GitHub Release asset upload
 - Automatic in-place updater with SHA-256 integrity verification
 - Buttery-smooth sidebar interactions and UI polish
 - Full user profile, account, and modpack preservation"""
@@ -1347,9 +773,6 @@ private fun AdminReleasesTab(
         }
         val existsOnGithub = remember(cleanVer, gitHubReleases) {
             gitHubReleases.any { it.tagName.removePrefix("v").equals(cleanVer, ignoreCase = true) }
-        }
-        val existsOnSupabase = remember(cleanVer, releases) {
-            releases.any { it.version.removePrefix("v").equals(cleanVer, ignoreCase = true) }
         }
 
         // Check local files
@@ -1400,7 +823,7 @@ private fun AdminReleasesTab(
             ) {
                 // Header Note
                 Text(
-                    text = "Publish a production release to official GitHub repository (Krysoldev/Ezz-Launcher) and synchronize release metadata with Supabase. All active Ezz Launcher clients will immediately receive this update.",
+                    text = "Publish a production release to official GitHub repository (Krysoldev/Ezz-Launcher). All active Ezz Launcher clients will detect this update from GitHub Releases.",
                     color = Color(0xFF94A3B8),
                     fontSize = 12.sp
                 )
@@ -1466,14 +889,6 @@ private fun AdminReleasesTab(
                             }
                         }
                     }
-                    is ReleasePublishStep.SyncingSupabase -> {
-                        ReleasePipelineBanner(
-                            title = "SYNCHRONIZING SUPABASE CATALOG",
-                            message = "Publishing release metadata and download URLs to Supabase database...",
-                            color = Color(0xFF3B82F6),
-                            isLoading = true
-                        )
-                    }
                     is ReleasePublishStep.Success -> {
                         Box(
                             modifier = Modifier
@@ -1490,7 +905,7 @@ private fun AdminReleasesTab(
                                     Text(text = "RELEASE PUBLISHED SUCCESSFULLY!", color = Color(0xFF10B981), fontSize = 12.5.sp, fontWeight = FontWeight.Black)
                                 }
                                 Text(
-                                    text = "Release v${step.version} is now officially published to GitHub and synchronized with Supabase. Client launchers can now detect and download the update.",
+                                    text = "Release v${step.version} is now officially published to GitHub Releases. Client launchers can now detect and download the update.",
                                     color = Color(0xFFCBD5E1),
                                     fontSize = 11.5.sp
                                 )
@@ -1528,18 +943,9 @@ private fun AdminReleasesTab(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(Icons.Default.Warning, contentDescription = null, tint = Color(0xFFF59E0B), modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text(text = "PARTIAL SUCCESS: GITHUB PUBLISHED / SUPABASE SYNC FAILED", color = Color(0xFFF59E0B), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    Text(text = "PARTIAL SUCCESS: CHECK GITHUB RELEASE", color = Color(0xFFF59E0B), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 }
                                 Text(text = step.message, color = Color(0xFFCBD5E1), fontSize = 11.5.sp)
-                                if (step.existingRelease != null) {
-                                    EzzButton(
-                                        text = "Retry Supabase Sync Now",
-                                        icon = Icons.Default.Sync,
-                                        size = EzzButtonSize.SMALL,
-                                        variant = EzzButtonVariant.PRIMARY,
-                                        onClick = { viewModel.syncGitHubReleaseToSupabase(step.existingRelease, isLatest = isLatest, isRequired = isRequired) }
-                                    )
-                                }
                             }
                         }
                     }
@@ -1591,9 +997,9 @@ private fun AdminReleasesTab(
                             Spacer(modifier = Modifier.height(3.dp))
                             Text("Must be semantic versioning (e.g. 1.0.1)", color = Color(0xFFEF4444), fontSize = 11.sp)
                         }
-                        if (existsOnGithub || existsOnSupabase) {
+                        if (existsOnGithub) {
                             Spacer(modifier = Modifier.height(3.dp))
-                            Text("Warning: Version $version already exists on ${if (existsOnGithub) "GitHub" else ""} ${if (existsOnSupabase) "Supabase" else ""}", color = Color(0xFFF59E0B), fontSize = 11.sp)
+                            Text("Warning: Version $version already exists on GitHub", color = Color(0xFFF59E0B), fontSize = 11.sp)
                         }
                     }
 
@@ -1910,386 +1316,7 @@ private fun formatBytes(bytes: Long?): String {
 }
 
 // =========================================================================
-// TAB 3: ANNOUNCEMENTS
-// =========================================================================
-
-@Composable
-private fun AdminAnnouncementsTab(
-    announcements: List<SupabaseAnnouncementDto>,
-    isLoading: Boolean,
-    onCreateAnnouncement: () -> Unit,
-    onEditAnnouncement: (SupabaseAnnouncementDto) -> Unit,
-    onDeleteAnnouncement: (SupabaseAnnouncementDto) -> Unit,
-    onToggleActive: (SupabaseAnnouncementDto, Boolean) -> Unit
-) {
-    var searchQuery by remember { mutableStateOf("") }
-
-    val filtered = remember(announcements, searchQuery) {
-        if (searchQuery.isBlank()) announcements
-        else announcements.filter {
-            it.title.contains(searchQuery, ignoreCase = true) ||
-            it.message.contains(searchQuery, ignoreCase = true)
-        }
-    }
-
-    Column(modifier = Modifier.fillMaxSize()) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            EzzTextField(
-                value = searchQuery,
-                onValueChange = { searchQuery = it },
-                placeholder = "Search announcements...",
-                leadingIcon = Icons.Default.Search,
-                modifier = Modifier.width(320.dp)
-            )
-
-            EzzButton(
-                text = "New Announcement",
-                icon = Icons.Default.Add,
-                variant = EzzButtonVariant.PRIMARY,
-                size = EzzButtonSize.SMALL,
-                onClick = onCreateAnnouncement
-            )
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Table Header
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(Color(0xFF0F1218), RoundedCornerShape(6.dp))
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text("TITLE & MESSAGE", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(3f))
-            Text("TYPE", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Text("PRIORITY", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Text("ACTIVE", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Text("ACTIONS", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1.5f))
-        }
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        if (isLoading && announcements.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Color.White, modifier = Modifier.size(28.dp))
-            }
-        } else if (filtered.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                EzzEmptyState(
-                    title = "No Announcements",
-                    description = if (searchQuery.isNotBlank()) "No announcements match '$searchQuery'" else "Create an announcement to broadcast news to all launcher users",
-                    icon = Icons.Default.Campaign,
-                    actionLabel = "Create Announcement",
-                    onAction = onCreateAnnouncement
-                )
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                contentPadding = PaddingValues(bottom = 16.dp)
-            ) {
-                items(filtered, key = { it.id }) { ann ->
-                    EzzCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        variant = EzzCardVariant.OUTLINED,
-                        borderColor = if (ann.isActive) Color(0xFF1E3A2F) else Color(0xFF1A1E29)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            // Title & Message
-                            Column(modifier = Modifier.weight(3f)) {
-                                Text(
-                                    text = ann.title,
-                                    color = Color.White,
-                                    fontSize = 13.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    text = ann.message,
-                                    color = Color(0xFF94A3B8),
-                                    fontSize = 11.5.sp,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-
-                            // Type
-                            Box(modifier = Modifier.weight(1f)) {
-                                val variant = when (ann.type.lowercase()) {
-                                    "warning" -> EzzBadgeVariant.WARNING
-                                    "error" -> EzzBadgeVariant.DANGER
-                                    else -> EzzBadgeVariant.NEUTRAL
-                                }
-                                EzzBadge(text = ann.type.uppercase(), variant = variant)
-                            }
-
-                            // Priority
-                            Text(
-                                text = "P${ann.priority}",
-                                color = Color.White,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-
-                            // Active Toggle
-                            Box(modifier = Modifier.weight(1f)) {
-                                EzzToggle(
-                                    checked = ann.isActive,
-                                    onCheckedChange = { onToggleActive(ann, it) }
-                                )
-                            }
-
-                            // Actions
-                            Row(
-                                modifier = Modifier.weight(1.5f),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                EzzButton(
-                                    text = "Edit",
-                                    icon = Icons.Default.Edit,
-                                    variant = EzzButtonVariant.OUTLINE,
-                                    size = EzzButtonSize.SMALL,
-                                    onClick = { onEditAnnouncement(ann) }
-                                )
-                                EzzButton(
-                                    text = "Delete",
-                                    icon = Icons.Default.Delete,
-                                    variant = EzzButtonVariant.DANGER,
-                                    size = EzzButtonSize.SMALL,
-                                    onClick = { onDeleteAnnouncement(ann) }
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-// =========================================================================
-// TAB 4: REMOTE CONFIG & FEATURE FLAGS
-// =========================================================================
-
-@Composable
-private fun AdminFlagsAndConfigTab(
-    featureFlags: List<SupabaseFeatureFlagDto>,
-    launcherConfigs: List<SupabaseLauncherConfigDto>,
-    isLoading: Boolean,
-    onToggleFlag: (String, Boolean) -> Unit,
-    onEditConfig: (SupabaseLauncherConfigDto) -> Unit,
-    onToggleMaintenance: (Boolean) -> Unit
-) {
-    val isMaint = launcherConfigs.find { it.key == "maintenance_mode" }?.value?.equals("true", ignoreCase = true) ?: false
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
-    ) {
-        // Maintenance Mode Emergency Control Card
-        EzzCard(
-            modifier = Modifier.fillMaxWidth(),
-            variant = EzzCardVariant.OUTLINED,
-            borderColor = if (isMaint) Color(0xFFEF4444) else Color(0xFF1E222D),
-            backgroundColor = if (isMaint) Color(0xFF1A0E13) else Color(0xFF10131A)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(18.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                    Box(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(if (isMaint) Color(0xFFEF4444).copy(alpha = 0.2f) else Color(0xFF10B981).copy(alpha = 0.2f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = if (isMaint) Icons.Default.Warning else Icons.Default.CloudDone,
-                            contentDescription = null,
-                            tint = if (isMaint) Color(0xFFEF4444) else Color(0xFF10B981),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(14.dp))
-                    Column {
-                        Text(
-                            text = "LAUNCHER MAINTENANCE MODE",
-                            color = Color.White,
-                            fontSize = 13.5.sp,
-                            fontWeight = FontWeight.Black
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = if (isMaint) "MAINTENANCE ACTIVE: Non-admin users are blocked from playing." else "Operational: All launcher instances & services are online.",
-                            color = if (isMaint) Color(0xFFEF4444) else Color(0xFF94A3B8),
-                            fontSize = 11.5.sp
-                        )
-                    }
-                }
-
-                EzzToggle(
-                    checked = isMaint,
-                    onCheckedChange = onToggleMaintenance
-                )
-            }
-        }
-
-        // Section: Remote Config Key-Value Variables
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = "REMOTE LAUNCHER CONFIGURATION",
-                color = Color.White,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = 0.5.sp
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "Global dynamic variables applied to all client installations on launch.",
-                color = Color(0xFF94A3B8),
-                fontSize = 11.5.sp
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            launcherConfigs.forEach { conf ->
-                EzzCard(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                    variant = EzzCardVariant.OUTLINED,
-                    borderColor = Color(0xFF1A1E29)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = conf.key,
-                                color = Color.White,
-                                fontSize = 12.5.sp,
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.Bold
-                            )
-                            val desc = conf.description
-                            if (!desc.isNullOrBlank()) {
-                                Text(
-                                    text = desc,
-                                    color = Color(0xFF64748B),
-                                    fontSize = 11.sp
-                                )
-                            }
-                        }
-
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = conf.value,
-                                color = Color(0xFF38BDF8),
-                                fontSize = 12.sp,
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(end = 12.dp)
-                            )
-
-                            EzzButton(
-                                text = "Edit",
-                                icon = Icons.Default.Edit,
-                                variant = EzzButtonVariant.OUTLINE,
-                                size = EzzButtonSize.SMALL,
-                                onClick = { onEditConfig(conf) }
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // Section: Feature Flags
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = "DYNAMIC FEATURE FLAGS",
-                color = Color.White,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = 0.5.sp
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "Remotely toggle features without requiring client updates.",
-                color = Color(0xFF94A3B8),
-                fontSize = 11.5.sp
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            featureFlags.forEach { flag ->
-                EzzCard(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                    variant = EzzCardVariant.OUTLINED,
-                    borderColor = if (flag.enabled) Color(0xFF1E3A2F) else Color(0xFF1A1E29)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = flag.featureKey,
-                                    color = Color.White,
-                                    fontSize = 12.5.sp,
-                                    fontFamily = FontFamily.Monospace,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                EzzBadge(
-                                    text = if (flag.enabled) "ENABLED" else "DISABLED",
-                                    variant = if (flag.enabled) EzzBadgeVariant.SUCCESS else EzzBadgeVariant.NEUTRAL
-                                )
-                            }
-                            val flagDesc = flag.description
-                            if (!flagDesc.isNullOrBlank()) {
-                                Text(
-                                    text = flagDesc,
-                                    color = Color(0xFF64748B),
-                                    fontSize = 11.sp
-                                )
-                            }
-                        }
-
-                        EzzToggle(
-                            checked = flag.enabled,
-                            onCheckedChange = { onToggleFlag(flag.featureKey, it) }
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-// =========================================================================
-// TAB 5: SECURITY & AUDIT
+// TAB 3: SECURITY & AUDIT
 // =========================================================================
 
 @Composable
@@ -2329,7 +1356,7 @@ private fun AdminSecurityAuditTab(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = "Admin Manager access is governed by strict zero-trust identity verification. Access is permitted if and only if all four conditions are met simultaneously:",
+                    text = "Admin Manager access is governed by strict identity verification. Access is permitted if and only if all three conditions are met simultaneously:",
                     color = Color(0xFF94A3B8),
                     fontSize = 12.sp,
                     lineHeight = 18.sp
@@ -2354,12 +1381,6 @@ private fun AdminSecurityAuditTab(
                     description = "Username must be 'KrysolDev' AND immutable Minecraft UUID must match 'ad17221c-781d-4ec5-aca6-f5069fbced7b'.",
                     isPassed = account?.username.equals("KrysolDev", ignoreCase = true) &&
                                account?.uuid?.replace("-", "").equals("ad17221c781d4ec5aca6f5069fbced7b", ignoreCase = true)
-                )
-
-                SecurityCheckItem(
-                    title = "4. Remote Server-Side RPC Verification",
-                    description = "Supabase PostgreSQL function 'is_admin_user' verifies operator credentials against protected admin tables.",
-                    isPassed = true
                 )
             }
         }

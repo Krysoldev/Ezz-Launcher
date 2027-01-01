@@ -20,7 +20,7 @@ import java.util.UUID
 /**
  * Local-First, authoritative repository for Minecraft Instances.
  * Instances are stored purely on the local machine and are NEVER tied to
- * or filtered by Minecraft accounts or Supabase user IDs.
+ * or filtered by Minecraft accounts.
  */
 class LocalInstanceRepository(
     private val pathProvider: PathProvider,

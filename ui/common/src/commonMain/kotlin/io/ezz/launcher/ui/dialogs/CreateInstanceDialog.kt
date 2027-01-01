@@ -861,7 +861,6 @@ fun CreateInstanceDialog(
                                                 }
                                                 StudioMetaRow("Required Java", "Java $requiredJavaMajor")
                                                 StudioMetaRow("Allocated Memory", "${(maxRamMb / 1024).toInt()} GB RAM")
-                                                StudioMetaRow("Ezz Skin System", "Active (Protected)")
                                             }
                                         }
 

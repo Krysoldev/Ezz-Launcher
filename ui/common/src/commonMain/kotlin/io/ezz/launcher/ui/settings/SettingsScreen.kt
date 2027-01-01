@@ -30,7 +30,7 @@ import io.ezz.launcher.core.model.runtime.JavaRuntime
 import io.ezz.launcher.core.model.runtime.LauncherSettings
 import io.ezz.launcher.core.runtime.detector.SystemMemoryInfo
 import io.ezz.launcher.core.storage.github.GitHubConnectionStatus
-import io.ezz.launcher.core.storage.supabase.SupabaseLauncherReleaseDto
+import io.ezz.launcher.core.storage.repository.LauncherReleaseDto
 import io.ezz.launcher.ui.components.*
 import io.ezz.launcher.ui.viewmodel.AppViewModel
 import io.ezz.launcher.ui.viewmodel.NavigationScreen
@@ -61,7 +61,7 @@ fun SettingsScreen(
 
     var showAdminReleaseModal by remember { mutableStateOf(false) }
     var showGitHubConnectModal by remember { mutableStateOf(false) }
-    var showChangelogModal by remember { mutableStateOf<SupabaseLauncherReleaseDto?>(null) }
+    var showChangelogModal by remember { mutableStateOf<LauncherReleaseDto?>(null) }
 
     val isMicrosoft = selectedAccount is MicrosoftAccount && selectedAccount?.type == io.ezz.launcher.core.model.account.AccountType.MICROSOFT
     val isVerifiedAdmin = isMicrosoft && (adminStatus is AdminStatus.VerifiedAdmin)
@@ -1504,7 +1504,6 @@ private fun AdminReleaseManagerModal(
                     is ReleasePublishStep.Validating -> StepBanner(step.message, Color(0xFF8B5CF6))
                     is ReleasePublishStep.Uploading -> StepBanner("Uploading ${step.fileName} (${(step.progress * 100).toInt()}%)...", Color(0xFF8B5CF6))
                     is ReleasePublishStep.Publishing -> StepBanner(step.message, Color(0xFF8B5CF6))
-                    is ReleasePublishStep.SyncingSupabase -> StepBanner("Synchronizing release metadata with Supabase...", Color(0xFF3B82F6))
                     is ReleasePublishStep.Success -> {
                         Box(
                             modifier = Modifier
@@ -1516,7 +1515,7 @@ private fun AdminReleaseManagerModal(
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(text = "Release Published Successfully!", color = Color(0xFF10B981), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                                Text(text = "GitHub release created and Supabase update catalog synchronized.", color = Color(0xFFCBD5E1), fontSize = 11.sp)
+                                Text(text = "GitHub release published and ready for launcher clients.", color = Color(0xFFCBD5E1), fontSize = 11.sp)
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     EzzButton(
                                         text = "View on GitHub",

@@ -1,7 +1,6 @@
 package io.ezz.launcher.core.storage.github
 
 import io.ezz.launcher.core.network.client.HttpClientFactory
-import io.ezz.launcher.core.storage.repository.LauncherReleaseRepository
 import io.ezz.launcher.core.storage.vault.SecureVault
 import io.ktor.client.HttpClient
 import io.ktor.client.request.delete
@@ -59,7 +58,6 @@ sealed interface ReleasePublishState {
         val gitHubUrl: String,
         val assets: List<GitHubAssetDto>
     ) : ReleasePublishState
-    data class SyncingSupabase(val version: String) : ReleasePublishState
     data class Published(
         val version: String,
         val gitHubUrl: String,
@@ -104,7 +102,6 @@ data class GitHubReleaseDto(
 
 class GitHubReleaseService(
     private val vault: SecureVault,
-    private val releaseRepository: LauncherReleaseRepository? = null,
     private val httpClient: HttpClient = HttpClientFactory.create(),
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
@@ -444,31 +441,6 @@ class GitHubReleaseService(
             assets = uploadedAssets
         ))
 
-        // 3. Synchronize with Supabase
-        emit(ReleasePublishState.SyncingSupabase(cleanVer))
-        if (releaseRepository != null) {
-            val syncResult = releaseRepository.publishRelease(
-                adminUsername = adminUsername,
-                version = cleanVer,
-                platform = "windows",
-                downloadUrl = canonicalInstallerUrl,
-                releaseNotes = formattedBody,
-                isLatest = !isDraft,
-                isRequired = isRequired
-            )
-
-            if (syncResult.isFailure) {
-                val syncError = syncResult.exceptionOrNull()?.message ?: "Supabase sync error"
-                emit(ReleasePublishState.Failed(
-                    "GitHub release published successfully (${releaseResponse.htmlUrl}), but Supabase catalog synchronization failed: $syncError. Distribution metadata can be synchronized manually.",
-                    stateBeforeFailure = "SYNCING_SUPABASE",
-                    isPartialSuccess = true,
-                    existingRelease = releaseResponse
-                ))
-                return@flow
-            }
-        }
-
         emit(ReleasePublishState.Published(
             version = cleanVer,
             gitHubUrl = releaseResponse.htmlUrl,
@@ -476,31 +448,4 @@ class GitHubReleaseService(
             exeUrl = canonicalExeUrl
         ))
     }.flowOn(dispatcher)
-
-    suspend fun syncReleaseToSupabase(
-        adminUsername: String,
-        release: GitHubReleaseDto,
-        isLatest: Boolean = true,
-        isRequired: Boolean = false
-    ): Result<Unit> = withContext(dispatcher) {
-        if (releaseRepository == null) {
-            return@withContext Result.failure(Exception("Release repository is unavailable."))
-        }
-
-        val cleanVer = release.tagName.trim().removePrefix("v").removePrefix("V")
-        val installerAsset = release.assets.find { it.name.contains("Setup", ignoreCase = true) }
-            ?: release.assets.firstOrNull()
-
-        val downloadUrl = installerAsset?.browserDownloadUrl ?: release.htmlUrl
-
-        releaseRepository.publishRelease(
-            adminUsername = adminUsername,
-            version = cleanVer,
-            platform = "windows",
-            downloadUrl = downloadUrl,
-            releaseNotes = release.body,
-            isLatest = isLatest,
-            isRequired = isRequired
-        )
-    }
 }

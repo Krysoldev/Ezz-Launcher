@@ -64,8 +64,7 @@ data class InstancePerformanceSnapshot(
     val processPriority: ProcessPriority,
     val gcType: GarbageCollectorType,
     val fpsMode: FpsMode = FpsMode.UNLIMITED,
-    val customFpsLimit: Int = 260,
-    val ezzSkinEnabled: Boolean = true
+    val customFpsLimit: Int = 260
 )
 
 @Serializable
@@ -93,7 +92,6 @@ data class Instance(
     val enableDiagnostics: Boolean = false,
     val fpsMode: FpsMode = FpsMode.UNLIMITED,
     val customFpsLimit: Int = 260,
-    val ezzSkinEnabled: Boolean = true,
     val knownGoodSnapshot: InstancePerformanceSnapshot? = null,
     val lastLaunchPreparationMs: Long? = null,
     val isFavorite: Boolean = false
@@ -115,8 +113,7 @@ data class Instance(
             processPriority = processPriority,
             gcType = gcType,
             fpsMode = fpsMode,
-            customFpsLimit = customFpsLimit,
-            ezzSkinEnabled = ezzSkinEnabled
+            customFpsLimit = customFpsLimit
         )
     }
 
@@ -136,8 +133,7 @@ data class Instance(
             processPriority = snapshot.processPriority,
             gcType = snapshot.gcType,
             fpsMode = snapshot.fpsMode,
-            customFpsLimit = snapshot.customFpsLimit,
-            ezzSkinEnabled = snapshot.ezzSkinEnabled
+            customFpsLimit = snapshot.customFpsLimit
         )
     }
 }
