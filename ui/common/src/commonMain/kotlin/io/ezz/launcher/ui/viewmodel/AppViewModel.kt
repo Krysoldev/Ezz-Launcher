@@ -220,7 +220,7 @@ class AppViewModel(
     val secureVault: SecureVault? = null,
     private val scope: CoroutineScope = CoroutineScope(Dispatchers.Main)
 ) {
-    val currentLauncherVersion = "1.0.1"
+    val currentLauncherVersion = "1.0.2"
 
     val vaultRepository: VaultSkinRepository =
         vaultSkinRepository ?: LocalVaultSkinRepository(pathProvider)

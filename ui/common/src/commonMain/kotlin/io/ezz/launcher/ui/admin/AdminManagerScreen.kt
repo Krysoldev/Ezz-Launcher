@@ -748,20 +748,16 @@ private fun AdminReleasesTab(
     // MODAL: CREATE RELEASE (OFFICIAL RELEASE CENTER)
     // =========================================================================
     if (isCreatingRelease) {
-        var version by remember { mutableStateOf("1.0.1") }
-        var releaseTitle by remember { mutableStateOf("Ezz Launcher 1.0.1") }
+        var version by remember { mutableStateOf("1.0.2") }
+        var releaseTitle by remember { mutableStateOf("Ezz Launcher 1.0.2") }
         var releaseNotes by remember {
             mutableStateOf(
-                """## What's New in Ezz Launcher v1.0.1
-- Official Admin Release Management Center
-- Strict Microsoft Administrator authentication (KrysolDev canonical verification)
-- Live GitHub Release asset upload
-- Automatic in-place updater with SHA-256 integrity verification
-- Buttery-smooth sidebar interactions and UI polish
-- Full user profile, account, and modpack preservation"""
+                """## What's New in Ezz Launcher v1.0.2
+- Removed web, Supabase, and Ezz Skin Mod components
+- Simplified launcher release checking and publishing to GitHub Releases"""
             )
         }
-        var installerPath by remember { mutableStateOf("release/EzzLauncher-Setup-1.0.1.exe") }
+        var installerPath by remember { mutableStateOf("release/EzzLauncher-Setup-1.0.2.exe") }
         var exePath by remember { mutableStateOf("release/EzzLauncher.exe") }
         var isLatest by remember { mutableStateOf(true) }
         var isDraft by remember { mutableStateOf(false) }
@@ -990,7 +986,7 @@ private fun AdminReleasesTab(
                                 releaseTitle = "Ezz Launcher ${it.trim().removePrefix("v")}"
                                 installerPath = "release/EzzLauncher-Setup-${it.trim().removePrefix("v")}.exe"
                             },
-                            placeholder = "1.0.1",
+                            placeholder = "1.0.2",
                             modifier = Modifier.fillMaxWidth()
                         )
                         if (!isSemVerValid && version.isNotBlank()) {
@@ -1009,7 +1005,7 @@ private fun AdminReleasesTab(
                         EzzTextField(
                             value = releaseTitle,
                             onValueChange = { releaseTitle = it },
-                            placeholder = "Ezz Launcher 1.0.1",
+                            placeholder = "Ezz Launcher 1.0.2",
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
