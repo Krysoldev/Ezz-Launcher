@@ -57,14 +57,14 @@ fun InstanceFleetEmptyState(
                     modifier = Modifier
                         .size(64.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF10131A))
-                        .border(1.dp, Color(0xFF1B1F2C), CircleShape),
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF242424), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.FilterAltOff,
                         contentDescription = null,
-                        tint = Color(0xFF94A3B8),
+                        tint = Color(0xFFA3A3A3),
                         modifier = Modifier.size(28.dp)
                     )
                 }
@@ -81,7 +81,7 @@ fun InstanceFleetEmptyState(
                     )
                     Text(
                         text = "Try adjusting your search terms or clearing your selected filters",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 13.sp
                     )
                 }
@@ -103,14 +103,14 @@ fun InstanceFleetEmptyState(
                     modifier = Modifier
                         .size(72.dp)
                         .clip(RoundedCornerShape(20.dp))
-                        .background(Color(0xFF10131A))
-                        .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(20.dp)),
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF242424), RoundedCornerShape(20.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.GridView,
                         contentDescription = null,
-                        tint = Color(0xFF8B5CF6),
+                        tint = Color(0xFFFFFFFF),
                         modifier = Modifier.size(34.dp)
                     )
                 }
@@ -127,7 +127,7 @@ fun InstanceFleetEmptyState(
                     )
                     Text(
                         text = "Create a custom Minecraft setup or import a modpack from Modrinth to begin playing.",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 13.sp
                     )
                 }

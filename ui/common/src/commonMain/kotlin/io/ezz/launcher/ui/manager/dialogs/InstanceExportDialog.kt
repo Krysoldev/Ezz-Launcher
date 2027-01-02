@@ -57,12 +57,12 @@ fun InstanceExportDialog(
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(
                     text = "Export '${sourceInstance.name}' into a standalone ZIP package containing mods, configs, resource packs, and instance metadata.",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.5.sp
                 )
 
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Destination ZIP File Path", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Destination ZIP File Path", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     EzzTextField(
                         value = destinationPath,
                         onValueChange = { destinationPath = it },
@@ -82,13 +82,13 @@ fun InstanceExportDialog(
                         onCheckedChange = { includeWorlds = it },
                         colors = CheckboxDefaults.colors(
                             checkedColor = Color.White,
-                            checkmarkColor = Color(0xFF07080A),
-                            uncheckedColor = Color(0xFF64748B)
+                            checkmarkColor = Color(0xFF080808),
+                            uncheckedColor = Color(0xFF737373)
                         )
                     )
                     Text(
                         text = "Include Worlds in export package",
-                        color = Color(0xFFCBD5E1),
+                        color = Color(0xFFD4D4D4),
                         fontSize = 12.5.sp
                     )
                 }
@@ -114,7 +114,7 @@ fun InstanceExportDialog(
                 size = EzzButtonSize.SMALL
             )
         },
-        containerColor = Color(0xFF101318),
+        containerColor = Color(0xFF101010),
         shape = RoundedCornerShape(12.dp)
     )
 }

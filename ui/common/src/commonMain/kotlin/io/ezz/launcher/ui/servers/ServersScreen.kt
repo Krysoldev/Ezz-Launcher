@@ -94,7 +94,7 @@ fun ServersScreen(
                 }
                 Text(
                     text = "Saved multiplayer server addresses, direct connection shortcuts, and ping telemetry",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 12.sp
                 )
             }
@@ -114,8 +114,8 @@ fun ServersScreen(
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF0E1018))
-                .border(1.dp, Color(0xFF1B1E2D), RoundedCornerShape(8.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF222222), RoundedCornerShape(8.dp))
                 .padding(3.dp),
             horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
@@ -124,9 +124,9 @@ fun ServersScreen(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(6.dp))
-                        .background(if (isSelected) Color(0xFF3B1F70) else Color.Transparent)
+                        .background(if (isSelected) Color(0xFF242424) else Color.Transparent)
                         .then(
-                            if (isSelected) Modifier.border(1.dp, Color(0xFF6366F1).copy(alpha = 0.6f), RoundedCornerShape(6.dp))
+                            if (isSelected) Modifier.border(1.dp, Color(0xFFFFFFFF).copy(alpha = 0.6f), RoundedCornerShape(6.dp))
                             else Modifier
                         )
                         .clickable { selectedCategory = index }
@@ -134,7 +134,7 @@ fun ServersScreen(
                 ) {
                     Text(
                         text = label,
-                        color = if (isSelected) Color(0xFFC7D2FE) else Color(0xFF94A3B8),
+                        color = if (isSelected) Color(0xFFD4D4D4) else Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                     )
@@ -150,8 +150,8 @@ fun ServersScreen(
                     .fillMaxSize()
                     .weight(1f)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF0E1018))
-                    .border(1.dp, Color(0xFF1B1E2D), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF222222), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 EzzEmptyState(
@@ -205,8 +205,8 @@ private fun ServerCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF0E1018))
-            .border(1.dp, Color(0xFF1B1E2D), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF222222), RoundedCornerShape(10.dp))
             .padding(14.dp)
     ) {
         Row(
@@ -219,14 +219,14 @@ private fun ServerCard(
                     modifier = Modifier
                         .size(40.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF10121D))
-                        .border(1.dp, Color(0xFF282F4E), RoundedCornerShape(8.dp)),
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Dns,
                         contentDescription = "Server",
-                        tint = Color(0xFFA5B4FC),
+                        tint = Color(0xFFD4D4D4),
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -250,7 +250,7 @@ private fun ServerCard(
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = server.address,
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -298,8 +298,8 @@ private fun AddServerDialog(
             modifier = Modifier
                 .fillMaxWidth(0.95f)
                 .clip(RoundedCornerShape(10.dp))
-                .border(1.dp, Color(0xFF1B1E2D), RoundedCornerShape(10.dp)),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF0E1018))
+                .border(1.dp, Color(0xFF222222), RoundedCornerShape(10.dp)),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFF101010))
         ) {
             Column(modifier = Modifier.padding(22.dp)) {
                 Text(
@@ -311,7 +311,7 @@ private fun AddServerDialog(
                 )
                 Text(
                     text = "Enter server name and IP address (e.g. mc.hypixel.net)",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 12.sp
                 )
 

@@ -8,7 +8,7 @@ plugins {
 
 allprojects {
     group = "io.ezz.launcher"
-    version = "1.0.2"
+    version = "1.0.3"
 }
 
 tasks.register("run") {

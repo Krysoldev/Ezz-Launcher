@@ -55,8 +55,8 @@ fun AddOfflineAccountDialog(
                 .widthIn(max = 420.dp)
                 .fillMaxWidth(0.95f)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF10131A))
-                .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(12.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF242424), RoundedCornerShape(12.dp))
                 .padding(22.dp)
         ) {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
@@ -70,7 +70,7 @@ fun AddOfflineAccountDialog(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF181C26)),
+                                .background(Color(0xFF1C1C1C)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -101,7 +101,7 @@ fun AddOfflineAccountDialog(
 
                 Text(
                     text = "Player Username",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -123,7 +123,7 @@ fun AddOfflineAccountDialog(
 
                 Text(
                     text = "Offline accounts let you launch Minecraft without signing in to Microsoft. Skins and online authentication on official servers will not be available.",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 11.5.sp,
                     lineHeight = 16.sp
                 )
@@ -179,8 +179,8 @@ fun RemoveAccountConfirmationDialog(
                 .widthIn(max = 400.dp)
                 .fillMaxWidth(0.92f)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF10131A))
-                .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(12.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF242424), RoundedCornerShape(12.dp))
                 .padding(22.dp)
         ) {
             Column {
@@ -215,7 +215,7 @@ fun RemoveAccountConfirmationDialog(
 
                 Text(
                     text = "$username will be removed from Ezz Launcher.",
-                    color = Color(0xFFCBD5E1),
+                    color = Color(0xFFD4D4D4),
                     fontSize = 13.sp,
                     lineHeight = 18.sp
                 )

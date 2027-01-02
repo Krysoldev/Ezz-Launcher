@@ -55,8 +55,8 @@ fun InstanceWorkspaceTabNav(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color(0xFF0A0D13))
-            .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(0.dp))
+            .background(Color(0xFF0C0C0C))
+            .border(1.dp, Color(0xFF222222), RoundedCornerShape(0.dp))
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = 24.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -98,31 +98,31 @@ private fun WorkspaceTabButton(
     val isHovered by interaction.collectIsHoveredAsState()
 
     val bg = when {
-        isSelected -> Color(0xFF161A28)
-        isHovered -> Color(0xFF10131A)
+        isSelected -> Color(0xFF1C1C1C)
+        isHovered -> Color(0xFF141414)
         else -> Color.Transparent
     }
 
     val textColor = when {
         isSelected -> Color.White
-        isHovered -> Color(0xFFE2E8F0)
-        else -> Color(0xFF94A3B8)
+        isHovered -> Color(0xFFE5E5E5)
+        else -> Color(0xFFA3A3A3)
     }
 
     val iconColor = when {
-        isSelected -> Color(0xFF8B5CF6)
-        isHovered -> Color(0xFFCBD5E1)
-        else -> Color(0xFF64748B)
+        isSelected -> Color.White
+        isHovered -> Color(0xFFD4D4D4)
+        else -> Color(0xFF737373)
     }
 
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(6.dp))
             .background(bg)
             .border(
                 width = 1.dp,
-                color = if (isSelected) Color(0xFF2E364F) else Color.Transparent,
-                shape = RoundedCornerShape(8.dp)
+                color = if (isSelected) Color(0xFF333333) else Color.Transparent,
+                shape = RoundedCornerShape(6.dp)
             )
             .clickable(
                 interactionSource = interaction,

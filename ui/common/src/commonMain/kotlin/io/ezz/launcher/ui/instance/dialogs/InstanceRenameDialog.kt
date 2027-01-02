@@ -56,8 +56,8 @@ fun InstanceRenameDialog(
             modifier = Modifier
                 .width(440.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFF0C0E14))
-                .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(16.dp))
+                .background(Color(0xFF0C0C0C))
+                .border(1.dp, Color(0xFF242424), RoundedCornerShape(16.dp))
                 .padding(24.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -75,13 +75,13 @@ fun InstanceRenameDialog(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(CircleShape)
-                                .background(Color(0x1A8B5CF6)),
+                                .background(Color(0x14FFFFFF)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.DriveFileRenameOutline,
                                 contentDescription = null,
-                                tint = Color(0xFF8B5CF6),
+                                tint = Color(0xFFFFFFFF),
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -94,7 +94,7 @@ fun InstanceRenameDialog(
                             )
                             Text(
                                 text = "Change the display name of this instance",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 12.sp
                             )
                         }
@@ -104,14 +104,14 @@ fun InstanceRenameDialog(
                         modifier = Modifier
                             .size(30.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF161A24))
+                            .background(Color(0xFF161616))
                             .clickable { onDismiss() },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = "Close",
-                            tint = Color(0xFF94A3B8),
+                            tint = Color(0xFFA3A3A3),
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -121,7 +121,7 @@ fun InstanceRenameDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = "Instance Name",
-                        color = Color(0xFFCBD5E1),
+                        color = Color(0xFFD4D4D4),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )

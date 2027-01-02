@@ -1,7 +1,6 @@
 package io.ezz.launcher.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -20,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -37,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -45,14 +42,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import io.ezz.launcher.ui.theme.EzzMotion
+import io.ezz.launcher.ui.theme.EzzPalette
+import io.ezz.launcher.ui.theme.EzzRadius
+import io.ezz.launcher.ui.theme.EzzTheme
 
 /**
- * EzzModal — Consistent premium modal wrapper for Ezz Launcher.
- * Features:
- * - Controlled dark backdrop overlay (#E607080A)
- * - Elevated obsidian card surface (#10131A) with thin border (#1E222D)
- * - Smooth entrance scale (0.95 -> 1.0) and fade in (140ms)
- * - Clean title, optional icon, subtitle, close button (X), and body slot
+ * EzzModal — Minimal premium monochrome modal wrapper for Ezz Launcher.
  */
 @Composable
 fun EzzModal(
@@ -65,6 +61,7 @@ fun EzzModal(
     showCloseButton: Boolean = true,
     content: @Composable () -> Unit
 ) {
+    val enableAnim = EzzTheme.state.enableAnimations
     var isVisible by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
@@ -81,7 +78,7 @@ fun EzzModal(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xCC050608))
+                .background(EzzPalette.Scrim)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -91,16 +88,18 @@ fun EzzModal(
         ) {
             AnimatedVisibility(
                 visible = isVisible,
-                enter = fadeIn(tween(140)) + scaleIn(tween(140), initialScale = 0.96f),
-                exit = fadeOut(tween(100)) + scaleOut(tween(100), targetScale = 0.96f)
+                enter = fadeIn(EzzMotion.entranceTween(EzzMotion.ModalMs, enableAnim)) +
+                    scaleIn(EzzMotion.entranceTween(EzzMotion.ModalMs, enableAnim), initialScale = 0.96f),
+                exit = fadeOut(EzzMotion.exitTween(EzzMotion.MicroMs + 40, enableAnim)) +
+                    scaleOut(EzzMotion.exitTween(EzzMotion.MicroMs + 40, enableAnim), targetScale = 0.96f)
             ) {
                 Box(
                     modifier = modifier
                         .widthIn(max = maxWidth)
                         .fillMaxWidth(0.92f)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFF10131A))
-                        .border(1.dp, Color(0xFF1E222D), RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(EzzRadius.xl))
+                        .background(EzzPalette.PrimarySurface)
+                        .border(1.dp, EzzPalette.Border, RoundedCornerShape(EzzRadius.xl))
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -117,22 +116,22 @@ fun EzzModal(
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 modifier = Modifier.weight(1f)
                             ) {
                                 if (icon != null) {
                                     Box(
                                         modifier = Modifier
                                             .size(36.dp)
-                                            .clip(RoundedCornerShape(8.dp))
-                                            .background(Color(0x268B5CF6))
-                                            .border(1.dp, Color(0xFF6D28D9).copy(alpha = 0.5f), RoundedCornerShape(8.dp)),
+                                            .clip(RoundedCornerShape(EzzRadius.md))
+                                            .background(EzzPalette.ElevatedSurface)
+                                            .border(1.dp, EzzPalette.Border, RoundedCornerShape(EzzRadius.md)),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
                                             imageVector = icon,
                                             contentDescription = null,
-                                            tint = Color(0xFFA78BFA),
+                                            tint = EzzPalette.PrimaryText,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -141,15 +140,16 @@ fun EzzModal(
                                 Column {
                                     Text(
                                         text = title,
-                                        color = Color.White,
-                                        fontSize = 17.sp,
-                                        fontWeight = FontWeight.Bold
+                                        color = EzzPalette.PrimaryText,
+                                        fontSize = 16.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = (-0.2).sp
                                     )
                                     if (!subtitle.isNullOrBlank()) {
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
                                             text = subtitle,
-                                            color = Color(0xFF64748B),
+                                            color = EzzPalette.SecondaryText,
                                             fontSize = 12.sp
                                         )
                                     }
@@ -159,19 +159,28 @@ fun EzzModal(
                             if (showCloseButton) {
                                 IconButton(
                                     onClick = onDismiss,
-                                    modifier = Modifier.size(28.dp)
+                                    modifier = Modifier
+                                        .size(28.dp)
+                                        .clip(RoundedCornerShape(EzzRadius.sm))
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
                                         contentDescription = "Close",
-                                        tint = Color(0xFF94A3B8),
+                                        tint = EzzPalette.SecondaryText,
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(20.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(EzzPalette.BorderSubtle)
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
 
                         // Body
                         content()

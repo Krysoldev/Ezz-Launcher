@@ -111,9 +111,14 @@ fun Sidebar(
         }
     }
 
-    // Determine current active item index
-    val activeIndex = remember(currentScreen) {
-        val found = navItems.indexOfFirst { it.screen == currentScreen }
+    // Determine current active item index (also keeps navItems key in sync for admin toggle)
+    val highlightedScreen = when (currentScreen) {
+        NavigationScreen.INSTANCE_MANAGER,
+        NavigationScreen.MODS -> NavigationScreen.INSTANCES
+        else -> currentScreen
+    }
+    val activeIndex = remember(highlightedScreen, navItems) {
+        val found = navItems.indexOfFirst { it.screen == highlightedScreen }
         if (found >= 0) found else 0
     }
 
@@ -130,10 +135,10 @@ fun Sidebar(
     }
 
     // GPU-friendly single active indicator vertical translation
-    val activeAnimDuration = if (enableAnim) 180 else 0
+    val activeAnimDuration = if (enableAnim) 190 else 0
     val activeOffsetY by animateDpAsState(
         targetValue = (activeIndex * ITEM_STEP_DP).dp,
-        animationSpec = tween(durationMillis = activeAnimDuration, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = activeAnimDuration, easing = io.ezz.launcher.ui.theme.EzzMotion.Standard),
         label = "SidebarActivePillY"
     )
 
@@ -142,22 +147,22 @@ fun Sidebar(
     val targetHoverIndex = hoveredIndex ?: lastKnownHoverIndex
     val hoverOffsetY by animateDpAsState(
         targetValue = (targetHoverIndex * ITEM_STEP_DP).dp,
-        animationSpec = tween(durationMillis = hoverAnimDuration, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = hoverAnimDuration, easing = io.ezz.launcher.ui.theme.EzzMotion.Standard),
         label = "SidebarHoverPillY"
     )
 
     val hoverAlphaDuration = if (enableAnim) 110 else 0
     val hoverAlpha by animateFloatAsState(
         targetValue = if (hoveredIndex != null && hoveredIndex != activeIndex) 1f else 0f,
-        animationSpec = tween(durationMillis = hoverAlphaDuration, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = hoverAlphaDuration, easing = io.ezz.launcher.ui.theme.EzzMotion.Standard),
         label = "SidebarHoverPillAlpha"
     )
 
     Box(
         modifier = modifier
             .fillMaxHeight()
-            .width(220.dp)
-            .background(Color(0xFF0C0E14))
+            .width(224.dp)
+            .background(Color(0xFF0C0C0C))
     ) {
         Column(
             modifier = Modifier
@@ -177,7 +182,8 @@ fun Sidebar(
                         modifier = Modifier
                             .size(34.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .border(1.dp, Color(0xFF222736), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                     ) {
                         Image(
                             painter = painterResource("logo.png"),
@@ -189,14 +195,14 @@ fun Sidebar(
                     Column {
                         Text(
                             text = "EZZ LAUNCHER",
-                            color = Color.White,
-                            fontWeight = FontWeight.Black,
-                            fontSize = 13.5.sp,
-                            letterSpacing = 0.8.sp
+                            color = Color(0xFFF5F5F5),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.sp,
+                            letterSpacing = 1.1.sp
                         )
                         Text(
                             text = "Minecraft Java Edition",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -211,7 +217,7 @@ fun Sidebar(
                         .fillMaxWidth()
                         .height(1.dp)
                         .padding(horizontal = 4.dp)
-                        .background(Color(0xFF181C26))
+                        .background(Color(0xFF1F1F1F))
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -244,8 +250,8 @@ fun Sidebar(
                                 alpha = hoverAlpha
                             }
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF161A24))
-                            .border(1.dp, Color(0xFF242A3B), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF181818))
+                            .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                     )
 
                     // 2. SINGLE SLIDING ACTIVE INDICATOR PILL LAYER (GPU translationY)
@@ -257,17 +263,17 @@ fun Sidebar(
                                 translationY = activeOffsetY.toPx()
                             }
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0x1F8B5CF6))
-                            .border(1.dp, Color(0x338B5CF6), RoundedCornerShape(8.dp))
+                            .background(Color(0x16FFFFFF))
+                            .border(1.dp, Color(0x2BFFFFFF), RoundedCornerShape(8.dp))
                     ) {
-                        // Left purple active accent bar
+                        // Crisp monochrome left active indicator bar
                         Box(
                             modifier = Modifier
                                 .align(Alignment.CenterStart)
-                                .width(3.dp)
+                                .width(2.5.dp)
                                 .height(18.dp)
                                 .clip(RoundedCornerShape(topEnd = 2.dp, bottomEnd = 2.dp))
-                                .background(Color(0xFF8B5CF6))
+                                .background(Color.White)
                         )
                     }
 
@@ -284,25 +290,25 @@ fun Sidebar(
                             val textAndIconColor by animateColorAsState(
                                 targetValue = when {
                                     isSelected -> Color.White
-                                    isHovered -> Color(0xFFF1F5F9)
-                                    else -> Color(0xFF94A3B8)
+                                    isHovered -> Color(0xFFF5F5F5)
+                                    else -> Color(0xFFA3A3A3)
                                 },
                                 animationSpec = tween(
-                                    durationMillis = if (enableAnim) 120 else 0,
-                                    easing = FastOutSlowInEasing
+                                    durationMillis = if (enableAnim) 130 else 0,
+                                    easing = io.ezz.launcher.ui.theme.EzzMotion.Standard
                                 ),
                                 label = "SidebarItemTextColor"
                             )
 
                             val iconTint by animateColorAsState(
                                 targetValue = when {
-                                    isSelected -> Color(0xFFA78BFA)
-                                    isHovered -> Color(0xFFF1F5F9)
-                                    else -> Color(0xFF64748B)
+                                    isSelected -> Color.White
+                                    isHovered -> Color(0xFFF5F5F5)
+                                    else -> Color(0xFF737373)
                                 },
                                 animationSpec = tween(
-                                    durationMillis = if (enableAnim) 120 else 0,
-                                    easing = FastOutSlowInEasing
+                                    durationMillis = if (enableAnim) 130 else 0,
+                                    easing = io.ezz.launcher.ui.theme.EzzMotion.Standard
                                 ),
                                 label = "SidebarItemIconColor"
                             )
@@ -395,12 +401,12 @@ fun Sidebar(
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(4.dp))
-                                                .background(Color(0xFF1E2330))
+                                                .background(Color(0xFF242424))
                                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                                         ) {
                                             Text(
                                                 text = item.badge,
-                                                color = Color.White,
+                                                color = Color(0xFFF5F5F5),
                                                 fontSize = 9.5.sp,
                                                 fontWeight = FontWeight.Bold
                                             )
@@ -437,18 +443,18 @@ fun Sidebar(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(Color(0xFF10131B))
-                                .border(1.dp, Color(0xFF222736), RoundedCornerShape(10.dp))
+                                .background(Color(0xFF121212))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(10.dp))
                                 .padding(10.dp)
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 // Section: ACTIVE
                                 Text(
                                     text = "ACTIVE",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.Bold,
-                                    letterSpacing = 0.6.sp
+                                    letterSpacing = 0.8.sp
                                 )
 
                                 Row(
@@ -470,14 +476,14 @@ fun Sidebar(
                                         Column {
                                             Text(
                                                 text = account.username,
-                                                color = Color.White,
+                                                color = Color(0xFFF5F5F5),
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 maxLines = 1
                                             )
                                             Text(
                                                 text = if (account.type == AccountType.MICROSOFT) "Microsoft Account" else "Offline Account",
-                                                color = Color(0xFF94A3B8),
+                                                color = Color(0xFFA3A3A3),
                                                 fontSize = 9.5.sp
                                             )
                                         }
@@ -486,7 +492,7 @@ fun Sidebar(
                                     Icon(
                                         imageVector = Icons.Default.Check,
                                         contentDescription = "Active",
-                                        tint = Color(0xFF34D399),
+                                        tint = Color(0xFF4ADE80),
                                         modifier = Modifier.size(15.dp)
                                     )
                                 }
@@ -497,23 +503,23 @@ fun Sidebar(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .height(1.dp)
-                                            .background(Color(0xFF1A1F2C))
+                                            .background(Color(0xFF1F1F1F))
                                     )
 
                                     Text(
                                         text = "OTHER ACCOUNTS",
-                                        color = Color(0xFF64748B),
+                                        color = Color(0xFF737373),
                                         fontSize = 9.sp,
                                         fontWeight = FontWeight.Bold,
-                                        letterSpacing = 0.6.sp
+                                        letterSpacing = 0.8.sp
                                     )
 
                                     otherAccounts.forEach { otherAcc ->
                                         var isOtherHovered by remember { mutableStateOf(false) }
 
                                         val itemBg by animateColorAsState(
-                                            targetValue = if (isOtherHovered) Color(0xFF181C26) else Color.Transparent,
-                                            animationSpec = tween(if (enableAnim) 140 else 0, easing = FastOutSlowInEasing),
+                                            targetValue = if (isOtherHovered) Color(0xFF1F1F1F) else Color.Transparent,
+                                            animationSpec = tween(if (enableAnim) 140 else 0, easing = io.ezz.launcher.ui.theme.EzzMotion.Standard),
                                             label = "SidebarOtherAccBg"
                                         )
 
@@ -555,14 +561,14 @@ fun Sidebar(
                                             Column {
                                                 Text(
                                                     text = otherAcc.username,
-                                                    color = if (isOtherHovered) Color.White else Color(0xFFCBD5E1),
+                                                    color = if (isOtherHovered) Color.White else Color(0xFFD4D4D4),
                                                     fontSize = 11.5.sp,
                                                     fontWeight = FontWeight.SemiBold,
                                                     maxLines = 1
                                                 )
                                                 Text(
                                                     text = if (otherAcc.type == AccountType.MICROSOFT) "Microsoft" else "Offline",
-                                                    color = Color(0xFF64748B),
+                                                    color = Color(0xFF737373),
                                                     fontSize = 9.sp
                                                 )
                                             }
@@ -575,13 +581,13 @@ fun Sidebar(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(1.dp)
-                                        .background(Color(0xFF1A1F2C))
+                                        .background(Color(0xFF1F1F1F))
                                 )
 
                                 var isManageHovered by remember { mutableStateOf(false) }
                                 val manageBg by animateColorAsState(
-                                    targetValue = if (isManageHovered) Color(0x1F8B5CF6) else Color.Transparent,
-                                    animationSpec = tween(if (enableAnim) 140 else 0, easing = FastOutSlowInEasing),
+                                    targetValue = if (isManageHovered) Color(0x16FFFFFF) else Color.Transparent,
+                                    animationSpec = tween(if (enableAnim) 140 else 0, easing = io.ezz.launcher.ui.theme.EzzMotion.Standard),
                                     label = "SidebarManageAccBg"
                                 )
 
@@ -616,12 +622,12 @@ fun Sidebar(
                                     Icon(
                                         imageVector = Icons.Default.ManageAccounts,
                                         contentDescription = null,
-                                        tint = Color(0xFF8B5CF6),
+                                        tint = if (isManageHovered) Color.White else Color(0xFFA3A3A3),
                                         modifier = Modifier.size(14.dp)
                                     )
                                     Text(
                                         text = "Manage Accounts",
-                                        color = Color(0xFFA78BFA),
+                                        color = if (isManageHovered) Color.White else Color(0xFFD4D4D4),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.SemiBold
                                     )
@@ -636,16 +642,16 @@ fun Sidebar(
 
                     val accountBg by animateColorAsState(
                         targetValue = when {
-                            isAccountPressed -> Color(0xFF1B202D)
-                            isAccountHovered || showAccountSwitcher -> Color(0xFF161A24)
-                            else -> Color(0xFF10131A)
+                            isAccountPressed -> Color(0xFF262626)
+                            isAccountHovered || showAccountSwitcher -> Color(0xFF1C1C1C)
+                            else -> Color(0xFF121212)
                         },
-                        animationSpec = tween(if (enableAnim) 150 else 0, easing = FastOutSlowInEasing),
+                        animationSpec = tween(if (enableAnim) 150 else 0, easing = io.ezz.launcher.ui.theme.EzzMotion.Standard),
                         label = "SidebarAccountCardBg"
                     )
                     val accountBorder by animateColorAsState(
-                        targetValue = if (isAccountHovered || showAccountSwitcher) Color(0xFF8B5CF6).copy(alpha = 0.5f) else Color(0xFF1B1F2C),
-                        animationSpec = tween(if (enableAnim) 150 else 0, easing = FastOutSlowInEasing),
+                        targetValue = if (isAccountHovered || showAccountSwitcher) Color(0xFF404040) else Color(0xFF242424),
+                        animationSpec = tween(if (enableAnim) 150 else 0, easing = io.ezz.launcher.ui.theme.EzzMotion.Standard),
                         label = "SidebarAccountCardBorder"
                     )
                     val chevronRotation by animateFloatAsState(
@@ -727,7 +733,7 @@ fun Sidebar(
                                     )
                                     Text(
                                         text = if (currentAcc.type == AccountType.MICROSOFT) "Microsoft Account" else "Offline Account",
-                                        color = Color(0xFF8B949E),
+                                        color = Color(0xFF8F8F8F),
                                         fontSize = 9.5.sp
                                     )
                                 }
@@ -738,7 +744,7 @@ fun Sidebar(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     val isMs = currentAcc.type == AccountType.MICROSOFT
-                                    val statusColor = if (isMs) Color(0xFF10B981) else Color(0xFFF59E0B)
+                                    val statusColor = if (isMs) Color(0xFF22C55E) else Color(0xFFF59E0B)
                                     Box(
                                         modifier = Modifier
                                             .size(7.dp)
@@ -750,7 +756,7 @@ fun Sidebar(
                                     Icon(
                                         imageVector = Icons.Default.ExpandMore,
                                         contentDescription = "Toggle Account Menu",
-                                        tint = Color(0xFF64748B),
+                                        tint = Color(0xFF737373),
                                         modifier = Modifier
                                             .size(16.dp)
                                             .rotate(chevronRotation)
@@ -769,7 +775,7 @@ fun Sidebar(
                 .align(Alignment.CenterEnd)
                 .fillMaxHeight()
                 .width(1.dp)
-                .background(Color(0xFF1B1F2C))
+                .background(Color(0xFF1F1F1F))
         )
     }
 }

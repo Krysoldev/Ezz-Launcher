@@ -83,19 +83,19 @@ fun InstanceCard(
         animationSpec = tween(150)
     )
 
-    val elevationColor = if (isHovered) Color(0xFF141824) else Color(0xFF0E1118)
+    val elevationColor = if (isHovered) Color(0xFF181818) else Color(0xFF101010)
     val borderColor = when {
-        isRunning -> Color(0xFF10B981)
-        isHovered -> Color(0xFF8B5CF6).copy(alpha = 0.55f)
-        else -> Color(0xFF1B1F2C)
+        isRunning -> Color(0xFF22C55E)
+        isHovered -> Color(0xFF404040)
+        else -> Color(0xFF242424)
     }
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(elevationColor)
-            .border(1.dp, borderColor, RoundedCornerShape(14.dp))
+            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -111,8 +111,8 @@ fun InstanceCard(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                Color(0xFF161A28),
-                                Color(0xFF0E1118)
+                                Color(0xFF1A1A1A),
+                                Color(0xFF101010)
                             )
                         )
                     )
@@ -151,7 +151,7 @@ fun InstanceCard(
                             .size(28.dp)
                             .scale(favoriteScale)
                             .clip(CircleShape)
-                            .background(Color(0x6607080A))
+                            .background(Color(0x80000000))
                             .clickable(
                                 interactionSource = starInteraction,
                                 indication = null,
@@ -162,7 +162,7 @@ fun InstanceCard(
                         Icon(
                             imageVector = if (instance.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                             contentDescription = "Favorite",
-                            tint = if (instance.isFavorite) Color(0xFFEF4444) else Color(0xFF64748B),
+                            tint = if (instance.isFavorite) Color(0xFFEF4444) else Color(0xFF737373),
                             modifier = Modifier.size(15.dp)
                         )
                     }
@@ -196,14 +196,14 @@ fun InstanceCard(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFF141722))
-                            .border(1.dp, Color(0xFF262C3F), RoundedCornerShape(4.dp))
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(4.dp))
                             .padding(horizontal = 7.dp, vertical = 3.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = instance.minecraftVersion,
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFD4D4D4),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace
@@ -224,12 +224,12 @@ fun InstanceCard(
                         Icon(
                             imageVector = Icons.Default.Schedule,
                             contentDescription = null,
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF737373),
                             modifier = Modifier.size(12.dp)
                         )
                         Text(
                             text = formatPlaytime(instance.totalPlayTimeSeconds),
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.sp,
                             fontFamily = FontFamily.Monospace
                         )
@@ -237,7 +237,7 @@ fun InstanceCard(
 
                     Text(
                         text = formatLastPlayed(instance.lastPlayedAt),
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 11.sp
                     )
                 }
@@ -249,11 +249,11 @@ fun InstanceCard(
                     .fillMaxWidth()
                     .border(
                         width = 1.dp,
-                        color = Color(0xFF161A24),
-                        shape = RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp)
+                        color = Color(0xFF1C1C1C),
+                        shape = RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)
                     )
-                    .background(Color(0xFF090B10))
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .background(Color(0xFF0C0C0C))
+                    .padding(horizontal = 12.dp, vertical = 9.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -262,14 +262,19 @@ fun InstanceCard(
                 val isPlayHovered by playInteraction.collectIsHoveredAsState()
 
                 val playBtnScale by animateFloatAsState(
-                    targetValue = if (isPlayHovered && !isLaunching) 1.03f else 1.0f,
+                    targetValue = if (isPlayHovered && !isLaunching) 1.02f else 1.0f,
                     animationSpec = tween(120)
                 )
 
                 val playBg = when {
-                    isRunning -> if (isPlayHovered) Color(0xFFDC2626) else Color(0x26EF4444)
-                    isLaunching -> Color(0xFF6B21A8)
-                    else -> if (isPlayHovered) Color(0xFF7C3AED) else Color(0xFF8B5CF6)
+                    isRunning -> if (isPlayHovered) Color(0xFFDC2626) else Color(0xFF240F0F)
+                    isLaunching -> Color(0xFF1C1C1C)
+                    else -> if (isPlayHovered) Color(0xFFE5E5E5) else Color(0xFFFFFFFF)
+                }
+                val playFg = when {
+                    isRunning && !isPlayHovered -> Color(0xFFF87171)
+                    isRunning || isLaunching -> Color.White
+                    else -> Color(0xFF080808)
                 }
                 val playText = when {
                     isRunning -> "Stop"
@@ -280,8 +285,17 @@ fun InstanceCard(
                 Row(
                     modifier = Modifier
                         .scale(playBtnScale)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(6.dp))
                         .background(playBg)
+                        .border(
+                            1.dp,
+                            when {
+                                isRunning -> if (isPlayHovered) Color(0xFFEF4444) else Color(0xFF4D1D1D)
+                                isLaunching -> Color(0xFF333333)
+                                else -> playBg
+                            },
+                            RoundedCornerShape(6.dp)
+                        )
                         .clickable(
                             interactionSource = playInteraction,
                             indication = null,
@@ -302,13 +316,13 @@ fun InstanceCard(
                         Icon(
                             imageVector = if (isRunning) Icons.Default.Stop else Icons.Default.PlayArrow,
                             contentDescription = null,
-                            tint = if (isRunning && !isPlayHovered) Color(0xFFEF4444) else Color.White,
+                            tint = playFg,
                             modifier = Modifier.size(14.dp)
                         )
                     }
                     Text(
                         text = playText,
-                        color = if (isRunning && !isPlayHovered) Color(0xFFEF4444) else Color.White,
+                        color = playFg,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -321,7 +335,7 @@ fun InstanceCard(
                         modifier = Modifier
                             .size(28.dp)
                             .clip(RoundedCornerShape(6.dp))
-                            .background(Color(0xFF10131A))
+                            .background(Color(0xFF101010))
                             .clickable(
                                 interactionSource = menuInteraction,
                                 indication = null,
@@ -332,7 +346,7 @@ fun InstanceCard(
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "Options",
-                            tint = Color(0xFF94A3B8),
+                            tint = Color(0xFFA3A3A3),
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -389,20 +403,20 @@ private fun LaunchingStatusBadge() {
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(Color(0x228B5CF6))
-            .border(1.dp, Color(0x448B5CF6), RoundedCornerShape(6.dp))
+            .background(Color(0xFF1C1C1C))
+            .border(1.dp, Color(0xFF3A3A3A), RoundedCornerShape(6.dp))
             .padding(horizontal = 6.dp, vertical = 3.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         CircularProgressIndicator(
-            color = Color(0xFF8B5CF6),
+            color = Color.White,
             modifier = Modifier.size(8.dp),
             strokeWidth = 1.5.dp
         )
         Text(
             text = "STARTING",
-            color = Color(0xFF8B5CF6),
+            color = Color.White,
             fontSize = 9.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.5.sp

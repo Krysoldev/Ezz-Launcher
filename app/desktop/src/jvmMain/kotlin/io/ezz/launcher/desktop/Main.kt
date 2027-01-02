@@ -375,7 +375,7 @@ private fun LauncherStartupSplash(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF07080A)),
+            .background(Color(0xFF080808)),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -383,37 +383,54 @@ private fun LauncherStartupSplash(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.padding(24.dp)
         ) {
-            Image(
-                painter = painterResource("icon.png"),
-                contentDescription = "Ezz Launcher",
-                modifier = Modifier.size(64.dp)
+            Box(
+                modifier = Modifier
+                    .size(72.dp)
+                    .background(Color(0xFF101010), androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                    .padding(8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource("icon.png"),
+                    contentDescription = "Ezz Launcher",
+                    modifier = Modifier.size(56.dp)
+                )
+            }
+            Spacer(modifier = Modifier.height(20.dp))
+            Text(
+                text = "EZZ LAUNCHER",
+                color = Color(0xFFF5F5F5),
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 2.sp
             )
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(20.dp))
             if (errorMessage == null) {
                 CircularProgressIndicator(
-                    color = Color(0xFF6366F1),
-                    strokeWidth = 2.5.dp,
-                    modifier = Modifier.size(28.dp)
+                    color = Color(0xFFFFFFFF),
+                    trackColor = Color(0xFF242424),
+                    strokeWidth = 2.dp,
+                    modifier = Modifier.size(22.dp)
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
                 Text(
                     text = "Starting Ezz Launcher...",
-                    color = Color(0xFF94A3B8),
-                    fontSize = 13.sp,
+                    color = Color(0xFFA3A3A3),
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Medium
                 )
             } else {
                 Text(
                     text = "Startup Notice",
                     color = Color(0xFFF87171),
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = errorMessage,
-                    color = Color(0xFF94A3B8),
-                    fontSize = 13.sp,
+                    color = Color(0xFFA3A3A3),
+                    fontSize = 12.5.sp,
                     textAlign = TextAlign.Center
                 )
             }

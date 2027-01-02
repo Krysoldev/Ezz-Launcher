@@ -151,8 +151,8 @@ fun WorldsTab(
                     .fillMaxWidth()
                     .height(280.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -173,7 +173,7 @@ fun WorldsTab(
                     )
                     Text(
                         text = "Reading level.dat metadata and world icons from .minecraft/saves",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.5.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -185,8 +185,8 @@ fun WorldsTab(
                     .fillMaxWidth()
                     .height(280.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -198,14 +198,14 @@ fun WorldsTab(
                         modifier = Modifier
                             .size(52.dp)
                             .clip(androidx.compose.foundation.shape.CircleShape)
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF222735), androidx.compose.foundation.shape.CircleShape),
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF292929), androidx.compose.foundation.shape.CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Public,
                             contentDescription = null,
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF737373),
                             modifier = Modifier.size(26.dp)
                         )
                     }
@@ -220,7 +220,7 @@ fun WorldsTab(
                             "Import a world archive (.zip) or launch Minecraft to create a singleplayer world."
                         else
                             "Try searching with a different name.",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.5.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -288,13 +288,13 @@ fun WorldsTab(
                 TextField(
                     value = renameText,
                     onValueChange = { renameText = it },
-                    placeholder = { Text("Enter new world name", color = Color(0xFF94A3B8)) },
+                    placeholder = { Text("Enter new world name", color = Color(0xFFA3A3A3)) },
                     singleLine = true,
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF141720),
-                        unfocusedContainerColor = Color(0xFF141720),
+                        focusedContainerColor = Color(0xFF161616),
+                        unfocusedContainerColor = Color(0xFF161616),
                         focusedIndicatorColor = Color.White,
-                        unfocusedIndicatorColor = Color(0xFF222735),
+                        unfocusedIndicatorColor = Color(0xFF292929),
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White
                     ),
@@ -323,7 +323,7 @@ fun WorldsTab(
                     size = EzzButtonSize.SMALL
                 )
             },
-            containerColor = Color(0xFF101318),
+            containerColor = Color(0xFF101010),
             shape = RoundedCornerShape(12.dp)
         )
     }
@@ -337,13 +337,13 @@ fun WorldsTab(
                 TextField(
                     value = duplicateText,
                     onValueChange = { duplicateText = it },
-                    placeholder = { Text("Enter copy name", color = Color(0xFF94A3B8)) },
+                    placeholder = { Text("Enter copy name", color = Color(0xFFA3A3A3)) },
                     singleLine = true,
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF141720),
-                        unfocusedContainerColor = Color(0xFF141720),
+                        focusedContainerColor = Color(0xFF161616),
+                        unfocusedContainerColor = Color(0xFF161616),
                         focusedIndicatorColor = Color.White,
-                        unfocusedIndicatorColor = Color(0xFF222735),
+                        unfocusedIndicatorColor = Color(0xFF292929),
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White
                     ),
@@ -372,7 +372,7 @@ fun WorldsTab(
                     size = EzzButtonSize.SMALL
                 )
             },
-            containerColor = Color(0xFF101318),
+            containerColor = Color(0xFF101010),
             shape = RoundedCornerShape(12.dp)
         )
     }
@@ -385,7 +385,7 @@ fun WorldsTab(
             text = {
                 Text(
                     text = "Are you sure you want to permanently delete world '${worldToDelete?.name}'? This cannot be undone.",
-                    color = Color(0xFFCBD5E1)
+                    color = Color(0xFFD4D4D4)
                 )
             },
             confirmButton = {
@@ -407,7 +407,7 @@ fun WorldsTab(
                     size = EzzButtonSize.SMALL
                 )
             },
-            containerColor = Color(0xFF101318),
+            containerColor = Color(0xFF101010),
             shape = RoundedCornerShape(12.dp)
         )
     }
@@ -436,8 +436,8 @@ private fun WorldCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .padding(14.dp)
     ) {
         Row(
@@ -470,17 +470,17 @@ private fun WorldCard(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
-                            Text(text = world.gameType, color = Color(0xFFCBD5E1), fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
+                            Text(text = world.gameType, color = Color(0xFFD4D4D4), fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
 
                     Text(
                         text = "Last Played: $dateStr • Size: ${formatBytes(world.sizeBytes)}",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.5.sp
                     )
                 }
@@ -496,16 +496,16 @@ private fun WorldCard(
                 )
 
                 IconButton(onClick = onBackup, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Default.Archive, contentDescription = "Create Backup", tint = Color(0xFFCBD5E1), modifier = Modifier.size(16.dp))
+                    Icon(Icons.Default.Archive, contentDescription = "Create Backup", tint = Color(0xFFD4D4D4), modifier = Modifier.size(16.dp))
                 }
                 IconButton(onClick = onHistory, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Default.History, contentDescription = "Backups History", tint = Color(0xFFCBD5E1), modifier = Modifier.size(16.dp))
+                    Icon(Icons.Default.History, contentDescription = "Backups History", tint = Color(0xFFD4D4D4), modifier = Modifier.size(16.dp))
                 }
                 IconButton(onClick = onDuplicate, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Default.ContentCopy, contentDescription = "Duplicate World", tint = Color(0xFFCBD5E1), modifier = Modifier.size(16.dp))
+                    Icon(Icons.Default.ContentCopy, contentDescription = "Duplicate World", tint = Color(0xFFD4D4D4), modifier = Modifier.size(16.dp))
                 }
                 IconButton(onClick = onRename, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Default.DriveFileRenameOutline, contentDescription = "Rename World", tint = Color(0xFFCBD5E1), modifier = Modifier.size(16.dp))
+                    Icon(Icons.Default.DriveFileRenameOutline, contentDescription = "Rename World", tint = Color(0xFFD4D4D4), modifier = Modifier.size(16.dp))
                 }
                 IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
                     Icon(Icons.Default.Delete, contentDescription = "Delete World", tint = Color(0xFFEF4444), modifier = Modifier.size(16.dp))

@@ -82,7 +82,7 @@ fun SettingsScreen(
         Box(
             modifier = modifier
                 .fillMaxSize()
-                .background(Color(0xFF07080A))
+                .background(Color(0xFF080808))
         ) {
             val pageScrollState = rememberScrollState()
 
@@ -113,7 +113,7 @@ fun SettingsScreen(
                         )
                         Text(
                             text = "Manage how Ezz Launcher runs Minecraft.",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 12.5.sp
                         )
                     }
@@ -128,8 +128,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = Color(0xFF242424)
                         ) {
                             Column(
                                 modifier = Modifier.padding(18.dp),
@@ -149,7 +149,7 @@ fun SettingsScreen(
                                         )
                                         Text(
                                             text = "Java environments detected for Minecraft execution.",
-                                            color = Color(0xFF64748B),
+                                            color = Color(0xFF737373),
                                             fontSize = 11.5.sp
                                         )
                                     }
@@ -171,11 +171,11 @@ fun SettingsScreen(
                                         CircularProgressIndicator(
                                             modifier = Modifier.size(12.dp),
                                             strokeWidth = 1.5.dp,
-                                            color = Color(0xFF8B5CF6)
+                                            color = Color(0xFFFFFFFF)
                                         )
                                         Text(
                                             text = "Detecting Java runtimes...",
-                                            color = Color(0xFF94A3B8),
+                                            color = Color(0xFFA3A3A3),
                                             fontSize = 11.sp
                                         )
                                     }
@@ -297,8 +297,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = Color(0xFF242424)
                         ) {
                             Column(
                                 modifier = Modifier.padding(18.dp),
@@ -318,7 +318,7 @@ fun SettingsScreen(
                                         )
                                         Text(
                                             text = "Memory available to Minecraft when no instance-specific value is set.",
-                                            color = Color(0xFF64748B),
+                                            color = Color(0xFF737373),
                                             fontSize = 11.5.sp
                                         )
                                     }
@@ -335,7 +335,7 @@ fun SettingsScreen(
                                         )
                                         Text(
                                             text = "(${currentRamMb} MB)",
-                                            color = Color(0xFF8B5CF6),
+                                            color = Color(0xFFFFFFFF),
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             modifier = Modifier.padding(bottom = 2.dp)
@@ -357,10 +357,10 @@ fun SettingsScreen(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text(text = "1024 MB (1.0 GB)", color = Color(0xFF475569), fontSize = 10.5.sp)
+                                    Text(text = "1024 MB (1.0 GB)", color = Color(0xFF525252), fontSize = 10.5.sp)
                                     Text(
                                         text = "$totalRamMb MB (${String.format("%.1f", totalRamMb / 1024.0)} GB System)",
-                                        color = Color(0xFF475569),
+                                        color = Color(0xFF525252),
                                         fontSize = 10.5.sp
                                     )
                                 }
@@ -381,8 +381,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = Color(0xFF242424)
                         ) {
                             Column(
                                 modifier = Modifier.padding(18.dp),
@@ -402,14 +402,14 @@ fun SettingsScreen(
                                         )
                                         Text(
                                             text = "Custom path to javaw.exe or java binary (leave blank for automatic selection).",
-                                            color = Color(0xFF64748B),
+                                            color = Color(0xFF737373),
                                             fontSize = 11.5.sp
                                         )
                                     }
 
                                     when (pathValidation) {
                                         JavaValidationResult.Empty -> {
-                                            Text(text = "Auto system default", color = Color(0xFF64748B), fontSize = 11.sp)
+                                            Text(text = "Auto system default", color = Color(0xFF737373), fontSize = 11.sp)
                                         }
                                         JavaValidationResult.Valid -> {
                                             EzzBadge(
@@ -497,8 +497,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = Color(0xFF242424)
                         ) {
                             Column(
                                 modifier = Modifier.padding(18.dp),
@@ -512,7 +512,7 @@ fun SettingsScreen(
                                 )
                                 Text(
                                     text = "Optional arguments passed to Minecraft.",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 11.5.sp
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
@@ -553,8 +553,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = Color(0xFF242424)
                         ) {
                             Column(
                                 modifier = Modifier.padding(18.dp),
@@ -569,7 +569,7 @@ fun SettingsScreen(
                                     )
                                     Text(
                                         text = "Choose the default Minecraft window size.",
-                                        color = Color(0xFF64748B),
+                                        color = Color(0xFF737373),
                                         fontSize = 11.5.sp
                                     )
                                 }
@@ -580,7 +580,7 @@ fun SettingsScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
-                                        Text(text = "WIDTH", color = Color(0xFF64748B), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
+                                        Text(text = "WIDTH", color = Color(0xFF737373), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
                                         Spacer(modifier = Modifier.height(6.dp))
                                         EzzTextField(
                                             value = widthInput,
@@ -599,14 +599,14 @@ fun SettingsScreen(
 
                                     Text(
                                         text = "×",
-                                        color = Color(0xFF475569),
+                                        color = Color(0xFF525252),
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.padding(top = 18.dp)
                                     )
 
                                     Column(modifier = Modifier.weight(1f)) {
-                                        Text(text = "HEIGHT", color = Color(0xFF64748B), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
+                                        Text(text = "HEIGHT", color = Color(0xFF737373), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
                                         Spacer(modifier = Modifier.height(6.dp))
                                         EzzTextField(
                                             value = heightInput,
@@ -629,16 +629,16 @@ fun SettingsScreen(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(text = "Presets:", color = Color(0xFF64748B), fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                                    Text(text = "Presets:", color = Color(0xFF737373), fontSize = 11.sp, fontWeight = FontWeight.Medium)
                                     presets.forEach { (res, label) ->
                                         val isSelected = settings.defaultWindowWidth == res.first && settings.defaultWindowHeight == res.second
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(6.dp))
-                                                .background(if (isSelected) Color(0xFF1E1730) else Color(0xFF12151D))
+                                                .background(if (isSelected) Color(0xFF242424) else Color(0xFF141414))
                                                 .border(
                                                     1.dp,
-                                                    if (isSelected) Color(0xFF8B5CF6) else Color(0xFF1F2432),
+                                                    if (isSelected) Color(0xFFFFFFFF) else Color(0xFF292929),
                                                     RoundedCornerShape(6.dp)
                                                 )
                                                 .clickable {
@@ -650,7 +650,7 @@ fun SettingsScreen(
                                         ) {
                                             Text(
                                                 text = label,
-                                                color = if (isSelected) Color.White else Color(0xFF94A3B8),
+                                                color = if (isSelected) Color.White else Color(0xFFA3A3A3),
                                                 fontSize = 11.sp,
                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                             )
@@ -658,7 +658,7 @@ fun SettingsScreen(
                                     }
                                 }
 
-                                HorizontalDivider(color = Color(0xFF161A24))
+                                HorizontalDivider(color = Color(0xFF161616))
 
                                 // Fullscreen Toggle Row
                                 Row(
@@ -673,7 +673,7 @@ fun SettingsScreen(
                                         verticalArrangement = Arrangement.spacedBy(2.dp)
                                     ) {
                                         Text(text = "Fullscreen", color = Color.White, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
-                                        Text(text = "Launch Minecraft in fullscreen mode.", color = Color(0xFF64748B), fontSize = 11.5.sp)
+                                        Text(text = "Launch Minecraft in fullscreen mode.", color = Color(0xFF737373), fontSize = 11.5.sp)
                                     }
                                     EzzToggle(
                                         checked = settings.defaultFullscreen,
@@ -695,8 +695,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = Color(0xFF242424)
                         ) {
                             Row(
                                 modifier = Modifier
@@ -725,14 +725,14 @@ fun SettingsScreen(
                                             modifier = Modifier
                                                 .background(
                                                     if (settings.hideLauncherWhileRunning) Color(0xFF22C55E).copy(alpha = 0.15f)
-                                                    else Color(0xFF64748B).copy(alpha = 0.15f),
+                                                    else Color(0xFF737373).copy(alpha = 0.15f),
                                                     shape = RoundedCornerShape(4.dp)
                                                 )
                                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                                         ) {
                                             Text(
                                                 text = if (settings.hideLauncherWhileRunning) "ON" else "OFF",
-                                                color = if (settings.hideLauncherWhileRunning) Color(0xFF22C55E) else Color(0xFF94A3B8),
+                                                color = if (settings.hideLauncherWhileRunning) Color(0xFF22C55E) else Color(0xFFA3A3A3),
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Bold
                                             )
@@ -740,7 +740,7 @@ fun SettingsScreen(
                                     }
                                     Text(
                                         text = "Automatically hide Ezz Launcher while Minecraft is running and show it again when Minecraft closes.",
-                                        color = Color(0xFF64748B),
+                                        color = Color(0xFF737373),
                                         fontSize = 11.5.sp
                                     )
                                 }
@@ -762,8 +762,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = Color(0xFF242424)
                         ) {
                             Row(
                                 modifier = Modifier
@@ -786,7 +786,7 @@ fun SettingsScreen(
                                     )
                                     Text(
                                         text = "Show active instance name, Minecraft version, and session playtime in your Discord status.",
-                                        color = Color(0xFF64748B),
+                                        color = Color(0xFF737373),
                                         fontSize = 11.5.sp
                                     )
                                 }
@@ -808,8 +808,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = Color(0xFF242424)
                         ) {
                             Column(
                                 modifier = Modifier.padding(18.dp),
@@ -834,7 +834,7 @@ fun SettingsScreen(
                                         )
                                         Text(
                                             text = "Subtle acoustic feedback on clicks, tabs, cards, and Minecraft launch triggers.",
-                                            color = Color(0xFF64748B),
+                                            color = Color(0xFF737373),
                                             fontSize = 11.5.sp
                                         )
                                     }
@@ -856,13 +856,13 @@ fun SettingsScreen(
                                         ) {
                                             Text(
                                                 text = "UI Volume",
-                                                color = Color(0xFF94A3B8),
+                                                color = Color(0xFFA3A3A3),
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Medium
                                             )
                                             Text(
                                                 text = "${(settings.soundVolume * 100).toInt()}%",
-                                                color = Color(0xFFA78BFA),
+                                                color = Color(0xFFE5E5E5),
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold
                                             )
@@ -889,8 +889,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = Color(0xFF242424)
                         ) {
                             Column(
                                 modifier = Modifier.padding(18.dp),
@@ -917,7 +917,7 @@ fun SettingsScreen(
                                         }
                                         Text(
                                             text = "Official release channel for launcher updates and patches.",
-                                            color = Color(0xFF64748B),
+                                            color = Color(0xFF737373),
                                             fontSize = 11.5.sp
                                         )
                                     }
@@ -950,8 +950,8 @@ fun SettingsScreen(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .clip(RoundedCornerShape(8.dp))
-                                            .background(Color(0xFF1B1426))
-                                            .border(1.dp, Color(0xFF4C2A78), RoundedCornerShape(8.dp))
+                                            .background(Color(0xFF161616))
+                                            .border(1.dp, Color(0xFF333333), RoundedCornerShape(8.dp))
                                             .padding(14.dp)
                                     ) {
                                         Row(
@@ -961,7 +961,7 @@ fun SettingsScreen(
                                         ) {
                                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                                 Text(text = "Official Release v${latestRelease.version} Ready", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                                Text(text = "An official build is published and available for download.", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                                                Text(text = "An official build is published and available for download.", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                                             }
                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                 EzzButton(
@@ -997,8 +997,8 @@ fun SettingsScreen(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 10.dp,
-                            backgroundColor = Color(0xFF10131A),
-                            borderColor = if (isVerifiedAdmin) Color(0xFF1B3D2B) else Color(0xFF1B1F2C)
+                            backgroundColor = Color(0xFF101010),
+                            borderColor = if (isVerifiedAdmin) Color(0xFF1B3D2B) else Color(0xFF242424)
                         ) {
                             Column(
                                 modifier = Modifier.padding(18.dp),
@@ -1013,11 +1013,11 @@ fun SettingsScreen(
                                 ) {
                                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                         Text(text = "EZZ Launcher Admin Identity", color = Color.White, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
-                                        Text(text = "Account authorization status for developer and release privileges.", color = Color(0xFF64748B), fontSize = 11.5.sp)
+                                        Text(text = "Account authorization status for developer and release privileges.", color = Color(0xFF737373), fontSize = 11.5.sp)
                                     }
 
                                     if (isCheckingAdmin) {
-                                        CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = Color(0xFF8B5CF6))
+                                        CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = Color(0xFFFFFFFF))
                                     } else if (isVerifiedAdmin) {
                                         EzzBadge(text = "ADMIN VERIFIED", variant = EzzBadgeVariant.SUCCESS)
                                     } else {
@@ -1025,7 +1025,7 @@ fun SettingsScreen(
                                     }
                                 }
 
-                                HorizontalDivider(color = Color(0xFF161A24))
+                                HorizontalDivider(color = Color(0xFF161616))
 
                                 if (isVerifiedAdmin) {
                                     // Genuine Microsoft Admin
@@ -1036,7 +1036,7 @@ fun SettingsScreen(
                                             horizontalArrangement = Arrangement.SpaceBetween
                                         ) {
                                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                Text(text = "Microsoft", color = Color(0xFF64748B), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                                Text(text = "Microsoft", color = Color(0xFF737373), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                                 Text(text = accountName, color = Color.White, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
                                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                                     Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Color(0xFF10B981)))
@@ -1045,7 +1045,7 @@ fun SettingsScreen(
                                             }
                                         }
 
-                                        HorizontalDivider(color = Color(0xFF161A24))
+                                        HorizontalDivider(color = Color(0xFF161616))
 
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
@@ -1053,7 +1053,7 @@ fun SettingsScreen(
                                             horizontalArrangement = Arrangement.SpaceBetween
                                         ) {
                                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                Text(text = "GitHub", color = Color(0xFF64748B), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                                Text(text = "GitHub", color = Color(0xFF737373), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                                 when (val gh = githubStatus) {
                                                     is GitHubConnectionStatus.Connected -> {
                                                         Text(text = gh.username, color = Color.White, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
@@ -1064,7 +1064,7 @@ fun SettingsScreen(
                                                     }
                                                     else -> {
                                                         Text(text = "Not Connected", color = Color.White, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
-                                                        Text(text = "Ready to connect GitHub token for publishing releases", color = Color(0xFF64748B), fontSize = 11.sp)
+                                                        Text(text = "Ready to connect GitHub token for publishing releases", color = Color(0xFF737373), fontSize = 11.sp)
                                                     }
                                                 }
                                             }
@@ -1097,7 +1097,7 @@ fun SettingsScreen(
                                             Text(text = accountName, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                             Text(
                                                 text = if (isMicrosoft) "Microsoft Account (Not Authorized)" else "Offline Account",
-                                                color = Color(0xFF94A3B8),
+                                                color = Color(0xFFA3A3A3),
                                                 fontSize = 11.5.sp
                                             )
                                         }
@@ -1106,8 +1106,8 @@ fun SettingsScreen(
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .clip(RoundedCornerShape(8.dp))
-                                                .background(Color(0xFF141720))
-                                                .border(1.dp, Color(0xFF1E2332), RoundedCornerShape(8.dp))
+                                                .background(Color(0xFF161616))
+                                                .border(1.dp, Color(0xFF242424), RoundedCornerShape(8.dp))
                                                 .padding(12.dp)
                                         ) {
                                             Row(
@@ -1117,12 +1117,12 @@ fun SettingsScreen(
                                                 Icon(
                                                     imageVector = Icons.Default.Info,
                                                     contentDescription = null,
-                                                    tint = Color(0xFF94A3B8),
+                                                    tint = Color(0xFFA3A3A3),
                                                     modifier = Modifier.size(16.dp)
                                                 )
                                                 Text(
                                                     text = "Admin access requires the authorized Microsoft account.",
-                                                    color = Color(0xFF94A3B8),
+                                                    color = Color(0xFFA3A3A3),
                                                     fontSize = 12.sp
                                                 )
                                             }
@@ -1179,11 +1179,11 @@ fun SettingsScreen(
             text = {
                 Text(
                     text = rel.releaseNotes ?: "No detailed changelog provided for this release.",
-                    color = Color(0xFFCBD5E1),
+                    color = Color(0xFFD4D4D4),
                     fontSize = 12.sp
                 )
             },
-            containerColor = Color(0xFF10131A),
+            containerColor = Color(0xFF101010),
             textContentColor = Color.White
         )
     }
@@ -1198,12 +1198,12 @@ private fun SettingsSectionHeader(title: String) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = title,
-            color = Color(0xFF8B5CF6),
+            color = Color(0xFFFFFFFF),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp
         )
-        HorizontalDivider(color = Color(0xFF1B1F2C))
+        HorizontalDivider(color = Color(0xFF242424))
     }
 }
 
@@ -1225,14 +1225,14 @@ private fun CompactJavaRuntimeCard(
 
     val isInstalled = runtime != null
     val targetBorderColor = when {
-        isSelected -> Color(0xFF8B5CF6)
-        isHovered -> Color(0xFF2C3246)
-        else -> Color(0xFF171A24)
+        isSelected -> Color(0xFFFFFFFF)
+        isHovered -> Color(0xFF333333)
+        else -> Color(0xFF1C1C1C)
     }
     val targetBgColor = when {
-        isSelected -> Color(0xFF171328)
-        isHovered -> Color(0xFF12151F)
-        else -> Color(0xFF0C0E15)
+        isSelected -> Color(0xFF1C1C1C)
+        isHovered -> Color(0xFF141414)
+        else -> Color(0xFF0C0C0C)
     }
 
     val borderColor by animateColorAsState(targetBorderColor, animationSpec = tween(160))
@@ -1281,7 +1281,7 @@ private fun CompactJavaRuntimeCard(
 
             Text(
                 text = info.description,
-                color = Color(0xFF64748B),
+                color = Color(0xFF737373),
                 fontSize = 10.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1325,7 +1325,7 @@ private fun CompactJavaRuntimeCard(
                     }
                     Text(
                         text = vendorText,
-                        color = Color(0xFF475569),
+                        color = Color(0xFF525252),
                         fontSize = 10.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1391,7 +1391,7 @@ private fun AdminReleaseManagerModal(
                 // Version & Title
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(text = "New Version", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(text = "New Version", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(4.dp))
                         EzzTextField(
                             value = versionInput,
@@ -1401,7 +1401,7 @@ private fun AdminReleaseManagerModal(
                         )
                     }
                     Column(modifier = Modifier.weight(2f)) {
-                        Text(text = "Release Title", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(text = "Release Title", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(4.dp))
                         EzzTextField(
                             value = titleInput,
@@ -1414,7 +1414,7 @@ private fun AdminReleaseManagerModal(
 
                 // Notes
                 Column {
-                    Text(text = "Release Notes / Changelog", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(text = "Release Notes / Changelog", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(4.dp))
                     EzzTextField(
                         value = notesInput,
@@ -1431,20 +1431,20 @@ private fun AdminReleaseManagerModal(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(text = "Build / Binary Artifact", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(text = "Build / Binary Artifact", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(4.dp))
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(6.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
                                 .padding(horizontal = 10.dp, vertical = 9.dp)
                         ) {
                             Text(
                                 text = selectedArtifact?.let { "${it.name} (${String.format("%.1f", it.length() / (1024.0 * 1024.0))} MB)" }
                                     ?: "No binary artifact selected (optional)",
-                                color = if (selectedArtifact != null) Color.White else Color(0xFF64748B),
+                                color = if (selectedArtifact != null) Color.White else Color(0xFF737373),
                                 fontSize = 11.sp,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -1500,10 +1500,10 @@ private fun AdminReleaseManagerModal(
                 // Publish Progress Status Banner
                 when (val step = releaseStep) {
                     ReleasePublishStep.Idle -> {}
-                    is ReleasePublishStep.Preparing -> StepBanner("Preparing release parameters...", Color(0xFF8B5CF6))
-                    is ReleasePublishStep.Validating -> StepBanner(step.message, Color(0xFF8B5CF6))
-                    is ReleasePublishStep.Uploading -> StepBanner("Uploading ${step.fileName} (${(step.progress * 100).toInt()}%)...", Color(0xFF8B5CF6))
-                    is ReleasePublishStep.Publishing -> StepBanner(step.message, Color(0xFF8B5CF6))
+                    is ReleasePublishStep.Preparing -> StepBanner("Preparing release parameters...", Color(0xFFFFFFFF))
+                    is ReleasePublishStep.Validating -> StepBanner(step.message, Color(0xFFFFFFFF))
+                    is ReleasePublishStep.Uploading -> StepBanner("Uploading ${step.fileName} (${(step.progress * 100).toInt()}%)...", Color(0xFFFFFFFF))
+                    is ReleasePublishStep.Publishing -> StepBanner(step.message, Color(0xFFFFFFFF))
                     is ReleasePublishStep.Success -> {
                         Box(
                             modifier = Modifier
@@ -1515,7 +1515,7 @@ private fun AdminReleaseManagerModal(
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(text = "Release Published Successfully!", color = Color(0xFF10B981), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                                Text(text = "GitHub release published and ready for launcher clients.", color = Color(0xFFCBD5E1), fontSize = 11.sp)
+                                Text(text = "GitHub release published and ready for launcher clients.", color = Color(0xFFD4D4D4), fontSize = 11.sp)
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     EzzButton(
                                         text = "View on GitHub",
@@ -1563,7 +1563,7 @@ private fun AdminReleaseManagerModal(
                 }
             }
         },
-        containerColor = Color(0xFF10131A),
+        containerColor = Color(0xFF101010),
         textContentColor = Color.White
     )
 
@@ -1600,11 +1600,11 @@ private fun AdminReleaseManagerModal(
             text = {
                 Text(
                     text = "Publish this release to GitHub and make it available to Ezz Launcher users?",
-                    color = Color(0xFFCBD5E1),
+                    color = Color(0xFFD4D4D4),
                     fontSize = 13.sp
                 )
             },
-            containerColor = Color(0xFF10131A),
+            containerColor = Color(0xFF101010),
             textContentColor = Color.White
         )
     }
@@ -1616,7 +1616,7 @@ private fun StepBanner(message: String, accent: Color) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(6.dp))
-            .background(Color(0xFF141720))
+            .background(Color(0xFF161616))
             .border(1.dp, accent.copy(alpha = 0.4f), RoundedCornerShape(6.dp))
             .padding(10.dp)
     ) {
@@ -1687,7 +1687,7 @@ private fun GitHubConnectModal(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text = "Enter a GitHub Personal Access Token (classic with 'repo' scope or fine-grained with Contents & Releases write permission).",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.sp
                 )
                 Text(
@@ -1707,7 +1707,7 @@ private fun GitHubConnectModal(
                 }
             }
         },
-        containerColor = Color(0xFF10131A),
+        containerColor = Color(0xFF101010),
         textContentColor = Color.White
     )
 }

@@ -115,8 +115,8 @@ fun ShadersTab(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -134,10 +134,10 @@ fun ShadersTab(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (isActive) Color(0xFF1A182E) else if (isHovered) Color(0xFF161A24) else Color.Transparent)
+                            .background(if (isActive) Color(0xFF1C1C1C) else if (isHovered) Color(0xFF161616) else Color.Transparent)
                             .border(
                                 1.dp,
-                                if (isActive) Color(0xFF8B5CF6) else Color.Transparent,
+                                if (isActive) Color(0xFFFFFFFF) else Color.Transparent,
                                 RoundedCornerShape(6.dp)
                             )
                             .clickable(
@@ -155,7 +155,7 @@ fun ShadersTab(
                     ) {
                         Text(
                             text = tab.title,
-                            color = if (isActive) Color.White else if (isHovered) Color(0xFFE2E8F0) else Color(0xFF94A3B8),
+                            color = if (isActive) Color.White else if (isHovered) Color(0xFFE5E5E5) else Color(0xFFA3A3A3),
                             fontSize = 12.5.sp,
                             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium
                         )
@@ -189,7 +189,7 @@ fun ShadersTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
+                    .background(Color(0xFF101010))
                     .border(1.dp, Color(0xFF10B981).copy(alpha = 0.5f), RoundedCornerShape(8.dp))
                     .padding(12.dp)
             ) {
@@ -219,7 +219,7 @@ fun ShadersTab(
                             .height(4.dp)
                             .clip(RoundedCornerShape(2.dp)),
                         color = Color(0xFF10B981),
-                        trackColor = Color(0xFF141720)
+                        trackColor = Color(0xFF161616)
                     )
                 }
             }
@@ -324,8 +324,8 @@ private fun InstalledShadersView(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -338,14 +338,14 @@ private fun InstalledShadersView(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (isSelected) Color(0xFF1A1E29) else Color.Transparent)
+                            .background(if (isSelected) Color(0xFF222222) else Color.Transparent)
                             .border(1.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
                             .clickable { onFilterChange(key) }
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Text(
                             text = label,
-                            color = if (isSelected) Color.White else Color(0xFF94A3B8),
+                            color = if (isSelected) Color.White else Color(0xFFA3A3A3),
                             fontSize = 12.sp,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                         )
@@ -360,8 +360,8 @@ private fun InstalledShadersView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF141720))
-                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF161616))
+                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
                 Row(
@@ -382,11 +382,11 @@ private fun InstalledShadersView(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color(0xFF101318))
+                                .background(Color(0xFF101010))
                                 .clickable { onSelectionChange(emptySet()) }
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
-                            Text("Clear Selection", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                            Text("Clear Selection", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                         }
                     }
 
@@ -431,8 +431,8 @@ private fun InstalledShadersView(
                     .fillMaxWidth()
                     .height(320.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -453,7 +453,7 @@ private fun InstalledShadersView(
                     )
                     Text(
                         text = "Reading shader configurations and profiles from .minecraft/shaderpacks",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.5.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -465,8 +465,8 @@ private fun InstalledShadersView(
                     .fillMaxWidth()
                     .height(320.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -478,14 +478,14 @@ private fun InstalledShadersView(
                         modifier = Modifier
                             .size(52.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF222735), CircleShape),
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF292929), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Layers,
                             contentDescription = null,
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF737373),
                             modifier = Modifier.size(26.dp)
                         )
                     }
@@ -500,7 +500,7 @@ private fun InstalledShadersView(
                             "Install shaderpacks from Modrinth or import .zip files into this instance."
                         else
                             "Try searching with a different name or clearing your active filters.",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.5.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -584,8 +584,8 @@ private fun InstalledShaderRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, if (isSelected) Color.White else Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, if (isSelected) Color.White else Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
             .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
         Row(
@@ -604,8 +604,8 @@ private fun InstalledShaderRow(
                     onCheckedChange = { onSelectToggle() },
                     colors = CheckboxDefaults.colors(
                         checkedColor = Color.White,
-                        checkmarkColor = Color(0xFF07080A),
-                        uncheckedColor = Color(0xFF64748B)
+                        checkmarkColor = Color(0xFF080808),
+                        uncheckedColor = Color(0xFF737373)
                     )
                 )
 
@@ -621,13 +621,13 @@ private fun InstalledShaderRow(
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
                         text = shader.name,
-                        color = if (shader.enabled) Color.White else Color(0xFF64748B),
+                        color = if (shader.enabled) Color.White else Color(0xFF737373),
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
                         text = shader.fileName,
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 11.5.sp
                     )
                 }
@@ -643,9 +643,9 @@ private fun InstalledShaderRow(
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = Color.White,
                         checkedTrackColor = Color(0xFF10B981),
-                        uncheckedThumbColor = Color(0xFF94A3B8),
-                        uncheckedTrackColor = Color(0xFF141720),
-                        uncheckedBorderColor = Color(0xFF222735)
+                        uncheckedThumbColor = Color(0xFFA3A3A3),
+                        uncheckedTrackColor = Color(0xFF161616),
+                        uncheckedBorderColor = Color(0xFF292929)
                     )
                 )
 
@@ -658,7 +658,7 @@ private fun InstalledShaderRow(
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "Shader Actions",
-                            tint = Color(0xFFCBD5E1),
+                            tint = Color(0xFFD4D4D4),
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -667,8 +667,8 @@ private fun InstalledShaderRow(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false },
                         modifier = Modifier
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                     ) {
                         DropdownMenuItem(
                             text = { Text(if (shader.enabled) "Disable Shader" else "Enable Shader", color = Color.White, fontSize = 13.sp) },
@@ -676,7 +676,7 @@ private fun InstalledShaderRow(
                                 Icon(
                                     if (shader.enabled) Icons.Default.ToggleOff else Icons.Default.ToggleOn,
                                     contentDescription = null,
-                                    tint = if (shader.enabled) Color(0xFF94A3B8) else Color(0xFF10B981),
+                                    tint = if (shader.enabled) Color(0xFFA3A3A3) else Color(0xFF10B981),
                                     modifier = Modifier.size(15.dp)
                                 )
                             },
@@ -751,8 +751,8 @@ private fun BrowseShadersView(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -766,14 +766,14 @@ private fun BrowseShadersView(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (isSelected) Color(0xFF1A1E29) else Color.Transparent)
+                            .background(if (isSelected) Color(0xFF222222) else Color.Transparent)
                             .border(1.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
                             .clickable { viewModel.searchShaders(sort = sortKey) }
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Text(
                             text = sortLabel,
-                            color = if (isSelected) Color.White else Color(0xFF94A3B8),
+                            color = if (isSelected) Color.White else Color(0xFFA3A3A3),
                             fontSize = 12.sp,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                         )
@@ -787,7 +787,7 @@ private fun BrowseShadersView(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("Filtered for:", color = Color(0xFF94A3B8), fontSize = 11.5.sp)
+            Text("Filtered for:", color = Color(0xFFA3A3A3), fontSize = 11.5.sp)
             FilterBadge(text = "MC ${instance.minecraftVersion}", color = Color.White)
             FilterBadge(text = "Shaderpacks Only", color = Color(0xFF10B981))
         }
@@ -808,8 +808,8 @@ private fun BrowseShadersView(
                     .fillMaxWidth()
                     .height(240.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -817,7 +817,7 @@ private fun BrowseShadersView(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Icon(Icons.Default.Warning, contentDescription = null, tint = Color(0xFFEF4444), modifier = Modifier.size(36.dp))
-                    Text(browseState.error ?: "Error fetching shaders", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                    Text(browseState.error ?: "Error fetching shaders", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                     EzzButton(
                         text = "Retry",
                         onClick = { viewModel.searchShaders() },
@@ -832,8 +832,8 @@ private fun BrowseShadersView(
                     .fillMaxWidth()
                     .height(240.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -841,9 +841,9 @@ private fun BrowseShadersView(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.padding(24.dp)
                 ) {
-                    Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(36.dp))
+                    Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF737373), modifier = Modifier.size(36.dp))
                     Text("No results found", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                    Text("Try a different search or clear your active filters.", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                    Text("Try a different search or clear your active filters.", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                     if (searchQuery.isNotBlank()) {
                         Spacer(modifier = Modifier.height(4.dp))
                         EzzButton(
@@ -901,8 +901,8 @@ private fun ShaderBrowseCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .clickable { onInspect() }
             .padding(14.dp)
     ) {
@@ -941,7 +941,7 @@ private fun ShaderBrowseCard(
                         if (hit.author.isNotBlank()) {
                             Text(
                                 text = "by ${hit.author}",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 11.5.sp
                             )
                         }
@@ -949,7 +949,7 @@ private fun ShaderBrowseCard(
 
                     Text(
                         text = hit.description,
-                        color = Color(0xFFCBD5E1),
+                        color = Color(0xFFD4D4D4),
                         fontSize = 12.5.sp,
                         maxLines = 2
                     )
@@ -961,7 +961,7 @@ private fun ShaderBrowseCard(
                     ) {
                         Text(
                             text = "${formatDownloads(hit.downloads)} downloads",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -970,13 +970,13 @@ private fun ShaderBrowseCard(
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(4.dp))
-                                    .background(Color(0xFF141720))
-                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
                                 Text(
                                     text = cat,
-                                    color = Color(0xFFCBD5E1),
+                                    color = Color(0xFFD4D4D4),
                                     fontSize = 10.sp
                                 )
                             }
@@ -1033,8 +1033,8 @@ private fun FilterBadge(text: String, color: Color) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(4.dp))
-            .background(Color(0xFF141720))
-            .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
             .padding(horizontal = 7.dp, vertical = 2.dp)
     ) {
         Text(text = text, color = color, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)

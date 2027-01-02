@@ -339,8 +339,8 @@ fun InstallModDialog(
                     .width(720.dp)
                     .height(640.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1F2430), RoundedCornerShape(14.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF242424), RoundedCornerShape(14.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -388,7 +388,7 @@ fun InstallModDialog(
                                         if (project.author.isNotBlank()) {
                                             Text(
                                                 text = "by ${project.author}",
-                                                color = Color(0xFF94A3B8),
+                                                color = Color(0xFFA3A3A3),
                                                 fontSize = 12.sp
                                             )
                                         }
@@ -400,12 +400,12 @@ fun InstallModDialog(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                                         ) {
-                                            Text("Target Instance:", color = Color(0xFF64748B), fontSize = 11.5.sp)
+                                            Text("Target Instance:", color = Color(0xFF737373), fontSize = 11.5.sp)
                                             Box(
                                                 modifier = Modifier
                                                     .clip(RoundedCornerShape(4.dp))
-                                                    .background(Color(0xFF141720))
-                                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                                    .background(Color(0xFF161616))
+                                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                                             ) {
                                                 Text(
@@ -428,7 +428,7 @@ fun InstallModDialog(
                                     Icon(
                                         imageVector = Icons.Default.Close,
                                         contentDescription = "Close",
-                                        tint = Color(0xFF94A3B8),
+                                        tint = Color(0xFFA3A3A3),
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
@@ -446,8 +446,8 @@ fun InstallModDialog(
                             .weight(1f)
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
-                            .background(Color(0xFF0C0E12))
-                            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                            .background(Color(0xFF0C0C0C))
+                            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
                             .padding(16.dp)
                     ) {
                         if (isLoadingMetadata) {
@@ -457,7 +457,7 @@ fun InstallModDialog(
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     CircularProgressIndicator(color = Color.White, modifier = Modifier.size(28.dp))
-                                    Text("Fetching project compatibility data from Modrinth...", color = Color(0xFF94A3B8), fontSize = 12.sp)
+                                    Text("Fetching project compatibility data from Modrinth...", color = Color(0xFFA3A3A3), fontSize = 12.sp)
                                 }
                             }
                         } else {
@@ -474,7 +474,7 @@ fun InstallModDialog(
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Text(
                                         text = "1. MINECRAFT VERSION & MOD LOADER",
-                                        color = Color(0xFF94A3B8),
+                                        color = Color(0xFFA3A3A3),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         letterSpacing = 0.5.sp
@@ -494,8 +494,8 @@ fun InstallModDialog(
                                                         .fillMaxWidth()
                                                         .height(38.dp)
                                                         .clip(RoundedCornerShape(6.dp))
-                                                        .background(Color(0xFF141720))
-                                                        .border(1.dp, Color(0xFF222735), RoundedCornerShape(6.dp))
+                                                        .background(Color(0xFF161616))
+                                                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
                                                         .clickable(enabled = !isInstalling) { isVersionDropdownOpen = true }
                                                         .padding(horizontal = 12.dp),
                                                     contentAlignment = Alignment.CenterStart
@@ -511,7 +511,7 @@ fun InstallModDialog(
                                                             fontSize = 12.5.sp,
                                                             fontWeight = FontWeight.SemiBold
                                                         )
-                                                        Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(18.dp))
+                                                        Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(18.dp))
                                                     }
                                                 }
 
@@ -519,8 +519,8 @@ fun InstallModDialog(
                                                     expanded = isVersionDropdownOpen,
                                                     onDismissRequest = { isVersionDropdownOpen = false },
                                                     modifier = Modifier
-                                                        .background(Color(0xFF141720))
-                                                        .border(1.dp, Color(0xFF222735), RoundedCornerShape(6.dp))
+                                                        .background(Color(0xFF161616))
+                                                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
                                                 ) {
                                                     availableGameVersions.forEach { ver ->
                                                         val isSelected = ver == selectedGameVersion
@@ -562,7 +562,7 @@ fun InstallModDialog(
                                                             .background(
                                                                 when {
                                                                     isSelected -> Color(0xFF10B981).copy(alpha = 0.2f)
-                                                                    isSupported -> Color(0xFF141720)
+                                                                    isSupported -> Color(0xFF161616)
                                                                     else -> Color(0xFF0F1117).copy(alpha = 0.5f)
                                                                 }
                                                             )
@@ -570,8 +570,8 @@ fun InstallModDialog(
                                                                 1.dp,
                                                                 when {
                                                                     isSelected -> Color(0xFF10B981)
-                                                                    isSupported -> Color(0xFF222735)
-                                                                    else -> Color(0xFF191D26)
+                                                                    isSupported -> Color(0xFF292929)
+                                                                    else -> Color(0xFF1C1C1C)
                                                                 },
                                                                 RoundedCornerShape(6.dp)
                                                             )
@@ -585,7 +585,7 @@ fun InstallModDialog(
                                                             color = when {
                                                                 isSelected -> Color(0xFF10B981)
                                                                 isSupported -> Color.White
-                                                                else -> Color(0xFF475569)
+                                                                else -> Color(0xFF525252)
                                                             },
                                                             fontSize = 11.5.sp,
                                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
@@ -608,7 +608,7 @@ fun InstallModDialog(
                                     ) {
                                         Text(
                                             text = "2. COMPATIBLE MOD RELEASES",
-                                            color = Color(0xFF94A3B8),
+                                            color = Color(0xFFA3A3A3),
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             letterSpacing = 0.5.sp
@@ -617,7 +617,7 @@ fun InstallModDialog(
                                         if (compatibleVersions.isNotEmpty()) {
                                             Text(
                                                 text = "${compatibleVersions.size} versions evaluated",
-                                                color = Color(0xFF64748B),
+                                                color = Color(0xFF737373),
                                                 fontSize = 11.sp
                                             )
                                         }
@@ -629,25 +629,25 @@ fun InstallModDialog(
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .clip(RoundedCornerShape(8.dp))
-                                                .background(Color(0xFF0F2231))
-                                                .border(1.dp, Color(0xFF38BDF8).copy(alpha = 0.4f), RoundedCornerShape(8.dp))
+                                                .background(Color(0xFF141414))
+                                                .border(1.dp, Color(0xFFE5E5E5).copy(alpha = 0.4f), RoundedCornerShape(8.dp))
                                                 .padding(12.dp)
                                         ) {
                                             Row(
                                                 verticalAlignment = Alignment.Top,
                                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                                             ) {
-                                                Icon(Icons.Default.Info, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(20.dp))
+                                                Icon(Icons.Default.Info, contentDescription = null, tint = Color(0xFFE5E5E5), modifier = Modifier.size(20.dp))
                                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                                     Text(
                                                         text = "Why this version?",
-                                                        color = Color(0xFF38BDF8),
+                                                        color = Color(0xFFE5E5E5),
                                                         fontSize = 12.5.sp,
                                                         fontWeight = FontWeight.Bold
                                                     )
                                                     Text(
                                                         text = resolutionResult!!.selectionReason ?: "Selected for maximum compatibility with your installed mods.",
-                                                        color = Color(0xFFBAE6FD),
+                                                        color = Color(0xFFE5E5E5),
                                                         fontSize = 11.5.sp,
                                                         lineHeight = 16.sp
                                                     )
@@ -663,18 +663,18 @@ fun InstallModDialog(
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .clip(RoundedCornerShape(8.dp))
-                                                .background(Color(0xFF181828))
-                                                .border(1.dp, Color(0xFF8B5CF6).copy(alpha = 0.4f), RoundedCornerShape(8.dp))
+                                                .background(Color(0xFF1C1C1C))
+                                                .border(1.dp, Color(0xFFFFFFFF).copy(alpha = 0.4f), RoundedCornerShape(8.dp))
                                                 .padding(12.dp)
                                         ) {
                                             Row(
                                                 verticalAlignment = Alignment.Top,
                                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                                             ) {
-                                                Icon(Icons.Default.Refresh, contentDescription = null, tint = Color(0xFFA78BFA), modifier = Modifier.size(20.dp))
+                                                Icon(Icons.Default.Refresh, contentDescription = null, tint = Color(0xFFE5E5E5), modifier = Modifier.size(20.dp))
                                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                    Text("Co-Upgrade Recommendation", color = Color(0xFFA78BFA), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                                                    Text(opt.explanation, color = Color(0xFFDDD6FE), fontSize = 11.5.sp)
+                                                    Text("Co-Upgrade Recommendation", color = Color(0xFFE5E5E5), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                                    Text(opt.explanation, color = Color(0xFFF5F5F5), fontSize = 11.5.sp)
                                                 }
                                             }
                                         }
@@ -712,7 +712,7 @@ fun InstallModDialog(
                                                     )
                                                     Text(
                                                         text = resolutionResult?.selectionReason ?: "No version is compatible with Minecraft $selectedGameVersion, $selectedLoader, and your installed mods.",
-                                                        color = Color(0xFF94A3B8),
+                                                        color = Color(0xFFA3A3A3),
                                                         fontSize = 11.5.sp
                                                     )
                                                 }
@@ -735,9 +735,9 @@ fun InstallModDialog(
                                                         .background(
                                                             when {
                                                                 isSelected && !isVerCompatible -> Color(0xFF261418)
-                                                                isSelected -> Color(0xFF1A1E29)
+                                                                isSelected -> Color(0xFF222222)
                                                                 !isVerCompatible -> Color(0xFF161013)
-                                                                else -> Color(0xFF141720)
+                                                                else -> Color(0xFF161616)
                                                             }
                                                         )
                                                         .border(
@@ -746,7 +746,7 @@ fun InstallModDialog(
                                                                 isSelected && !isVerCompatible -> Color(0xFFEF4444)
                                                                 isSelected -> Color(0xFF10B981)
                                                                 !isVerCompatible -> Color(0xFFEF4444).copy(alpha = 0.3f)
-                                                                else -> Color(0xFF222735)
+                                                                else -> Color(0xFF292929)
                                                             },
                                                             RoundedCornerShape(6.dp)
                                                         )
@@ -782,7 +782,7 @@ fun InstallModDialog(
                                                                         when {
                                                                             isSelected && !isVerCompatible -> Color(0xFFEF4444)
                                                                             isSelected -> Color(0xFF10B981)
-                                                                            else -> Color(0xFF64748B)
+                                                                            else -> Color(0xFF737373)
                                                                         },
                                                                         RoundedCornerShape(7.dp)
                                                                     )
@@ -807,7 +807,7 @@ fun InstallModDialog(
                                                                             .background(
                                                                                 when {
                                                                                     isRelease -> Color(0xFF10B981).copy(alpha = 0.15f)
-                                                                                    isBeta -> Color(0xFF3B82F6).copy(alpha = 0.15f)
+                                                                                    isBeta -> Color(0xFFD4D4D4).copy(alpha = 0.15f)
                                                                                     else -> Color(0xFFF59E0B).copy(alpha = 0.15f)
                                                                                 }
                                                                             )
@@ -817,7 +817,7 @@ fun InstallModDialog(
                                                                             text = ver.versionType.uppercase(),
                                                                             color = when {
                                                                                 isRelease -> Color(0xFF10B981)
-                                                                                isBeta -> Color(0xFF60A5FA)
+                                                                                isBeta -> Color(0xFFE5E5E5)
                                                                                 else -> Color(0xFFFBBF24)
                                                                             },
                                                                             fontSize = 9.5.sp,
@@ -867,7 +867,7 @@ fun InstallModDialog(
                                                                 } else {
                                                                     Text(
                                                                         text = "MC: ${ver.gameVersions.joinToString(", ")} • ${ver.loaders.joinToString(", ") { it.uppercase() }}",
-                                                                        color = Color(0xFF64748B),
+                                                                        color = Color(0xFF737373),
                                                                         fontSize = 11.sp
                                                                     )
                                                                 }
@@ -878,7 +878,7 @@ fun InstallModDialog(
                                                         if (primaryFile != null) {
                                                             Text(
                                                                 text = formatFileSize(primaryFile.size),
-                                                                color = Color(0xFF94A3B8),
+                                                                color = Color(0xFFA3A3A3),
                                                                 fontSize = 11.sp
                                                             )
                                                         }
@@ -899,7 +899,7 @@ fun InstallModDialog(
                                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                         Text(
                                             text = "3. COMPATIBILITY CHECKLIST",
-                                            color = Color(0xFF94A3B8),
+                                            color = Color(0xFFA3A3A3),
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             letterSpacing = 0.5.sp
@@ -937,8 +937,8 @@ fun InstallModDialog(
                                                 }
 
                                                 Column(modifier = Modifier.padding(start = 24.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                                    Text("✓ Minecraft $selectedGameVersion", color = Color(0xFF94A3B8), fontSize = 11.sp)
-                                                    Text("✓ ${selectedLoader.uppercase()} Mod Loader", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                                                    Text("✓ Minecraft $selectedGameVersion", color = Color(0xFFA3A3A3), fontSize = 11.sp)
+                                                    Text("✓ ${selectedLoader.uppercase()} Mod Loader", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                                                     if (currentEval != null && currentEval.conflicts.isNotEmpty()) {
                                                         currentEval.conflicts.forEach { c ->
                                                             Text("❌ ${c.reason}", color = Color(0xFFF87171), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
@@ -946,9 +946,9 @@ fun InstallModDialog(
                                                     } else {
                                                         val installedModsCount = viewModel.manageMods.value.size
                                                         if (installedModsCount > 0) {
-                                                            Text("✓ Compatible with all $installedModsCount installed mods", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                                                            Text("✓ Compatible with all $installedModsCount installed mods", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                                                         }
-                                                        Text("✓ Dependencies satisfied & no conflicts", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                                                        Text("✓ Dependencies satisfied & no conflicts", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                                                     }
                                                 }
                                             }
@@ -963,7 +963,7 @@ fun InstallModDialog(
                                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                         Text(
                                             text = "3. INSTALLATION PLAN & DEPENDENCIES",
-                                            color = Color(0xFF94A3B8),
+                                            color = Color(0xFFA3A3A3),
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             letterSpacing = 0.5.sp
@@ -975,8 +975,8 @@ fun InstallModDialog(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .clip(RoundedCornerShape(6.dp))
-                                                    .background(if (hasError) Color(0xFF241215) else Color(0xFF141720))
-                                                    .border(1.dp, if (hasError) Color(0xFFEF4444).copy(alpha = 0.4f) else Color(0xFF222735), RoundedCornerShape(6.dp))
+                                                    .background(if (hasError) Color(0xFF241215) else Color(0xFF161616))
+                                                    .border(1.dp, if (hasError) Color(0xFFEF4444).copy(alpha = 0.4f) else Color(0xFF292929), RoundedCornerShape(6.dp))
                                                     .padding(horizontal = 12.dp, vertical = 8.dp)
                                             ) {
                                                 Row(
@@ -1002,7 +1002,7 @@ fun InstallModDialog(
                                                                 colors = CheckboxDefaults.colors(
                                                                     checkedColor = Color(0xFF10B981),
                                                                     checkmarkColor = Color.Black,
-                                                                    uncheckedColor = Color(0xFF64748B)
+                                                                    uncheckedColor = Color(0xFF737373)
                                                                 ),
                                                                 modifier = Modifier.size(20.dp)
                                                             )
@@ -1026,7 +1026,7 @@ fun InstallModDialog(
                                                                     hasError -> Color(0xFFF87171)
                                                                     dep.isAlreadyInstalled -> Color(0xFF10B981)
                                                                     dep.isRequired -> Color(0xFF34D399)
-                                                                    else -> Color(0xFF64748B)
+                                                                    else -> Color(0xFF737373)
                                                                 },
                                                                 fontSize = 11.sp
                                                             )
@@ -1076,15 +1076,15 @@ fun InstallModDialog(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .clip(RoundedCornerShape(8.dp))
-                                            .background(Color(0xFF121B28))
-                                            .border(1.dp, Color(0xFF3B82F6).copy(alpha = 0.4f), RoundedCornerShape(8.dp))
+                                            .background(Color(0xFF141414))
+                                            .border(1.dp, Color(0xFFD4D4D4).copy(alpha = 0.4f), RoundedCornerShape(8.dp))
                                             .padding(12.dp)
                                     ) {
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                                         ) {
-                                            Icon(Icons.Default.Info, contentDescription = null, tint = Color(0xFF60A5FA), modifier = Modifier.size(20.dp))
+                                            Icon(Icons.Default.Info, contentDescription = null, tint = Color(0xFFE5E5E5), modifier = Modifier.size(20.dp))
                                             Column {
                                                 Text(
                                                     text = if (isInstalledVersionOlder) "Update Available" else "Already Installed",
@@ -1098,7 +1098,7 @@ fun InstallModDialog(
                                                     } else {
                                                         "This ${contentType.displayName.lowercase()} is already present in ${activeInstance?.name ?: "the instance"} ($installedName)."
                                                     },
-                                                    color = Color(0xFF93C5FD),
+                                                    color = Color(0xFFD4D4D4),
                                                     fontSize = 11.5.sp
                                                 )
                                             }
@@ -1114,7 +1114,7 @@ fun InstallModDialog(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .clip(RoundedCornerShape(8.dp))
-                                            .background(Color(0xFF101318))
+                                            .background(Color(0xFF101010))
                                             .border(1.dp, Color(0xFF10B981).copy(alpha = 0.5f), RoundedCornerShape(8.dp))
                                             .padding(12.dp)
                                     ) {
@@ -1144,7 +1144,7 @@ fun InstallModDialog(
                                                     .height(5.dp)
                                                     .clip(RoundedCornerShape(2.5.dp)),
                                                 color = Color(0xFF10B981),
-                                                trackColor = Color(0xFF141720)
+                                                trackColor = Color(0xFF161616)
                                             )
                                         }
                                     }

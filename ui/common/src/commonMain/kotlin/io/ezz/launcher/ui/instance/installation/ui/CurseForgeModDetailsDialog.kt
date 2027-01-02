@@ -190,8 +190,8 @@ fun CurseForgeModDetailsDialog(
                     .fillMaxWidth(0.82f)
                     .fillMaxHeight(0.88f)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFF0C0E14))
-                    .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(16.dp))
+                    .background(Color(0xFF0C0C0C))
+                    .border(1.dp, Color(0xFF242424), RoundedCornerShape(16.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -206,7 +206,7 @@ fun CurseForgeModDetailsDialog(
                             .height(130.dp)
                             .background(
                                 Brush.verticalGradient(
-                                    listOf(Color(0xFF1E2333), Color(0xFF0C0E14))
+                                    listOf(Color(0xFF242424), Color(0xFF0C0C0C))
                                 )
                             )
                     ) {
@@ -237,7 +237,7 @@ fun CurseForgeModDetailsDialog(
                                 modifier = Modifier
                                     .size(68.dp)
                                     .clip(RoundedCornerShape(12.dp))
-                                    .border(1.dp, Color(0xFF2E364F), RoundedCornerShape(12.dp)),
+                                    .border(1.dp, Color(0xFF333333), RoundedCornerShape(12.dp)),
                                 placeholderIcon = Icons.Default.Extension,
                                 contentScale = ContentScale.Crop
                             )
@@ -280,12 +280,12 @@ fun CurseForgeModDetailsDialog(
                                 ) {
                                     val authorName = mod.authors.firstOrNull()?.name
                                     if (!authorName.isNullOrBlank()) {
-                                        Text(text = "by $authorName", color = Color(0xFF94A3B8), fontSize = 12.5.sp)
+                                        Text(text = "by $authorName", color = Color(0xFFA3A3A3), fontSize = 12.5.sp)
                                     }
-                                    Text(text = "•", color = Color(0xFF475569), fontSize = 12.sp)
+                                    Text(text = "•", color = Color(0xFF525252), fontSize = 12.sp)
                                     Text(
                                         text = "${ContentInstallationItem.formatBytes(mod.downloadCount.toLong())} downloads",
-                                        color = Color(0xFF94A3B8),
+                                        color = Color(0xFFA3A3A3),
                                         fontSize = 12.5.sp
                                     )
                                 }
@@ -297,8 +297,8 @@ fun CurseForgeModDetailsDialog(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFF10131A))
-                            .border(1.dp, Color(0xFF1A1F2E))
+                            .background(Color(0xFF101010))
+                            .border(1.dp, Color(0xFF222222))
                             .padding(horizontal = 24.dp, vertical = 10.dp)
                     ) {
                         Row(
@@ -311,9 +311,9 @@ fun CurseForgeModDetailsDialog(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text("Instance Target:", color = Color(0xFF64748B), fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                                Text("Instance Target:", color = Color(0xFF737373), fontSize = 12.sp, fontWeight = FontWeight.Medium)
                                 EnvironmentBadge(text = "Minecraft $targetMc", color = Color.White)
-                                EnvironmentBadge(text = loaderName, color = Color(0xFFA78BFA))
+                                EnvironmentBadge(text = loaderName, color = Color(0xFFE5E5E5))
                             }
 
                             // Right: Real Compatibility Status
@@ -323,7 +323,7 @@ fun CurseForgeModDetailsDialog(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     CircularProgressIndicator(color = Color.White, modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
-                                    Text("Evaluating compatibility...", color = Color(0xFF94A3B8), fontSize = 12.sp)
+                                    Text("Evaluating compatibility...", color = Color(0xFFA3A3A3), fontSize = 12.sp)
                                 }
                             } else {
                                 val isCompat = resolutionResult?.hasCompatibleVersion == true
@@ -335,7 +335,7 @@ fun CurseForgeModDetailsDialog(
                                 val (badgeText, badgeColor, badgeBg) = when {
                                     conflict != null -> Triple("INCOMPATIBLE", Color(0xFFEF4444), Color(0xFFEF4444).copy(alpha = 0.15f))
                                     !isCompat -> Triple("NO COMPATIBLE VERSION", Color(0xFFF59E0B), Color(0xFFF59E0B).copy(alpha = 0.15f))
-                                    hasDeps -> Triple("REQUIRES DEPENDENCIES", Color(0xFF38BDF8), Color(0xFF38BDF8).copy(alpha = 0.15f))
+                                    hasDeps -> Triple("REQUIRES DEPENDENCIES", Color(0xFFE5E5E5), Color(0xFFE5E5E5).copy(alpha = 0.15f))
                                     else -> Triple("COMPATIBLE", Color(0xFF10B981), Color(0xFF10B981).copy(alpha = 0.15f))
                                 }
 
@@ -356,7 +356,7 @@ fun CurseForgeModDetailsDialog(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFF0C0E14))
+                            .background(Color(0xFF0C0C0C))
                             .padding(horizontal = 24.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
@@ -365,14 +365,14 @@ fun CurseForgeModDetailsDialog(
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(if (isTabActive) Color(0xFF1B1F2C) else Color.Transparent)
-                                    .border(1.dp, if (isTabActive) Color(0xFF2E364F) else Color.Transparent, RoundedCornerShape(8.dp))
+                                    .background(if (isTabActive) Color(0xFF242424) else Color.Transparent)
+                                    .border(1.dp, if (isTabActive) Color(0xFF333333) else Color.Transparent, RoundedCornerShape(8.dp))
                                     .clickable { activeTab = tab }
                                     .padding(horizontal = 14.dp, vertical = 7.dp)
                             ) {
                                 Text(
                                     text = tab.label,
-                                    color = if (isTabActive) Color.White else Color(0xFF94A3B8),
+                                    color = if (isTabActive) Color.White else Color(0xFFA3A3A3),
                                     fontSize = 12.5.sp,
                                     fontWeight = if (isTabActive) FontWeight.Bold else FontWeight.Medium
                                 )
@@ -397,10 +397,10 @@ fun CurseForgeModDetailsDialog(
                                 ) {
                                     // Summary Section
                                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        Text("ABOUT THIS MOD", color = Color(0xFF64748B), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                                        Text("ABOUT THIS MOD", color = Color(0xFF737373), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                                         Text(
                                             text = mod.summary.ifBlank { "No description available from CurseForge." },
-                                            color = Color(0xFFE2E8F0),
+                                            color = Color(0xFFE5E5E5),
                                             fontSize = 13.5.sp,
                                             lineHeight = 20.sp
                                         )
@@ -409,17 +409,17 @@ fun CurseForgeModDetailsDialog(
                                     // Categories
                                     if (mod.categories.isNotEmpty()) {
                                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                            Text("CATEGORIES", color = Color(0xFF64748B), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                                            Text("CATEGORIES", color = Color(0xFF737373), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                                 mod.categories.forEach { cat ->
                                                     Box(
                                                         modifier = Modifier
                                                             .clip(RoundedCornerShape(6.dp))
-                                                            .background(Color(0xFF141722))
-                                                            .border(1.dp, Color(0xFF1F2436), RoundedCornerShape(6.dp))
+                                                            .background(Color(0xFF161616))
+                                                            .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
                                                             .padding(horizontal = 10.dp, vertical = 4.dp)
                                                     ) {
-                                                        Text(cat.name, color = Color(0xFFCBD5E1), fontSize = 11.5.sp)
+                                                        Text(cat.name, color = Color(0xFFD4D4D4), fontSize = 11.5.sp)
                                                     }
                                                 }
                                             }
@@ -430,7 +430,7 @@ fun CurseForgeModDetailsDialog(
                                     val links = mod.links
                                     val cfUrl = mod.links?.websiteUrl ?: if (mod.slug.isNotBlank()) "https://www.curseforge.com/minecraft/mc-mods/${mod.slug}" else null
                                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Text("EXTERNAL LINKS", color = Color(0xFF64748B), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                                        Text("EXTERNAL LINKS", color = Color(0xFF737373), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                             if (!cfUrl.isNullOrBlank()) {
                                                 LinkButton(label = "CurseForge Page", onClick = { onOpenUrl(cfUrl) })
@@ -454,8 +454,8 @@ fun CurseForgeModDetailsDialog(
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .clip(RoundedCornerShape(10.dp))
-                                                .background(Color(0xFF10131A))
-                                                .border(1.dp, Color(0xFF1E2436), RoundedCornerShape(10.dp))
+                                                .background(Color(0xFF101010))
+                                                .border(1.dp, Color(0xFF222222), RoundedCornerShape(10.dp))
                                                 .padding(14.dp)
                                         ) {
                                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -475,7 +475,7 @@ fun CurseForgeModDetailsDialog(
                                                 )
                                                 Text(
                                                     text = "${ContentInstallationItem.formatBytes(rec.fileLength)} • ${rec.fileDate.take(10)}",
-                                                    color = Color(0xFF94A3B8),
+                                                    color = Color(0xFFA3A3A3),
                                                     fontSize = 11.5.sp
                                                 )
                                             }
@@ -490,7 +490,7 @@ fun CurseForgeModDetailsDialog(
                                     }
                                 } else if (candidateFiles.isEmpty()) {
                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text("No compatible files found for this Minecraft version.", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                                        Text("No compatible files found for this Minecraft version.", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                                     }
                                 } else {
                                     LazyColumn(
@@ -505,8 +505,8 @@ fun CurseForgeModDetailsDialog(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .clip(RoundedCornerShape(8.dp))
-                                                    .background(if (isSelected) Color(0xFF1A1F2E) else Color(0xFF10131A))
-                                                    .border(1.dp, if (isSelected) Color(0xFF8B5CF6) else Color(0xFF1B1F2C), RoundedCornerShape(8.dp))
+                                                    .background(if (isSelected) Color(0xFF222222) else Color(0xFF101010))
+                                                    .border(1.dp, if (isSelected) Color(0xFFFFFFFF) else Color(0xFF242424), RoundedCornerShape(8.dp))
                                                     .clickable { selectedFile = file }
                                                     .padding(12.dp)
                                             ) {
@@ -540,13 +540,13 @@ fun CurseForgeModDetailsDialog(
                                                         }
                                                         Text(
                                                             text = "${ContentInstallationItem.formatBytes(file.fileLength)} • ${file.fileDate.take(10)} • ${ContentInstallationItem.formatBytes(file.downloadCount)} downloads",
-                                                            color = Color(0xFF94A3B8),
+                                                            color = Color(0xFFA3A3A3),
                                                             fontSize = 11.sp
                                                         )
                                                     }
 
                                                     if (isSelected) {
-                                                        Icon(Icons.Default.CheckCircle, contentDescription = "Selected", tint = Color(0xFF8B5CF6), modifier = Modifier.size(20.dp))
+                                                        Icon(Icons.Default.CheckCircle, contentDescription = "Selected", tint = Color(0xFFFFFFFF), modifier = Modifier.size(20.dp))
                                                     }
                                                 }
                                             }
@@ -558,14 +558,14 @@ fun CurseForgeModDetailsDialog(
                                 val target = selectedFile ?: resolutionResult?.recommendedFile
                                 if (target == null) {
                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text("Select a release file to inspect dependencies.", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                                        Text("Select a release file to inspect dependencies.", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                                     }
                                 } else if (target.dependencies.isEmpty()) {
                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                             Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color(0xFF10B981), modifier = Modifier.size(32.dp))
                                             Text("No External Dependencies Required", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                                            Text("This mod operates standalone on $loaderName.", color = Color(0xFF94A3B8), fontSize = 12.5.sp)
+                                            Text("This mod operates standalone on $loaderName.", color = Color(0xFFA3A3A3), fontSize = 12.5.sp)
                                         }
                                     }
                                 } else {
@@ -582,8 +582,8 @@ fun CurseForgeModDetailsDialog(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .clip(RoundedCornerShape(8.dp))
-                                                    .background(Color(0xFF10131A))
-                                                    .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(8.dp))
+                                                    .background(Color(0xFF101010))
+                                                    .border(1.dp, Color(0xFF242424), RoundedCornerShape(8.dp))
                                                     .padding(12.dp)
                                             ) {
                                                 Row(
@@ -593,18 +593,18 @@ fun CurseForgeModDetailsDialog(
                                                 ) {
                                                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                                         Text("Mod ID #${dep.modId}", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                                                        Text("Relation: ${relation.displayName}", color = Color(0xFF94A3B8), fontSize = 11.5.sp)
+                                                        Text("Relation: ${relation.displayName}", color = Color(0xFFA3A3A3), fontSize = 11.5.sp)
                                                     }
 
                                                     Box(
                                                         modifier = Modifier
                                                             .clip(RoundedCornerShape(6.dp))
-                                                            .background(if (isReq) Color(0xFFEF4444).copy(alpha = 0.15f) else Color(0xFF38BDF8).copy(alpha = 0.15f))
+                                                            .background(if (isReq) Color(0xFFEF4444).copy(alpha = 0.15f) else Color(0xFFE5E5E5).copy(alpha = 0.15f))
                                                             .padding(horizontal = 8.dp, vertical = 3.dp)
                                                     ) {
                                                         Text(
                                                             text = if (isReq) "REQUIRED" else "OPTIONAL",
-                                                            color = if (isReq) Color(0xFFF87171) else Color(0xFF38BDF8),
+                                                            color = if (isReq) Color(0xFFF87171) else Color(0xFFE5E5E5),
                                                             fontSize = 11.sp,
                                                             fontWeight = FontWeight.Bold
                                                         )
@@ -622,8 +622,8 @@ fun CurseForgeModDetailsDialog(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFF07080A))
-                            .border(1.dp, Color(0xFF1B1F2C))
+                            .background(Color(0xFF080808))
+                            .border(1.dp, Color(0xFF242424))
                             .padding(horizontal = 24.dp, vertical = 14.dp)
                     ) {
                         Row(
@@ -637,7 +637,7 @@ fun CurseForgeModDetailsDialog(
                                 if (fileToInstall != null) {
                                     Text(
                                         text = "Selected: ${fileToInstall.displayName.ifBlank { fileToInstall.fileName }}",
-                                        color = Color(0xFFCBD5E1),
+                                        color = Color(0xFFD4D4D4),
                                         fontSize = 12.5.sp,
                                         fontWeight = FontWeight.Medium,
                                         maxLines = 1,
@@ -645,11 +645,11 @@ fun CurseForgeModDetailsDialog(
                                     )
                                     Text(
                                         text = "${ContentInstallationItem.formatBytes(fileToInstall.fileLength)} • Automatically resolves dependencies",
-                                        color = Color(0xFF64748B),
+                                        color = Color(0xFF737373),
                                         fontSize = 11.sp
                                     )
                                 } else {
-                                    Text("No release selected", color = Color(0xFF94A3B8), fontSize = 12.sp)
+                                    Text("No release selected", color = Color(0xFFA3A3A3), fontSize = 12.sp)
                                 }
                             }
 
@@ -687,8 +687,8 @@ private fun EnvironmentBadge(text: String, color: Color) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(4.dp))
-            .background(Color(0xFF141722))
-            .border(1.dp, Color(0xFF1F2436), RoundedCornerShape(4.dp))
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
             .padding(horizontal = 7.dp, vertical = 2.dp)
     ) {
         Text(text = text, color = color, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
@@ -699,7 +699,7 @@ private fun EnvironmentBadge(text: String, color: Color) {
 private fun ReleaseTypeBadge(type: CurseForgeFileReleaseType) {
     val (color, bg) = when (type) {
         CurseForgeFileReleaseType.RELEASE -> Color(0xFF10B981) to Color(0xFF10B981).copy(alpha = 0.15f)
-        CurseForgeFileReleaseType.BETA -> Color(0xFF38BDF8) to Color(0xFF38BDF8).copy(alpha = 0.15f)
+        CurseForgeFileReleaseType.BETA -> Color(0xFFE5E5E5) to Color(0xFFE5E5E5).copy(alpha = 0.15f)
         CurseForgeFileReleaseType.ALPHA -> Color(0xFFF59E0B) to Color(0xFFF59E0B).copy(alpha = 0.15f)
     }
     Box(
@@ -718,14 +718,14 @@ private fun LinkButton(label: String, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(Color(0xFF141722))
-            .border(1.dp, Color(0xFF1F2436), RoundedCornerShape(6.dp))
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(label, color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.Medium)
-        Icon(Icons.Default.OpenInNew, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(12.dp))
+        Text(label, color = Color(0xFFA3A3A3), fontSize = 11.5.sp, fontWeight = FontWeight.Medium)
+        Icon(Icons.Default.OpenInNew, contentDescription = null, tint = Color(0xFF737373), modifier = Modifier.size(12.dp))
     }
 }

@@ -70,14 +70,14 @@ fun InstanceRow(
 
     val bg = when {
         isRunning -> Color(0x1210B981)
-        isHovered -> Color(0xFF131620)
+        isHovered -> Color(0xFF141414)
         else -> Color(0xFF0A0C11)
     }
 
     val borderColor = when {
         isRunning -> Color(0x4410B981)
-        isHovered -> Color(0xFF262C3F)
-        else -> Color(0xFF141722)
+        isHovered -> Color(0xFF2E2E2E)
+        else -> Color(0xFF161616)
     }
 
     Box(
@@ -133,7 +133,7 @@ fun InstanceRow(
                     }
                     Text(
                         text = "Minecraft ${instance.minecraftVersion}",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontFamily = FontFamily.Monospace
                     )
@@ -153,14 +153,14 @@ fun InstanceRow(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFF141722))
-                            .border(1.dp, Color(0xFF262C3F), RoundedCornerShape(4.dp))
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(4.dp))
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = instance.minecraftVersion,
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFD4D4D4),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace
@@ -172,7 +172,7 @@ fun InstanceRow(
             // Column 3: Playtime
             Text(
                 text = formatPlaytime(instance.totalPlayTimeSeconds),
-                color = Color(0xFFCBD5E1),
+                color = Color(0xFFD4D4D4),
                 fontSize = 12.sp,
                 fontFamily = FontFamily.Monospace,
                 modifier = Modifier.weight(1.2f)
@@ -181,7 +181,7 @@ fun InstanceRow(
             // Column 4: Last Played
             Text(
                 text = formatLastPlayed(instance.lastPlayedAt),
-                color = Color(0xFF64748B),
+                color = Color(0xFF737373),
                 fontSize = 12.sp,
                 modifier = Modifier.weight(1.2f)
             )
@@ -208,7 +208,7 @@ fun InstanceRow(
                     Icon(
                         imageVector = if (instance.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                         contentDescription = "Favorite",
-                        tint = if (instance.isFavorite) Color(0xFFEF4444) else Color(0xFF475569),
+                        tint = if (instance.isFavorite) Color(0xFFEF4444) else Color(0xFF525252),
                         modifier = Modifier.size(15.dp)
                     )
                 }
@@ -219,8 +219,13 @@ fun InstanceRow(
                 val playInteraction = remember { MutableInteractionSource() }
                 val isPlayHovered by playInteraction.collectIsHoveredAsState()
                 val playBg = when {
-                    isRunning -> if (isPlayHovered) Color(0xFFDC2626) else Color(0x26EF4444)
-                    else -> if (isPlayHovered) Color(0xFF7C3AED) else Color(0xFF8B5CF6)
+                    isRunning -> if (isPlayHovered) Color(0xFFDC2626) else Color(0xFF240F0F)
+                    else -> if (isPlayHovered) Color(0xFFE5E5E5) else Color(0xFFFFFFFF)
+                }
+                val playFg = when {
+                    isRunning && !isPlayHovered -> Color(0xFFF87171)
+                    isRunning -> Color.White
+                    else -> Color(0xFF080808)
                 }
 
                 Row(
@@ -238,7 +243,7 @@ fun InstanceRow(
                 ) {
                     if (isLaunching) {
                         CircularProgressIndicator(
-                            color = Color.White,
+                            color = playFg,
                             modifier = Modifier.size(10.dp),
                             strokeWidth = 1.5.dp
                         )
@@ -246,13 +251,13 @@ fun InstanceRow(
                         Icon(
                             imageVector = if (isRunning) Icons.Default.Stop else Icons.Default.PlayArrow,
                             contentDescription = null,
-                            tint = if (isRunning && !isPlayHovered) Color(0xFFEF4444) else Color.White,
+                            tint = playFg,
                             modifier = Modifier.size(13.dp)
                         )
                     }
                     Text(
                         text = if (isRunning) "Stop" else if (isLaunching) "..." else "Play",
-                        color = if (isRunning && !isPlayHovered) Color(0xFFEF4444) else Color.White,
+                        color = playFg,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -277,7 +282,7 @@ fun InstanceRow(
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "Options",
-                            tint = Color(0xFF94A3B8),
+                            tint = Color(0xFFA3A3A3),
                             modifier = Modifier.size(16.dp)
                         )
                     }

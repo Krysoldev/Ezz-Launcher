@@ -133,7 +133,7 @@ fun InstanceManagerScreen(
 
     if (selectedInstance == null) {
         Box(
-            modifier = modifier.fillMaxSize().background(Color(0xFF07080A)),
+            modifier = modifier.fillMaxSize().background(Color(0xFF080808)),
             contentAlignment = Alignment.Center
         ) {
             Column(
@@ -158,7 +158,7 @@ fun InstanceManagerScreen(
     val isPreparing = processState is ProcessState.Preparing || activeDownload != null
     val javaReq = io.ezz.launcher.core.minecraft.version.JavaCompatibility.getRequiredJavaMajorVersion(instance.minecraftVersion)
 
-    Box(modifier = modifier.fillMaxSize().background(Color(0xFF07080A))) {
+    Box(modifier = modifier.fillMaxSize().background(Color(0xFF080808))) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -171,8 +171,8 @@ fun InstanceManagerScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF10131A))
-                    .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(12.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF242424), RoundedCornerShape(12.dp))
                     .padding(horizontal = 20.dp, vertical = 16.dp)
             ) {
                 Row(
@@ -194,8 +194,8 @@ fun InstanceManagerScreen(
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isBackHovered) Color(0xFF181C28) else Color(0xFF141720))
-                                .border(1.dp, if (isBackHovered) Color(0xFF323A4E) else Color(0xFF222735), RoundedCornerShape(8.dp))
+                                .background(if (isBackHovered) Color(0xFF1C1C1C) else Color(0xFF161616))
+                                .border(1.dp, if (isBackHovered) Color(0xFF3A3A3A) else Color(0xFF292929), RoundedCornerShape(8.dp))
                                 .clickable(
                                     interactionSource = backInteraction,
                                     indication = null,
@@ -206,7 +206,7 @@ fun InstanceManagerScreen(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = "Back",
-                                tint = if (isBackHovered) Color.White else Color(0xFFCBD5E1),
+                                tint = if (isBackHovered) Color.White else Color(0xFFD4D4D4),
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -223,7 +223,7 @@ fun InstanceManagerScreen(
                             modifier = Modifier
                                 .scale(artScale)
                                 .clip(RoundedCornerShape(10.dp))
-                                .border(1.dp, if (isArtHovered) Color(0xFF8B5CF6) else Color(0xFF1E2333), RoundedCornerShape(10.dp))
+                                .border(1.dp, if (isArtHovered) Color(0xFFFFFFFF) else Color(0xFF242424), RoundedCornerShape(10.dp))
                         ) {
                             InstanceArtworkIcon(
                                 instance = instance,
@@ -268,12 +268,12 @@ fun InstanceManagerScreen(
                                     ) {
                                         CircularProgressIndicator(
                                             modifier = Modifier.size(10.dp),
-                                            color = Color(0xFFA78BFA),
+                                            color = Color(0xFFE5E5E5),
                                             strokeWidth = 1.5.dp
                                         )
                                         Text(
                                             text = prepStage,
-                                            color = Color(0xFFA78BFA),
+                                            color = Color(0xFFE5E5E5),
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -338,7 +338,7 @@ fun InstanceManagerScreen(
                                 }
                                 Text(
                                     text = "•  $lastPlayedText",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -387,8 +387,8 @@ fun InstanceManagerScreen(
                                 modifier = Modifier
                                     .size(38.dp)
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(if (isMoreHovered) Color(0xFF181C28) else Color(0xFF141720))
-                                    .border(1.dp, if (isMoreHovered) Color(0xFF323A4E) else Color(0xFF222735), RoundedCornerShape(8.dp))
+                                    .background(if (isMoreHovered) Color(0xFF1C1C1C) else Color(0xFF161616))
+                                    .border(1.dp, if (isMoreHovered) Color(0xFF3A3A3A) else Color(0xFF292929), RoundedCornerShape(8.dp))
                                     .clickable(
                                         interactionSource = moreInteraction,
                                         indication = null,
@@ -399,7 +399,7 @@ fun InstanceManagerScreen(
                                 Icon(
                                     imageVector = Icons.Default.MoreVert,
                                     contentDescription = "Instance Actions",
-                                    tint = if (isMoreHovered) Color.White else Color(0xFFCBD5E1),
+                                    tint = if (isMoreHovered) Color.White else Color(0xFFD4D4D4),
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
@@ -408,12 +408,12 @@ fun InstanceManagerScreen(
                                 expanded = showMoreMenu,
                                 onDismissRequest = { showMoreMenu = false },
                                 modifier = Modifier
-                                    .background(Color(0xFF141720))
-                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                             ) {
                                 DropdownMenuItem(
                                     text = { Text("Rename Instance", color = Color.White, fontSize = 13.sp) },
-                                    leadingIcon = { Icon(Icons.Default.DriveFileRenameOutline, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(15.dp)) },
+                                    leadingIcon = { Icon(Icons.Default.DriveFileRenameOutline, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(15.dp)) },
                                     onClick = {
                                         showMoreMenu = false
                                         showRenameDialog = true
@@ -422,7 +422,7 @@ fun InstanceManagerScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("Duplicate Instance", color = Color.White, fontSize = 13.sp) },
-                                    leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(15.dp)) },
+                                    leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(15.dp)) },
                                     onClick = {
                                         showMoreMenu = false
                                         viewModel.showDuplicateInstanceDialog.value = instance
@@ -431,7 +431,7 @@ fun InstanceManagerScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("Open Instance Folder", color = Color.White, fontSize = 13.sp) },
-                                    leadingIcon = { Icon(Icons.Default.FolderOpen, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(15.dp)) },
+                                    leadingIcon = { Icon(Icons.Default.FolderOpen, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(15.dp)) },
                                     onClick = {
                                         showMoreMenu = false
                                         viewModel.openInstanceFolder(instance.id)
@@ -440,7 +440,7 @@ fun InstanceManagerScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("Instance Settings", color = Color.White, fontSize = 13.sp) },
-                                    leadingIcon = { Icon(Icons.Default.Settings, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(15.dp)) },
+                                    leadingIcon = { Icon(Icons.Default.Settings, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(15.dp)) },
                                     onClick = {
                                         showMoreMenu = false
                                         viewModel.setManageTab(InstanceManagerTab.SETTINGS)
@@ -449,7 +449,7 @@ fun InstanceManagerScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("Export Modpack (.mrpack)", color = Color.White, fontSize = 13.sp) },
-                                    leadingIcon = { Icon(Icons.Default.Upload, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(15.dp)) },
+                                    leadingIcon = { Icon(Icons.Default.Upload, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(15.dp)) },
                                     onClick = {
                                         showMoreMenu = false
                                         viewModel.openExportModpack(instance)
@@ -458,7 +458,7 @@ fun InstanceManagerScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("Repair & Verify Assets", color = Color.White, fontSize = 13.sp) },
-                                    leadingIcon = { Icon(Icons.Default.Build, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(15.dp)) },
+                                    leadingIcon = { Icon(Icons.Default.Build, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(15.dp)) },
                                     onClick = {
                                         showMoreMenu = false
                                         viewModel.showRepairDialog.value = true
@@ -468,7 +468,7 @@ fun InstanceManagerScreen(
 
                                 HorizontalDivider(
                                     modifier = Modifier.padding(vertical = 4.dp),
-                                    color = Color(0xFF222735)
+                                    color = Color(0xFF292929)
                                 )
 
                                 DropdownMenuItem(
@@ -521,8 +521,8 @@ fun InstanceManagerScreen(
                                 modifier = Modifier
                                     .scale(playScale)
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(if (isPlayHovered) Color(0xFF7C3AED) else Color(0xFF8B5CF6))
-                                    .border(1.dp, if (isPlayHovered) Color(0xFFA78BFA) else Color(0xFF8B5CF6), RoundedCornerShape(8.dp))
+                                    .background(if (isPlayHovered) Color(0xFFE5E5E5) else Color(0xFFFFFFFF))
+                                    .border(1.dp, if (isPlayHovered) Color(0xFFE5E5E5) else Color(0xFFFFFFFF), RoundedCornerShape(8.dp))
                                     .clickable(
                                         interactionSource = playInteraction,
                                         indication = null,
@@ -541,12 +541,12 @@ fun InstanceManagerScreen(
                                     Icon(
                                         imageVector = Icons.Default.PlayArrow,
                                         contentDescription = null,
-                                        tint = Color.White,
+                                        tint = Color(0xFF080808),
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Text(
                                         text = "PLAY",
-                                        color = Color.White,
+                                        color = Color(0xFF080808),
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
                                         letterSpacing = 0.5.sp
@@ -563,8 +563,8 @@ fun InstanceManagerScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF10131A))
-                    .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(10.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF242424), RoundedCornerShape(10.dp))
                     .padding(horizontal = 8.dp, vertical = 6.dp)
             ) {
                 Row(
@@ -666,8 +666,8 @@ fun InstanceManagerScreen(
                     modifier = Modifier
                         .width(420.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFF10131A))
-                        .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(12.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF242424), RoundedCornerShape(12.dp))
                         .padding(22.dp)
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -675,26 +675,26 @@ fun InstanceManagerScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Icon(Icons.Default.DriveFileRenameOutline, contentDescription = null, tint = Color(0xFFA78BFA), modifier = Modifier.size(20.dp))
+                            Icon(Icons.Default.DriveFileRenameOutline, contentDescription = null, tint = Color(0xFFE5E5E5), modifier = Modifier.size(20.dp))
                             Text("Rename Instance", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                         }
 
                         TextField(
                             value = newName,
                             onValueChange = { newName = it },
-                            placeholder = { Text("Enter instance name", color = Color(0xFF64748B)) },
+                            placeholder = { Text("Enter instance name", color = Color(0xFF737373)) },
                             singleLine = true,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp)),
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp)),
                             colors = TextFieldDefaults.colors(
-                                focusedContainerColor = Color(0xFF141720),
-                                unfocusedContainerColor = Color(0xFF141720),
+                                focusedContainerColor = Color(0xFF161616),
+                                unfocusedContainerColor = Color(0xFF161616),
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedIndicatorColor = Color(0xFF8B5CF6),
+                                focusedIndicatorColor = Color(0xFFFFFFFF),
                                 unfocusedIndicatorColor = Color.Transparent
                             )
                         )
@@ -738,7 +738,7 @@ fun InstanceManagerScreen(
                     modifier = Modifier
                         .width(440.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFF10131A))
+                        .background(Color(0xFF101010))
                         .border(1.dp, Color(0xFF2E1A22), RoundedCornerShape(12.dp))
                         .padding(22.dp)
                 ) {
@@ -753,7 +753,7 @@ fun InstanceManagerScreen(
 
                         Text(
                             text = "Are you sure you want to permanently delete '${instance.name}'? All local mods, resource packs, shaders, worlds, and settings in this directory will be removed.",
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFD4D4D4),
                             fontSize = 13.sp,
                             lineHeight = 18.sp
                         )
@@ -845,8 +845,8 @@ fun InstanceManagerScreen(
                     modifier = Modifier
                         .width(440.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFF10131A))
-                        .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(12.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF242424), RoundedCornerShape(12.dp))
                         .padding(22.dp)
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -870,7 +870,7 @@ fun InstanceManagerScreen(
 
                         Text(
                             text = conflict.message,
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFD4D4D4),
                             fontSize = 13.sp,
                             lineHeight = 19.sp
                         )
@@ -909,13 +909,13 @@ private fun ManagerHeaderBadge(text: String) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(4.dp))
-            .background(Color(0xFF161A24))
-            .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(4.dp))
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF242424), RoundedCornerShape(4.dp))
             .padding(horizontal = 7.dp, vertical = 3.dp)
     ) {
         Text(
             text = text.replace(" ", "\u00A0"),
-            color = Color(0xFFCBD5E1),
+            color = Color(0xFFD4D4D4),
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -939,14 +939,14 @@ private fun CompactPillTab(
 
     val contentColor = when {
         selected -> Color.White
-        isHovered -> Color(0xFFF1F5F9)
-        else -> Color(0xFF94A3B8)
+        isHovered -> Color(0xFFF5F5F5)
+        else -> Color(0xFFA3A3A3)
     }
 
-    val underlineColor = if (selected) Color(0xFF8B5CF6) else Color.Transparent
+    val underlineColor = if (selected) Color(0xFFFFFFFF) else Color.Transparent
     val itemBg = when {
-        selected -> Color(0xFF1A182E)
-        isHovered -> Color(0xFF161A24)
+        selected -> Color(0xFF1C1C1C)
+        isHovered -> Color(0xFF161616)
         else -> Color.Transparent
     }
 
@@ -973,7 +973,7 @@ private fun CompactPillTab(
             Icon(
                 imageVector = icon,
                 contentDescription = tab.title,
-                tint = if (selected) Color(0xFFA78BFA) else if (isHovered) Color.White else Color(0xFF64748B),
+                tint = if (selected) Color(0xFFE5E5E5) else if (isHovered) Color.White else Color(0xFF737373),
                 modifier = Modifier.size(14.dp)
             )
 

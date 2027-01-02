@@ -197,8 +197,8 @@ fun LogsTab(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF101318))
-                            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF101010))
+                            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                             .clickable { isDropdownExpanded = true }
                             .padding(horizontal = 12.dp, vertical = 8.dp)
                     ) {
@@ -223,8 +223,8 @@ fun LogsTab(
                             expanded = isDropdownExpanded,
                             onDismissRequest = { isDropdownExpanded = false },
                             modifier = Modifier
-                                .background(Color(0xFF101318))
-                                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                                .background(Color(0xFF101010))
+                                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                         ) {
                             logs.forEach { logEntry ->
                                 DropdownMenuItem(
@@ -235,7 +235,7 @@ fun LogsTab(
                                             }
                                             Text(
                                                 text = logEntry.fileName,
-                                                color = if (logEntry.filePath == selectedLog?.filePath) Color.White else Color(0xFF94A3B8),
+                                                color = if (logEntry.filePath == selectedLog?.filePath) Color.White else Color(0xFFA3A3A3),
                                                 fontWeight = if (logEntry.filePath == selectedLog?.filePath) FontWeight.Bold else FontWeight.Normal,
                                                 fontSize = 12.sp
                                             )
@@ -288,8 +288,8 @@ fun LogsTab(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(6.dp))
-                        .background(if (autoScrollToBottom) Color(0xFF16231C) else Color(0xFF101318))
-                        .border(1.dp, if (autoScrollToBottom) Color(0xFF10B981) else Color(0xFF1A1D26), RoundedCornerShape(6.dp))
+                        .background(if (autoScrollToBottom) Color(0xFF16231C) else Color(0xFF101010))
+                        .border(1.dp, if (autoScrollToBottom) Color(0xFF10B981) else Color(0xFF1F1F1F), RoundedCornerShape(6.dp))
                         .clickable {
                             autoScrollToBottom = !autoScrollToBottom
                             if (autoScrollToBottom && filteredLines.isNotEmpty()) {
@@ -305,12 +305,12 @@ fun LogsTab(
                         Icon(
                             Icons.Default.ArrowDownward,
                             contentDescription = null,
-                            tint = if (autoScrollToBottom) Color(0xFF10B981) else Color(0xFF94A3B8),
+                            tint = if (autoScrollToBottom) Color(0xFF10B981) else Color(0xFFA3A3A3),
                             modifier = Modifier.size(13.dp)
                         )
                         Text(
                             text = if (autoScrollToBottom) "Auto-scroll [ ON ]" else "Auto-scroll [ OFF ]",
-                            color = if (autoScrollToBottom) Color(0xFF10B981) else Color(0xFF94A3B8),
+                            color = if (autoScrollToBottom) Color(0xFF10B981) else Color(0xFFA3A3A3),
                             fontSize = 11.5.sp,
                             fontWeight = if (autoScrollToBottom) FontWeight.Bold else FontWeight.Medium
                         )
@@ -371,13 +371,13 @@ fun LogsTab(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 FilterChip("All", levelFilter == "ALL") { levelFilter = "ALL" }
-                FilterChip("INFO", levelFilter == "INFO", Color(0xFFE2E8F0)) { levelFilter = "INFO" }
+                FilterChip("INFO", levelFilter == "INFO", Color(0xFFE5E5E5)) { levelFilter = "INFO" }
                 FilterChip("WARN", levelFilter == "WARN", Color(0xFFFBBF24)) { levelFilter = "WARN" }
                 FilterChip("ERROR", levelFilter == "ERROR", Color(0xFFF87171)) { levelFilter = "ERROR" }
             }
@@ -386,13 +386,13 @@ fun LogsTab(
             if (logResult?.isTruncated == true) {
                 Text(
                     text = "Showing latest 5,000 lines (log truncated for performance)",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.sp
                 )
             } else if (logResult != null && logResult!!.lines.isNotEmpty()) {
                 Text(
                     text = "${filteredLines.size} of ${logResult!!.lines.size} lines",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 11.sp
                 )
             }
@@ -403,8 +403,8 @@ fun LogsTab(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFF07080A))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                .background(Color(0xFF080808))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
         ) {
             when {
                 // Loading State
@@ -415,7 +415,7 @@ fun LogsTab(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             CircularProgressIndicator(color = Color.White, modifier = Modifier.size(32.dp))
-                            Text("Reading log file...", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                            Text("Reading log file...", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                         }
                     }
                 }
@@ -429,7 +429,7 @@ fun LogsTab(
                         ) {
                             Icon(Icons.Default.Warning, contentDescription = null, tint = Color(0xFFEF4444), modifier = Modifier.size(36.dp))
                             Text("LOG COULD NOT BE LOADED", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text(logLoadError ?: "Unknown error", color = Color(0xFF94A3B8), fontSize = 12.sp)
+                            Text(logLoadError ?: "Unknown error", color = Color(0xFFA3A3A3), fontSize = 12.sp)
                             EzzButton(
                                 text = "Retry",
                                 onClick = { viewModel.loadLogContent(selectedLog) },
@@ -451,11 +451,11 @@ fun LogsTab(
                                 modifier = Modifier
                                     .size(54.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFF101318))
-                                    .border(1.dp, Color(0xFF1A1D26), CircleShape),
+                                    .background(Color(0xFF101010))
+                                    .border(1.dp, Color(0xFF1F1F1F), CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Icon(Icons.Default.Terminal, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(28.dp))
+                                Icon(Icons.Default.Terminal, contentDescription = null, tint = Color(0xFF737373), modifier = Modifier.size(28.dp))
                             }
                             Text(
                                 text = "NO LOG FILE AVAILABLE",
@@ -465,7 +465,7 @@ fun LogsTab(
                             )
                             Text(
                                 text = "Minecraft has not generated a runtime log for this instance yet.\nLaunch the game to generate live logs and crash diagnostics.",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 12.5.sp,
                                 lineHeight = 18.sp,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -501,7 +501,7 @@ fun LogsTab(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("No log lines match your filter.", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                            Text("No log lines match your filter.", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                             EzzButton(
                                 text = "Clear Filter",
                                 onClick = {
@@ -545,8 +545,8 @@ fun LogsTab(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .background(Color(0xFF8B5CF6))
-                        .border(1.dp, Color(0xFFA78BFA), RoundedCornerShape(20.dp))
+                        .background(Color.White)
+                        .border(1.dp, Color(0xFFE5E5E5), RoundedCornerShape(20.dp))
                         .clickable {
                             scope.launch {
                                 listState.animateScrollToItem(filteredLines.lastIndex)
@@ -562,12 +562,12 @@ fun LogsTab(
                         Icon(
                             Icons.Default.ArrowDownward,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = Color(0xFF080808),
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
                             text = "New logs available",
-                            color = Color.White,
+                            color = Color(0xFF080808),
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -591,9 +591,9 @@ private fun LogLineRow(line: LogLine) {
     val textColor = when (line.level) {
         LogSeverityLevel.ERROR -> Color(0xFFF87171)
         LogSeverityLevel.WARN -> Color(0xFFFBBF24)
-        LogSeverityLevel.DEBUG -> Color(0xFF64748B)
-        LogSeverityLevel.INFO -> Color(0xFFE2E8F0)
-        LogSeverityLevel.UNKNOWN -> Color(0xFFCBD5E1)
+        LogSeverityLevel.DEBUG -> Color(0xFF737373)
+        LogSeverityLevel.INFO -> Color(0xFFE5E5E5)
+        LogSeverityLevel.UNKNOWN -> Color(0xFFD4D4D4)
     }
 
     val isBold = line.level == LogSeverityLevel.ERROR
@@ -607,7 +607,7 @@ private fun LogLineRow(line: LogLine) {
         // Line number
         Text(
             text = line.lineNumber.toString().padStart(4, ' '),
-            color = Color(0xFF475569),
+            color = Color(0xFF525252),
             fontSize = 11.sp,
             fontFamily = FontFamily.Monospace,
             modifier = Modifier.width(44.dp)
@@ -636,14 +636,14 @@ private fun FilterChip(
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(if (isSelected) Color(0xFF1A1E29) else Color.Transparent)
+            .background(if (isSelected) Color(0xFF222222) else Color.Transparent)
             .border(1.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 5.dp)
     ) {
         Text(
             text = label,
-            color = if (isSelected) accentColor else Color(0xFF94A3B8),
+            color = if (isSelected) accentColor else Color(0xFFA3A3A3),
             fontSize = 11.5.sp,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
         )

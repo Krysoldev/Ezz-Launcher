@@ -115,31 +115,31 @@ fun ScreenshotsTab(
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF101318))
-                        .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                         .padding(3.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (sortNewestFirst) Color(0xFF1A1E29) else Color.Transparent)
+                            .background(if (sortNewestFirst) Color(0xFF222222) else Color.Transparent)
                             .border(1.dp, if (sortNewestFirst) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
                             .clickable { sortNewestFirst = true }
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
-                        Text("Newest First", color = if (sortNewestFirst) Color.White else Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Newest First", color = if (sortNewestFirst) Color.White else Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
 
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (!sortNewestFirst) Color(0xFF1A1E29) else Color.Transparent)
+                            .background(if (!sortNewestFirst) Color(0xFF222222) else Color.Transparent)
                             .border(1.dp, if (!sortNewestFirst) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
                             .clickable { sortNewestFirst = false }
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
-                        Text("Oldest First", color = if (!sortNewestFirst) Color.White else Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Oldest First", color = if (!sortNewestFirst) Color.White else Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
 
@@ -170,8 +170,8 @@ fun ScreenshotsTab(
                     .fillMaxWidth()
                     .height(280.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -188,7 +188,7 @@ fun ScreenshotsTab(
                     )
                     Text(
                         text = "Reading captured in-game images from .minecraft/screenshots",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.sp
                     )
                 }
@@ -199,12 +199,12 @@ fun ScreenshotsTab(
                     .fillMaxWidth()
                     .height(280.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Icons.Default.Image, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(40.dp))
+                    Icon(Icons.Default.Image, contentDescription = null, tint = Color(0xFF737373), modifier = Modifier.size(40.dp))
                     Text(
                         text = if (screenshots.isEmpty()) "No screenshots yet" else "No matching screenshots found",
                         color = Color.White,
@@ -213,7 +213,7 @@ fun ScreenshotsTab(
                     )
                     Text(
                         text = if (screenshots.isEmpty()) "Press F2 in-game to capture high-res Minecraft screenshots" else "Try searching with a different name.",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.sp
                     )
                     if (screenshots.isNotEmpty() && searchQuery.isNotBlank()) {
@@ -272,8 +272,8 @@ private fun ScreenshotCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
     ) {
         Column {
@@ -282,7 +282,7 @@ private fun ScreenshotCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(135.dp)
-                    .background(Color(0xFF141720)),
+                    .background(Color(0xFF161616)),
                 contentAlignment = Alignment.Center
             ) {
                 val bitmap = imageBitmap
@@ -294,7 +294,7 @@ private fun ScreenshotCard(
                         contentScale = ContentScale.Crop
                     )
                 } else {
-                    Icon(Icons.Default.Image, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(36.dp))
+                    Icon(Icons.Default.Image, contentDescription = null, tint = Color(0xFF737373), modifier = Modifier.size(36.dp))
                 }
 
                 Box(
@@ -325,7 +325,7 @@ private fun ScreenshotCard(
                 )
                 Text(
                     text = "$dateStr • ${screenshot.fileSizeBytes / 1024} KB",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.sp
                 )
             }

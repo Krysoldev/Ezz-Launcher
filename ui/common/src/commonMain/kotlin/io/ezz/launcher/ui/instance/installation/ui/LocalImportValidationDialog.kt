@@ -204,8 +204,8 @@ fun LocalImportValidationDialog(
                 modifier = Modifier
                     .fillMaxWidth(0.50f)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFF0C0E14))
-                    .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(16.dp))
+                    .background(Color(0xFF0C0C0C))
+                    .border(1.dp, Color(0xFF242424), RoundedCornerShape(16.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -231,15 +231,15 @@ fun LocalImportValidationDialog(
                                 modifier = Modifier
                                     .size(36.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFF141722))
-                                    .border(1.dp, Color(0xFF222736), CircleShape),
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF292929), CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Icon(Icons.Default.FileDownload, contentDescription = null, tint = Color(0xFF8B5CF6), modifier = Modifier.size(18.dp))
+                                Icon(Icons.Default.FileDownload, contentDescription = null, tint = Color(0xFFFFFFFF), modifier = Modifier.size(18.dp))
                             }
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text("Importing ${contentType.displayName}", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                Text("Target: ${instance.name}", color = Color(0xFF94A3B8), fontSize = 12.sp)
+                                Text("Target: ${instance.name}", color = Color(0xFFA3A3A3), fontSize = 12.sp)
                             }
                         }
 
@@ -255,8 +255,8 @@ fun LocalImportValidationDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF10131A))
-                            .border(1.dp, Color(0xFF1A1F2E), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF101010))
+                            .border(1.dp, Color(0xFF222222), RoundedCornerShape(8.dp))
                             .padding(vertical = 8.dp, horizontal = 12.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
@@ -273,8 +273,8 @@ fun LocalImportValidationDialog(
                             val isCurrent = stage == step
                             val color = when {
                                 isPassed -> Color(0xFF10B981)
-                                isCurrent -> Color(0xFF8B5CF6)
-                                else -> Color(0xFF475569)
+                                isCurrent -> Color(0xFFFFFFFF)
+                                else -> Color(0xFF525252)
                             }
 
                             Row(
@@ -286,7 +286,7 @@ fun LocalImportValidationDialog(
                                 }
                                 Text(
                                     text = label,
-                                    color = if (isPassed || isCurrent) Color.White else Color(0xFF64748B),
+                                    color = if (isPassed || isCurrent) Color.White else Color(0xFF737373),
                                     fontSize = 11.5.sp,
                                     fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium
                                 )
@@ -309,7 +309,7 @@ fun LocalImportValidationDialog(
                                     Icon(Icons.Default.Warning, contentDescription = null, tint = Color(0xFFEF4444), modifier = Modifier.size(24.dp))
                                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                         Text("Import Failed", color = Color(0xFFFCA5A5), fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
-                                        Text(errorMessage ?: "Invalid file", color = Color(0xFFE2E8F0), fontSize = 12.sp)
+                                        Text(errorMessage ?: "Invalid file", color = Color(0xFFE5E5E5), fontSize = 12.sp)
                                     }
                                 }
                             }
@@ -327,7 +327,7 @@ fun LocalImportValidationDialog(
                                     Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color(0xFF10B981), modifier = Modifier.size(24.dp))
                                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                         Text("Import Complete", color = Color.White, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
-                                        Text(detectedDetails.ifBlank { "${file.name} was successfully added." }, color = Color(0xFFCBD5E1), fontSize = 12.sp)
+                                        Text(detectedDetails.ifBlank { "${file.name} was successfully added." }, color = Color(0xFFD4D4D4), fontSize = 12.sp)
                                     }
                                 }
                             }
@@ -347,7 +347,7 @@ fun LocalImportValidationDialog(
                                     )
                                     Text(
                                         text = "${(animatedProgress * 100).toInt()}%",
-                                        color = Color(0xFF8B5CF6),
+                                        color = Color(0xFFFFFFFF),
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -359,13 +359,13 @@ fun LocalImportValidationDialog(
                                         .fillMaxWidth()
                                         .height(5.dp)
                                         .clip(RoundedCornerShape(2.dp)),
-                                    color = Color(0xFF8B5CF6),
-                                    trackColor = Color(0xFF141722)
+                                    color = Color(0xFFFFFFFF),
+                                    trackColor = Color(0xFF161616)
                                 )
 
                                 Text(
                                     text = "${file.name} • ${ContentInstallationItem.formatBytes(file.length())}",
-                                    color = Color(0xFF94A3B8),
+                                    color = Color(0xFFA3A3A3),
                                     fontSize = 11.5.sp
                                 )
                             }

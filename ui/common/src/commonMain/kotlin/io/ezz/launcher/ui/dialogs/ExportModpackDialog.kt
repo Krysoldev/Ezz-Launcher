@@ -107,8 +107,8 @@ fun ExportModpackDialog(
             modifier = Modifier
                 .width(520.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF101318))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(12.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(12.dp))
                 .padding(24.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -126,8 +126,8 @@ fun ExportModpackDialog(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp)),
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -148,7 +148,7 @@ fun ExportModpackDialog(
                             )
                             Text(
                                 text = "Modrinth Modpack (.mrpack) • Compatible with Modrinth App, Prism, ATLauncher & Ezz",
-                                color = Color(0xFF64748B),
+                                color = Color(0xFF737373),
                                 fontSize = 11.sp
                             )
                         }
@@ -158,7 +158,7 @@ fun ExportModpackDialog(
                         Icon(
                             Icons.Default.Close,
                             contentDescription = "Close",
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF737373),
                             modifier = Modifier
                                 .size(18.dp)
                                 .clip(CircleShape)
@@ -295,8 +295,8 @@ private fun ConfigureView(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF07080A))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                .background(Color(0xFF080808))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                 .padding(12.dp)
         ) {
             Row(
@@ -345,7 +345,7 @@ private fun ConfigureView(
             ) {
                 Text(
                     text = "MODPACK NAME",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.5.sp
@@ -364,7 +364,7 @@ private fun ConfigureView(
             ) {
                 Text(
                     text = "VERSION",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.5.sp
@@ -381,7 +381,7 @@ private fun ConfigureView(
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = "SUMMARY / DESCRIPTION",
-                color = Color(0xFF94A3B8),
+                color = Color(0xFFA3A3A3),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.5.sp
@@ -398,7 +398,7 @@ private fun ConfigureView(
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = "INCLUDED CONTENT",
-                color = Color(0xFF94A3B8),
+                color = Color(0xFFA3A3A3),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.5.sp
@@ -408,8 +408,8 @@ private fun ConfigureView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF07080A))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF080808))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -485,8 +485,8 @@ private fun InclusionCheckboxItem(
             modifier = Modifier
                 .size(16.dp)
                 .clip(RoundedCornerShape(4.dp))
-                .background(if (checked) Color.White else Color(0xFF141720))
-                .border(1.dp, if (checked) Color.White else Color(0xFF2E3648), RoundedCornerShape(4.dp)),
+                .background(if (checked) Color.White else Color(0xFF161616))
+                .border(1.dp, if (checked) Color.White else Color(0xFF333333), RoundedCornerShape(4.dp)),
             contentAlignment = Alignment.Center
         ) {
             if (checked) {
@@ -501,7 +501,7 @@ private fun InclusionCheckboxItem(
 
         Text(
             text = title,
-            color = if (checked) Color.White else Color(0xFF64748B),
+            color = if (checked) Color.White else Color(0xFF737373),
             fontSize = 12.sp
         )
     }
@@ -521,8 +521,8 @@ private fun ExportingView(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFF07080A))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                .background(Color(0xFF080808))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
                 .padding(20.dp)
         ) {
             Column(
@@ -549,7 +549,7 @@ private fun ExportingView(
                         .height(6.dp)
                         .clip(RoundedCornerShape(3.dp)),
                     color = Color.White,
-                    trackColor = Color(0xFF1A1D26),
+                    trackColor = Color(0xFF1F1F1F),
                     strokeCap = StrokeCap.Round
                 )
             }
@@ -572,8 +572,8 @@ private fun SuccessView(
             modifier = Modifier
                 .size(56.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF141720))
-                .border(1.dp, Color(0xFF222735), CircleShape),
+                .background(Color(0xFF161616))
+                .border(1.dp, Color(0xFF292929), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -597,7 +597,7 @@ private fun SuccessView(
             )
             Text(
                 text = exportedFile?.name ?: "Modpack created successfully",
-                color = Color(0xFF94A3B8),
+                color = Color(0xFFA3A3A3),
                 fontSize = 13.sp
             )
         }

@@ -42,7 +42,7 @@ fun InstanceFleetHeader(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color(0xFF07080A))
+            .background(Color(0xFF080808))
             .padding(horizontal = 24.dp, vertical = 18.dp)
     ) {
         // TOP ROW: Title, Fleet Telemetry Stats, & Primary Action Buttons
@@ -66,7 +66,7 @@ fun InstanceFleetHeader(
                     )
                     Text(
                         text = "Manage your Minecraft installations and modpacks",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 13.sp
                     )
                 }
@@ -85,8 +85,8 @@ fun InstanceFleetHeader(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF8B5CF6).copy(alpha = 0.15f))
-                            .border(1.dp, Color(0xFF8B5CF6), RoundedCornerShape(8.dp))
+                            .background(Color(0xFFFFFFFF).copy(alpha = 0.15f))
+                            .border(1.dp, Color(0xFFFFFFFF), RoundedCornerShape(8.dp))
                             .clickable(onClick = onOpenActivityDrawer)
                             .padding(horizontal = 12.dp, vertical = 8.dp)
                     ) {
@@ -94,7 +94,7 @@ fun InstanceFleetHeader(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Icon(Icons.Default.FileDownload, contentDescription = null, tint = Color(0xFF8B5CF6), modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.FileDownload, contentDescription = null, tint = Color(0xFFFFFFFF), modifier = Modifier.size(16.dp))
                             Text(
                                 text = "Downloads ($activeDownloadsCount)",
                                 color = Color.White,

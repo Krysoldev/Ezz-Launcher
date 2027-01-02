@@ -109,8 +109,8 @@ fun InstallationActivityDrawer(
                 modifier = Modifier
                     .fillMaxHeight()
                     .width(380.dp)
-                    .background(Color(0xFF0C0E14))
-                    .border(1.dp, Color(0xFF1B1F2C))
+                    .background(Color(0xFF0C0C0C))
+                    .border(1.dp, Color(0xFF242424))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -132,7 +132,7 @@ fun InstallationActivityDrawer(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Icon(Icons.Default.Download, contentDescription = null, tint = Color(0xFF8B5CF6), modifier = Modifier.size(20.dp))
+                            Icon(Icons.Default.Download, contentDescription = null, tint = Color(0xFFFFFFFF), modifier = Modifier.size(20.dp))
                             Text(
                                 text = "Installation Activity",
                                 color = Color.White,
@@ -143,12 +143,12 @@ fun InstallationActivityDrawer(
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(10.dp))
-                                        .background(Color(0xFF8B5CF6))
+                                        .background(Color.White)
                                         .padding(horizontal = 7.dp, vertical = 2.dp)
                                 ) {
                                     Text(
                                         text = "${queueState.totalActiveCount}",
-                                        color = Color.White,
+                                        color = Color(0xFF080808),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -161,7 +161,7 @@ fun InstallationActivityDrawer(
                             modifier = Modifier
                                 .size(28.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFF141722))
+                                .background(Color(0xFF161616))
                         ) {
                             Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White, modifier = Modifier.size(16.dp))
                         }
@@ -179,9 +179,9 @@ fun InstallationActivityDrawer(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Icon(Icons.Default.Download, contentDescription = null, tint = Color(0xFF334155), modifier = Modifier.size(36.dp))
+                                Icon(Icons.Default.Download, contentDescription = null, tint = Color(0xFF3A3A3A), modifier = Modifier.size(36.dp))
                                 Text("No Active Downloads", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                                Text("Installed mods, resource packs, and shaders will appear here.", color = Color(0xFF64748B), fontSize = 12.sp)
+                                Text("Installed mods, resource packs, and shaders will appear here.", color = Color(0xFF737373), fontSize = 12.sp)
                             }
                         }
                     } else {
@@ -191,7 +191,7 @@ fun InstallationActivityDrawer(
                         ) {
                             if (queueState.activeItems.isNotEmpty()) {
                                 item {
-                                    Text("ACTIVE OPERATIONS", color = Color(0xFF64748B), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                    Text("ACTIVE OPERATIONS", color = Color(0xFF737373), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                 }
                                 items(queueState.activeItems, key = { it.id }) { item ->
                                     ActivityCard(
@@ -211,10 +211,10 @@ fun InstallationActivityDrawer(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Text("RECENT ACTIVITY", color = Color(0xFF64748B), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                        Text("RECENT ACTIVITY", color = Color(0xFF737373), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                         Text(
                                             text = "Clear",
-                                            color = Color(0xFF94A3B8),
+                                            color = Color(0xFFA3A3A3),
                                             fontSize = 11.sp,
                                             modifier = Modifier.clickable(onClick = onClearCompleted)
                                         )
@@ -248,8 +248,8 @@ private fun ActivityCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF10131A))
-            .border(1.dp, Color(0xFF1E2436), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF222222), RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
             .padding(12.dp)
     ) {
@@ -285,7 +285,7 @@ private fun ActivityCard(
                         )
                         Text(
                             text = "${item.instanceName} • ${item.stage.label}",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.sp,
                             maxLines = 1
                         )
@@ -294,7 +294,7 @@ private fun ActivityCard(
 
                 if (onCancel != null && item.isRunning) {
                     IconButton(onClick = onCancel, modifier = Modifier.size(24.dp)) {
-                        Icon(Icons.Default.Close, contentDescription = "Cancel", tint = Color(0xFF94A3B8), modifier = Modifier.size(14.dp))
+                        Icon(Icons.Default.Close, contentDescription = "Cancel", tint = Color(0xFFA3A3A3), modifier = Modifier.size(14.dp))
                     }
                 } else if (item.stage == InstallationStage.COMPLETED) {
                     Icon(Icons.Default.Check, contentDescription = null, tint = Color(0xFF10B981), modifier = Modifier.size(16.dp))
@@ -310,8 +310,8 @@ private fun ActivityCard(
                         .fillMaxWidth()
                         .height(4.dp)
                         .clip(RoundedCornerShape(2.dp)),
-                    color = Color(0xFF8B5CF6),
-                    trackColor = Color(0xFF141722)
+                    color = Color(0xFFFFFFFF),
+                    trackColor = Color(0xFF161616)
                 )
 
                 Row(
@@ -321,7 +321,7 @@ private fun ActivityCard(
                 ) {
                     Text(
                         text = "${item.progressPercent}% • ${item.downloadedFormatted} / ${item.totalFormatted}",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 10.5.sp
                     )
                     if (item.speedText.isNotBlank()) {

@@ -107,7 +107,7 @@ fun InstanceWorkspaceScreen(
         Box(
             modifier = modifier
                 .fillMaxSize()
-                .background(Color(0xFF07080A)),
+                .background(Color(0xFF080808)),
             contentAlignment = Alignment.Center
         ) {
             Column(
@@ -118,14 +118,14 @@ fun InstanceWorkspaceScreen(
                     modifier = Modifier
                         .size(64.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF10131A))
-                        .border(1.dp, Color(0xFF1B1F2C), CircleShape),
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF242424), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Layers,
                         contentDescription = null,
-                        tint = Color(0xFF64748B),
+                        tint = Color(0xFF737373),
                         modifier = Modifier.size(32.dp)
                     )
                 }
@@ -139,7 +139,7 @@ fun InstanceWorkspaceScreen(
 
                 Text(
                     text = "Choose an instance from your fleet to view its workspace, mods, and settings.",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 13.sp
                 )
 
@@ -176,7 +176,7 @@ fun InstanceWorkspaceScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF07080A))
+            .background(Color(0xFF080808))
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             // 1. TOP WORKSPACE HEADER
@@ -362,8 +362,8 @@ fun InstanceWorkspaceScreen(
                     modifier = Modifier
                         .width(440.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFF10131A))
-                        .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(12.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF242424), RoundedCornerShape(12.dp))
                         .padding(22.dp)
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -387,7 +387,7 @@ fun InstanceWorkspaceScreen(
 
                         Text(
                             text = conflict.message,
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFD4D4D4),
                             fontSize = 13.sp,
                             lineHeight = 18.sp
                         )

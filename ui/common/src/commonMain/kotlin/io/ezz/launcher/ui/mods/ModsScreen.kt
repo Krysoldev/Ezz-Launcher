@@ -96,7 +96,7 @@ fun ModsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF07080A))
+            .background(Color(0xFF080808))
             .padding(horizontal = 24.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -105,8 +105,8 @@ fun ModsScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFF101318))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
                 .padding(horizontal = 18.dp, vertical = 14.dp)
         ) {
             Row(
@@ -126,7 +126,7 @@ fun ModsScreen(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "· ${installedMods.size} Installed",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -134,7 +134,7 @@ fun ModsScreen(
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = if (selectedInstance != null) "Managing mods for ${selectedInstance!!.name} (${selectedInstance!!.minecraftVersion})" else "Select an instance to manage mods",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 12.sp
                     )
                 }
@@ -148,8 +148,8 @@ fun ModsScreen(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isHovered) Color(0xFF181C28) else Color(0xFF141720))
-                                .border(1.dp, if (isHovered) Color(0xFF323A4E) else Color(0xFF222735), RoundedCornerShape(8.dp))
+                                .background(if (isHovered) Color(0xFF1C1C1C) else Color(0xFF161616))
+                                .border(1.dp, if (isHovered) Color(0xFF3A3A3A) else Color(0xFF292929), RoundedCornerShape(8.dp))
                                 .clickable(
                                     interactionSource = interactionSource,
                                     indication = null,
@@ -168,7 +168,7 @@ fun ModsScreen(
                                 Icon(
                                     imageVector = Icons.Default.ArrowDropDown,
                                     contentDescription = null,
-                                    tint = Color(0xFF94A3B8),
+                                    tint = Color(0xFFA3A3A3),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -178,8 +178,8 @@ fun ModsScreen(
                             expanded = isInstanceDropdownOpen,
                             onDismissRequest = { isInstanceDropdownOpen = false },
                             modifier = Modifier
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(6.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
                         ) {
                             instances.forEach { inst ->
                                 DropdownMenuItem(
@@ -187,13 +187,13 @@ fun ModsScreen(
                                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                             Text(
                                                 text = inst.name,
-                                                color = if (inst.id == selectedInstance?.id) Color.White else Color(0xFFCBD5E1),
+                                                color = if (inst.id == selectedInstance?.id) Color.White else Color(0xFFD4D4D4),
                                                 fontSize = 13.sp,
                                                 fontWeight = if (inst.id == selectedInstance?.id) FontWeight.Bold else FontWeight.Normal
                                             )
                                             Text(
                                                 text = "(${inst.minecraftVersion})",
-                                                color = Color(0xFF64748B),
+                                                color = Color(0xFF737373),
                                                 fontSize = 11.5.sp
                                             )
                                         }
@@ -245,8 +245,8 @@ fun ModsScreen(
                     .fillMaxWidth()
                     .height(280.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 EzzEmptyState(
@@ -276,8 +276,8 @@ fun ModsScreen(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(3.dp)
             ) {
@@ -290,7 +290,7 @@ fun ModsScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (isSelected) Color(0xFF1A1E29) else Color.Transparent)
+                            .background(if (isSelected) Color(0xFF222222) else Color.Transparent)
                             .then(
                                 if (isSelected) Modifier.border(1.dp, Color.White, RoundedCornerShape(6.dp))
                                 else Modifier
@@ -300,7 +300,7 @@ fun ModsScreen(
                     ) {
                         Text(
                             text = label,
-                            color = if (isSelected) Color.White else Color(0xFF94A3B8),
+                            color = if (isSelected) Color.White else Color(0xFFA3A3A3),
                             fontSize = 11.sp,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                         )
@@ -316,8 +316,8 @@ fun ModsScreen(
                     .fillMaxWidth()
                     .height(280.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 EzzEmptyState(
@@ -359,8 +359,8 @@ private fun ModCard(
 ) {
     EzzCard(
         modifier = Modifier.fillMaxWidth(),
-        borderColor = if (mod.enabled) Color(0xFF1A1D26) else Color(0xFF141720),
-        backgroundColor = if (mod.enabled) Color(0xFF101318) else Color(0xFF0C0E12)
+        borderColor = if (mod.enabled) Color(0xFF1F1F1F) else Color(0xFF161616),
+        backgroundColor = if (mod.enabled) Color(0xFF101010) else Color(0xFF0C0C0C)
     ) {
         Row(
             modifier = Modifier
@@ -378,14 +378,14 @@ private fun ModCard(
                     modifier = Modifier
                         .size(40.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(if (mod.enabled) Color(0xFF141720) else Color(0xFF101318))
-                        .border(1.dp, if (mod.enabled) Color(0xFF222735) else Color(0xFF1A1D26), RoundedCornerShape(8.dp)),
+                        .background(if (mod.enabled) Color(0xFF161616) else Color(0xFF101010))
+                        .border(1.dp, if (mod.enabled) Color(0xFF292929) else Color(0xFF1F1F1F), RoundedCornerShape(8.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Extension,
                         contentDescription = null,
-                        tint = if (mod.enabled) Color.White else Color(0xFF64748B),
+                        tint = if (mod.enabled) Color.White else Color(0xFF737373),
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -396,7 +396,7 @@ private fun ModCard(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = mod.name,
-                            color = if (mod.enabled) Color.White else Color(0xFF64748B),
+                            color = if (mod.enabled) Color.White else Color(0xFF737373),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -416,7 +416,7 @@ private fun ModCard(
                     if (!desc.isNullOrBlank()) {
                         Text(
                             text = desc,
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 12.sp,
                             maxLines = 1,
                             modifier = Modifier.padding(top = 2.dp)
@@ -425,7 +425,7 @@ private fun ModCard(
 
                     Text(
                         text = "${mod.fileName} • ${formatFileSize(mod.fileSize)}",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 11.sp,
                         modifier = Modifier.padding(top = 2.dp)
                     )

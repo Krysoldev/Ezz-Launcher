@@ -144,8 +144,8 @@ fun MicrosoftAuthModal(
                         else Modifier
                     )
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFF0D1117))
-                    .border(1.dp, Color(0xFF21262D), RoundedCornerShape(16.dp))
+                    .background(Color(0xFF0A0A0A))
+                    .border(1.dp, Color(0xFF262626), RoundedCornerShape(16.dp))
             ) {
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -175,7 +175,7 @@ fun MicrosoftAuthModal(
                                 )
                                 Text(
                                     text = "Sign in with your Microsoft account to connect your Minecraft Java Edition profile.",
-                                    color = Color(0xFF8B949E),
+                                    color = Color(0xFFA3A3A3),
                                     fontSize = 11.5.sp
                                 )
                             }
@@ -189,7 +189,7 @@ fun MicrosoftAuthModal(
                             modifier = Modifier
                                 .size(28.dp)
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(if (isCloseHovered) Color(0xFF21262D) else Color(0xFF161B22))
+                                .background(if (isCloseHovered) Color(0xFF262626) else Color(0xFF161616))
                                 .clickable(
                                     interactionSource = closeInteraction,
                                     indication = null,
@@ -203,7 +203,7 @@ fun MicrosoftAuthModal(
                             Icon(
                                 imageVector = Icons.Default.Close,
                                 contentDescription = "Close",
-                                tint = if (isCloseHovered) Color.White else Color(0xFF8B949E),
+                                tint = if (isCloseHovered) Color.White else Color(0xFFA3A3A3),
                                 modifier = Modifier.size(15.dp)
                             )
                         }
@@ -214,7 +214,7 @@ fun MicrosoftAuthModal(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(1.dp)
-                            .background(Color(0xFF21262D))
+                            .background(Color(0xFF262626))
                     )
 
                     // ==========================================
@@ -225,7 +225,7 @@ fun MicrosoftAuthModal(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f)
-                                .background(Color(0xFF0D1117)),
+                                .background(Color(0xFF0A0A0A)),
                             contentAlignment = Alignment.Center
                         ) {
                             EmbeddedBrowserStateView(
@@ -238,7 +238,7 @@ fun MicrosoftAuthModal(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(1.dp)
-                                .background(Color(0xFF21262D))
+                                .background(Color(0xFF262626))
                         )
 
                         // ==========================================
@@ -504,8 +504,8 @@ private fun IdleStateView(onStart: () -> Unit) {
             modifier = Modifier
                 .size(60.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(Color(0xFF161B22))
-                .border(1.dp, Color(0xFF30363D), RoundedCornerShape(14.dp)),
+                .background(Color(0xFF161616))
+                .border(1.dp, Color(0xFF333333), RoundedCornerShape(14.dp)),
             contentAlignment = Alignment.Center
         ) {
             MicrosoftLogo(size = 30.dp)
@@ -523,7 +523,7 @@ private fun IdleStateView(onStart: () -> Unit) {
             )
             Text(
                 text = "A Microsoft account with a Minecraft Java Edition license is required to play on official multiplayer servers.",
-                color = Color(0xFF8B949E),
+                color = Color(0xFFA3A3A3),
                 fontSize = 12.5.sp,
                 textAlign = TextAlign.Center,
                 lineHeight = 17.sp,
@@ -562,8 +562,8 @@ private fun ProgressStateView(
             modifier = Modifier
                 .size(56.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF161B22))
-                .border(1.dp, Color(0xFF30363D), CircleShape),
+                .background(Color(0xFF161616))
+                .border(1.dp, Color(0xFF333333), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             CircularProgressIndicator(
@@ -579,7 +579,7 @@ private fun ProgressStateView(
         ) {
             Text(
                 text = stepLabel,
-                color = Color(0xFF64748B),
+                color = Color(0xFF737373),
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.8.sp
@@ -592,7 +592,7 @@ private fun ProgressStateView(
             )
             Text(
                 text = subtitle,
-                color = Color(0xFF8B949E),
+                color = Color(0xFFA3A3A3),
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center
             )
@@ -638,7 +638,7 @@ private fun EmbeddedBrowserStateView(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0D1117)),
+            .background(Color(0xFF0A0A0A)),
         contentAlignment = Alignment.Center
     ) {
         SwingPanel(
@@ -667,7 +667,7 @@ private fun EmbeddedBrowserStateView(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF0D1117)),
+                    .background(Color(0xFF0A0A0A)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -678,8 +678,8 @@ private fun EmbeddedBrowserStateView(
                         modifier = Modifier
                             .size(56.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(Color(0xFF161B22))
-                            .border(1.dp, Color(0xFF30363D), RoundedCornerShape(14.dp)),
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF333333), RoundedCornerShape(14.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         MicrosoftLogo(size = 28.dp)
@@ -697,7 +697,7 @@ private fun EmbeddedBrowserStateView(
                         )
                         Text(
                             text = "Loading secure sign-in...",
-                            color = Color(0xFF8B949E),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 13.sp
                         )
                     }
@@ -769,8 +769,8 @@ private fun SuccessStateView(
             modifier = Modifier
                 .fillMaxWidth(0.85f)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF161B22))
-                .border(1.dp, Color(0xFF30363D), RoundedCornerShape(12.dp))
+                .background(Color(0xFF161616))
+                .border(1.dp, Color(0xFF333333), RoundedCornerShape(12.dp))
                 .padding(16.dp)
         ) {
             Row(
@@ -798,17 +798,17 @@ private fun SuccessStateView(
                     ) {
                         Text(
                             text = "Microsoft Account",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.5.sp
                         )
                         Text(
                             text = "•",
-                            color = Color(0xFF475569),
+                            color = Color(0xFF525252),
                             fontSize = 10.sp
                         )
                         Text(
                             text = "Minecraft Java Edition",
-                            color = Color(0xFF38BDF8),
+                            color = Color(0xFFE5E5E5),
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -843,14 +843,14 @@ private fun CancelledStateView(onClose: () -> Unit) {
             modifier = Modifier
                 .size(52.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF161B22))
-                .border(1.dp, Color(0xFF30363D), CircleShape),
+                .background(Color(0xFF161616))
+                .border(1.dp, Color(0xFF333333), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = Icons.Default.Info,
                 contentDescription = null,
-                tint = Color(0xFF94A3B8),
+                tint = Color(0xFFA3A3A3),
                 modifier = Modifier.size(26.dp)
             )
         }
@@ -867,7 +867,7 @@ private fun CancelledStateView(onClose: () -> Unit) {
             )
             Text(
                 text = "No account was added.",
-                color = Color(0xFF8B949E),
+                color = Color(0xFFA3A3A3),
                 fontSize = 12.5.sp
             )
         }
@@ -940,7 +940,7 @@ private fun ErrorStateView(
             )
             Text(
                 text = userMessage,
-                color = Color(0xFFCBD5E1),
+                color = Color(0xFFD4D4D4),
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center
             )
@@ -950,7 +950,7 @@ private fun ErrorStateView(
         if (!techDetails.isNullOrBlank()) {
             Text(
                 text = if (showDiagnostics) "Hide details" else "Diagnostic details",
-                color = Color(0xFF64748B),
+                color = Color(0xFF737373),
                 fontSize = 11.sp,
                 modifier = Modifier
                     .clickable { showDiagnostics = !showDiagnostics }
@@ -964,13 +964,13 @@ private fun ErrorStateView(
                         .heightIn(max = 100.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(Color(0xFF090B0E))
-                        .border(1.dp, Color(0xFF1E232F), RoundedCornerShape(8.dp))
+                        .border(1.dp, Color(0xFF222222), RoundedCornerShape(8.dp))
                         .padding(8.dp)
                         .verticalScroll(rememberScrollState())
                 ) {
                     Text(
                         text = techDetails,
-                        color = Color(0xFF8B949E),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 10.sp,
                         fontFamily = FontFamily.Monospace
                     )

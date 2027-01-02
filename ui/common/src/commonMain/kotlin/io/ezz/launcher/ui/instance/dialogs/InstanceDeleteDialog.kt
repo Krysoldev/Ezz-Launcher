@@ -60,8 +60,8 @@ fun InstanceDeleteDialog(
             modifier = Modifier
                 .width(480.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFF0C0E14))
-                .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(16.dp))
+                .background(Color(0xFF0C0C0C))
+                .border(1.dp, Color(0xFF242424), RoundedCornerShape(16.dp))
                 .padding(24.dp)
         ) {
             Column(
@@ -100,7 +100,7 @@ fun InstanceDeleteDialog(
                             )
                             Text(
                                 text = "This action is permanent and cannot be undone",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 12.sp
                             )
                         }
@@ -110,14 +110,14 @@ fun InstanceDeleteDialog(
                         modifier = Modifier
                             .size(30.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF161A24))
+                            .background(Color(0xFF161616))
                             .clickable { onDismiss() },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = "Close",
-                            tint = Color(0xFF94A3B8),
+                            tint = Color(0xFFA3A3A3),
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -128,8 +128,8 @@ fun InstanceDeleteDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF10131A))
-                        .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(10.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF242424), RoundedCornerShape(10.dp))
                         .padding(14.dp),
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -147,7 +147,7 @@ fun InstanceDeleteDialog(
                         )
                         Text(
                             text = "Minecraft ${instance.minecraftVersion} • ${instance.loaderType.displayName}",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 12.sp
                         )
                     }
@@ -192,13 +192,13 @@ fun InstanceDeleteDialog(
                         onCheckedChange = { confirmed = it },
                         colors = CheckboxDefaults.colors(
                             checkedColor = Color(0xFFEF4444),
-                            uncheckedColor = Color(0xFF475569),
+                            uncheckedColor = Color(0xFF525252),
                             checkmarkColor = Color.White
                         )
                     )
                     Text(
                         text = "I understand that all local files will be permanently deleted",
-                        color = if (confirmed) Color.White else Color(0xFF94A3B8),
+                        color = if (confirmed) Color.White else Color(0xFFA3A3A3),
                         fontSize = 12.sp,
                         fontWeight = if (confirmed) FontWeight.Medium else FontWeight.Normal
                     )

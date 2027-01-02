@@ -175,8 +175,8 @@ fun ModrinthModpackBrowserDialog(
                     .width(1040.dp)
                     .height(720.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(12.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(12.dp))
                     .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {}
                     .padding(24.dp)
             ) {
@@ -206,8 +206,8 @@ fun ModrinthModpackBrowserDialog(
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(4.dp))
-                                        .background(Color(0xFF141720))
-                                        .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                        .background(Color(0xFF161616))
+                                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                         .padding(horizontal = 7.dp, vertical = 2.dp)
                                 ) {
                                     Text(
@@ -223,7 +223,7 @@ fun ModrinthModpackBrowserDialog(
                         Icon(
                             Icons.Default.Close,
                             contentDescription = "Close",
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF737373),
                             modifier = Modifier
                                 .size(20.dp)
                                 .clip(CircleShape)
@@ -248,8 +248,8 @@ fun ModrinthModpackBrowserDialog(
                         Row(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                                 .padding(3.dp),
                             horizontalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
@@ -265,7 +265,7 @@ fun ModrinthModpackBrowserDialog(
                                 ) {
                                     Text(
                                         text = sort.label,
-                                        color = if (isSelected) Color.Black else Color(0xFF94A3B8),
+                                        color = if (isSelected) Color.Black else Color(0xFFA3A3A3),
                                         fontSize = 11.5.sp,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                     )
@@ -293,10 +293,10 @@ fun ModrinthModpackBrowserDialog(
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(if (isSelected) Color(0xFF1E2433) else Color(0xFF141720))
+                                    .background(if (isSelected) Color(0xFF242424) else Color(0xFF161616))
                                     .border(
                                         1.dp,
-                                        if (isSelected) Color(0xFF3B4866) else Color(0xFF222735),
+                                        if (isSelected) Color(0xFF3A3A3A) else Color(0xFF292929),
                                         RoundedCornerShape(6.dp)
                                     )
                                     .clickable { selectedLoader = loaderId }
@@ -304,7 +304,7 @@ fun ModrinthModpackBrowserDialog(
                             ) {
                                 Text(
                                     text = label,
-                                    color = if (isSelected) Color.White else Color(0xFF64748B),
+                                    color = if (isSelected) Color.White else Color(0xFF737373),
                                     fontSize = 11.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                 )
@@ -334,7 +334,7 @@ fun ModrinthModpackBrowserDialog(
                                     )
                                     Text(
                                         text = "Loading modpacks from Modrinth...",
-                                        color = Color(0xFF94A3B8),
+                                        color = Color(0xFFA3A3A3),
                                         fontSize = 13.sp
                                     )
                                 }
@@ -460,8 +460,8 @@ private fun ModpackCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(if (isHovered) Color(0xFF141720) else Color(0xFF0C0E12))
-            .border(1.dp, if (isHovered) Color(0xFF2E3648) else Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(if (isHovered) Color(0xFF161616) else Color(0xFF0C0C0C))
+            .border(1.dp, if (isHovered) Color(0xFF333333) else Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .padding(14.dp)
     ) {
         Row(
@@ -477,8 +477,8 @@ private fun ModpackCard(
                 modifier = Modifier
                     .size(64.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF141720))
-                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF161616))
+                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
             )
 
             // Info Column
@@ -503,7 +503,7 @@ private fun ModpackCard(
 
                     Text(
                         text = "by ${modpack.author}",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 11.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -512,7 +512,7 @@ private fun ModpackCard(
 
                 Text(
                     text = modpack.description,
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -539,12 +539,12 @@ private fun ModpackCard(
                             Icon(
                                 Icons.Default.Download,
                                 contentDescription = null,
-                                tint = Color(0xFF64748B),
+                                tint = Color(0xFF737373),
                                 modifier = Modifier.size(13.dp)
                             )
                             Text(
                                 text = formatNumber(modpack.downloads),
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -601,8 +601,8 @@ private fun ModpackDetailDialog(
                 .width(620.dp)
                 .fillMaxHeight(0.85f)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF101318))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(12.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(12.dp))
                 .padding(24.dp)
         ) {
             Column(
@@ -628,8 +628,8 @@ private fun ModpackDetailDialog(
                             modifier = Modifier
                                 .size(56.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                         )
 
                         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -641,7 +641,7 @@ private fun ModpackDetailDialog(
                             )
                             Text(
                                 text = "Created by ${modpack.author}",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 12.sp
                             )
                         }
@@ -650,7 +650,7 @@ private fun ModpackDetailDialog(
                     Icon(
                         Icons.Default.Close,
                         contentDescription = "Close",
-                        tint = Color(0xFF64748B),
+                        tint = Color(0xFF737373),
                         modifier = Modifier
                             .size(20.dp)
                             .clip(CircleShape)
@@ -663,8 +663,8 @@ private fun ModpackDetailDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF07080A))
-                        .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                        .background(Color(0xFF080808))
+                        .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                         .padding(12.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically
@@ -679,7 +679,7 @@ private fun ModpackDetailDialog(
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             text = "GALLERY",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 0.5.sp
@@ -697,8 +697,8 @@ private fun ModpackDetailDialog(
                                         .height(130.dp)
                                         .width(220.dp)
                                         .clip(RoundedCornerShape(6.dp))
-                                        .background(Color(0xFF141720))
-                                        .border(1.dp, Color(0xFF222735), RoundedCornerShape(6.dp))
+                                        .background(Color(0xFF161616))
+                                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
                                 )
                             }
                         }
@@ -709,7 +709,7 @@ private fun ModpackDetailDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = "DESCRIPTION",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
@@ -719,8 +719,8 @@ private fun ModpackDetailDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF07080A))
-                            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF080808))
+                            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                             .padding(14.dp)
                     ) {
                         Text(
@@ -736,7 +736,7 @@ private fun ModpackDetailDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = "CATEGORIES & LOADERS",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
@@ -801,7 +801,7 @@ private fun MetricStat(
             Icon(
                 icon,
                 contentDescription = null,
-                tint = Color(0xFF64748B),
+                tint = Color(0xFF737373),
                 modifier = Modifier.size(13.dp)
             )
             Text(
@@ -813,7 +813,7 @@ private fun MetricStat(
         }
         Text(
             text = label,
-            color = Color(0xFF64748B),
+            color = Color(0xFF737373),
             fontSize = 10.5.sp
         )
     }
@@ -846,8 +846,8 @@ private fun InstallModpackDialog(
             modifier = Modifier
                 .width(480.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF101318))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(12.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(12.dp))
                 .padding(24.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -866,7 +866,7 @@ private fun InstallModpackDialog(
                     Icon(
                         Icons.Default.Close,
                         contentDescription = "Close",
-                        tint = Color(0xFF64748B),
+                        tint = Color(0xFF737373),
                         modifier = Modifier
                             .size(18.dp)
                             .clip(CircleShape)
@@ -886,7 +886,7 @@ private fun InstallModpackDialog(
                         modifier = Modifier
                             .size(48.dp)
                             .clip(RoundedCornerShape(6.dp))
-                            .background(Color(0xFF141720))
+                            .background(Color(0xFF161616))
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
@@ -897,7 +897,7 @@ private fun InstallModpackDialog(
                         )
                         Text(
                             text = "by ${modpack.author}",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 11.5.sp
                         )
                     }
@@ -907,7 +907,7 @@ private fun InstallModpackDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         text = "INSTANCE NAME",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
@@ -924,7 +924,7 @@ private fun InstallModpackDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = "SELECT VERSION",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
@@ -943,7 +943,7 @@ private fun InstallModpackDialog(
                             )
                             Text(
                                 text = "Loading compatible versions...",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 12.sp
                             )
                         }
@@ -963,10 +963,10 @@ private fun InstallModpackDialog(
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
-                                        .background(if (isSelected) Color.White else Color(0xFF141720))
+                                        .background(if (isSelected) Color.White else Color(0xFF161616))
                                         .border(
                                             1.dp,
-                                            if (isSelected) Color.White else Color(0xFF222735),
+                                            if (isSelected) Color.White else Color(0xFF292929),
                                             RoundedCornerShape(6.dp)
                                         )
                                         .clickable { selectedVersion = ver }
@@ -982,7 +982,7 @@ private fun InstallModpackDialog(
                                         )
                                         Text(
                                             text = ver.gameVersions.firstOrNull() ?: "",
-                                            color = if (isSelected) Color(0xFF475569) else Color(0xFF64748B),
+                                            color = if (isSelected) Color(0xFF525252) else Color(0xFF737373),
                                             fontSize = 10.sp
                                         )
                                     }

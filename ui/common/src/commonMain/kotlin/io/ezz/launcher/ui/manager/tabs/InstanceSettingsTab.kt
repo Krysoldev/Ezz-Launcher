@@ -147,7 +147,7 @@ fun InstanceSettingsTab(
                 )
                 Text(
                     text = "Hardware profiling, dedicated GPU binding, minimal JVM tuning, and live performance diagnostics",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.5.sp
                 )
             }
@@ -271,8 +271,8 @@ fun InstanceSettingsTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF0F172A))
-                    .border(1.dp, Color(0xFF334155), RoundedCornerShape(10.dp))
+                    .background(Color(0xFF141414))
+                    .border(1.dp, Color(0xFF3A3A3A), RoundedCornerShape(10.dp))
                     .padding(16.dp)
             ) {
                 Row(
@@ -287,7 +287,7 @@ fun InstanceSettingsTab(
                         }
                         Text(
                             text = "Last verified stable session: ${snapshot.maxMemoryMb / 1024} GB RAM, ${snapshot.performanceProfile.displayName} profile, ${snapshot.gpuPreference.displayName}.",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.5.sp
                         )
                     }
@@ -324,7 +324,7 @@ fun InstanceSettingsTab(
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(
                     text = "Configure your Minecraft instance name and visual artwork/logo.",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.5.sp
                 )
 
@@ -364,7 +364,7 @@ fun InstanceSettingsTab(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text("Instance Name", color = Color(0xFFCBD5E1), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text("Instance Name", color = Color(0xFFD4D4D4), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             EzzTextField(
                                 value = name,
                                 onValueChange = { name = it },
@@ -416,7 +416,7 @@ fun InstanceSettingsTab(
 
                         Text(
                             text = "Tip: Click the logo directly to change it. Supported formats: PNG, JPG, JPEG, WEBP, GIF.",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 11.sp
                         )
                     }
@@ -532,16 +532,16 @@ fun InstanceSettingsTab(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF0F172A))
-                            .border(1.dp, Color(0xFF3B82F6).copy(alpha = 0.5f), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF141414))
+                            .border(1.dp, Color(0xFFD4D4D4).copy(alpha = 0.5f), RoundedCornerShape(8.dp))
                             .padding(14.dp)
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("DIAGNOSED BOTTLENECK:", color = Color(0xFF60A5FA), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                Text("DIAGNOSED BOTTLENECK:", color = Color(0xFFE5E5E5), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 Text(report.bottleneck.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                             }
-                            Text("Root Cause: ${report.bottleneckExplanation}", color = Color(0xFFCBD5E1), fontSize = 12.sp)
+                            Text("Root Cause: ${report.bottleneckExplanation}", color = Color(0xFFD4D4D4), fontSize = 12.sp)
                             Text("Recommended Action: ${report.recommendedFix}", color = Color(0xFF34D399), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
@@ -554,7 +554,7 @@ fun InstanceSettingsTab(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     text = "Select an automated runtime profile to optimize Minecraft video settings and frame-time delivery:",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.5.sp
                 )
 
@@ -604,18 +604,18 @@ fun InstanceSettingsTab(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF1E1B4B))
-                            .border(1.dp, Color(0xFF6366F1), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF242424))
+                            .border(1.dp, Color(0xFFFFFFFF), RoundedCornerShape(8.dp))
                             .padding(12.dp)
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Icon(Icons.Default.AutoFixHigh, contentDescription = null, tint = Color(0xFF818CF8), modifier = Modifier.size(16.dp))
+                                Icon(Icons.Default.AutoFixHigh, contentDescription = null, tint = Color(0xFFFFFFFF), modifier = Modifier.size(16.dp))
                                 Text("EXTREME HIGH-FPS MODE ACTIVE", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                             }
                             Text(
                                 text = "Optimized for the highest real-time frame rates. Visual quality is adjusted (clouds/shadows disabled, fast leaves, minimal particles, 50% entity distance, multidraw Sodium meshing). Shaders should remain disabled for maximum FPS.",
-                                color = Color(0xFFC7D2FE),
+                                color = Color(0xFFD4D4D4),
                                 fontSize = 11.sp,
                                 lineHeight = 14.sp
                             )
@@ -630,7 +630,7 @@ fun InstanceSettingsTab(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     text = "Control Minecraft maximum framerate and vertical synchronization (VSync):",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.5.sp
                 )
 
@@ -677,7 +677,7 @@ fun InstanceSettingsTab(
 
                 if (fpsMode == FpsMode.CUSTOM) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Custom Target Framerate (FPS)", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Custom Target Framerate (FPS)", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -717,7 +717,7 @@ fun InstanceSettingsTab(
                             EzzBadge(text = "System: ${systemMemory.totalRamMb / 1024} GB")
                             EzzBadge(text = "Recommended: ${systemMemory.recommendedMaxMb / 1024} GB")
                         }
-                        Text("Avoid excessive allocation to prevent garbage collection stutter. 4-6 GB is optimal for modern modpacks.", color = Color(0xFF64748B), fontSize = 11.5.sp)
+                        Text("Avoid excessive allocation to prevent garbage collection stutter. 4-6 GB is optimal for modern modpacks.", color = Color(0xFF737373), fontSize = 11.5.sp)
                     }
                     Text(
                         text = "${maxMemoryMb / 1024} GB (${maxMemoryMb} MB)",
@@ -736,7 +736,7 @@ fun InstanceSettingsTab(
                     colors = SliderDefaults.colors(
                         thumbColor = Color.White,
                         activeTrackColor = Color.White,
-                        inactiveTrackColor = Color(0xFF222735)
+                        inactiveTrackColor = Color(0xFF292929)
                     )
                 )
 
@@ -759,23 +759,23 @@ fun InstanceSettingsTab(
             ) {
                 // GPU Preference
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("GPU Preference", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("GPU Preference", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         PresetChip("Auto", gpuPreference == GpuPreference.AUTO) { gpuPreference = GpuPreference.AUTO }
                         PresetChip("High Performance (Dedicated)", gpuPreference == GpuPreference.HIGH_PERFORMANCE) { gpuPreference = GpuPreference.HIGH_PERFORMANCE }
                         PresetChip("Power Saving", gpuPreference == GpuPreference.POWER_SAVING) { gpuPreference = GpuPreference.POWER_SAVING }
                     }
-                    Text("Enforces dedicated GPU binding on hybrid laptops and multi-GPU desktops.", color = Color(0xFF64748B), fontSize = 11.sp)
+                    Text("Enforces dedicated GPU binding on hybrid laptops and multi-GPU desktops.", color = Color(0xFF737373), fontSize = 11.sp)
                 }
 
                 // Process Priority
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Process Scheduling Priority", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Process Scheduling Priority", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         PresetChip("Normal (OS Default)", processPriority == ProcessPriority.NORMAL) { processPriority = ProcessPriority.NORMAL }
                         PresetChip("Above Normal (Fast Response)", processPriority == ProcessPriority.ABOVE_NORMAL) { processPriority = ProcessPriority.ABOVE_NORMAL }
                     }
-                    Text("Above Normal gives Minecraft CPU priority over background desktop indexing.", color = Color(0xFF64748B), fontSize = 11.sp)
+                    Text("Above Normal gives Minecraft CPU priority over background desktop indexing.", color = Color(0xFF737373), fontSize = 11.sp)
                 }
             }
         }
@@ -787,7 +787,7 @@ fun InstanceSettingsTab(
                 if (detectedRuntimes.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         val reqJava = JavaRuntimeDetector.getRequiredJavaMajorVersion(instance.minecraftVersion)
-                        Text("Detected Java Runtimes (Minecraft ${instance.minecraftVersion} recommends Java $reqJava)", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Detected Java Runtimes (Minecraft ${instance.minecraftVersion} recommends Java $reqJava)", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -815,7 +815,7 @@ fun InstanceSettingsTab(
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Custom Java Executable Path (Optional)", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Custom Java Executable Path (Optional)", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     EzzTextField(
                         value = customJavaPath,
                         onValueChange = { customJavaPath = it },
@@ -826,7 +826,7 @@ fun InstanceSettingsTab(
 
                 // Garbage Collector
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Garbage Collector Algorithm", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Garbage Collector Algorithm", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         PresetChip("Auto (G1GC Balanced)", gcType == GarbageCollectorType.AUTO) { gcType = GarbageCollectorType.AUTO }
                         PresetChip("G1GC (Low Latency)", gcType == GarbageCollectorType.G1GC) { gcType = GarbageCollectorType.G1GC }
@@ -842,29 +842,29 @@ fun InstanceSettingsTab(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Custom JVM Arguments", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Custom JVM Arguments", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(4.dp))
-                                    .background(Color(0xFF141720))
-                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                     .clickable {
                                         customJvmArgs = "-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M"
                                     }
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
-                                Text("Aikar G1GC Preset", color = Color(0xFFCBD5E1), fontSize = 10.5.sp)
+                                Text("Aikar G1GC Preset", color = Color(0xFFD4D4D4), fontSize = 10.5.sp)
                             }
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(4.dp))
-                                    .background(Color(0xFF141720))
-                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                     .clickable { customJvmArgs = "" }
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
-                                Text("Clear", color = Color(0xFF94A3B8), fontSize = 10.5.sp)
+                                Text("Clear", color = Color(0xFFA3A3A3), fontSize = 10.5.sp)
                             }
                         }
                     }
@@ -888,12 +888,12 @@ fun InstanceSettingsTab(
                         colors = CheckboxDefaults.colors(
                             checkedColor = Color.White,
                             checkmarkColor = Color.Black,
-                            uncheckedColor = Color(0xFF64748B)
+                            uncheckedColor = Color(0xFF737373)
                         )
                     )
                     Column {
                         Text("Enable Detailed Launch Diagnostics", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                        Text("Prints complete JVM arguments, memory map, CPU context, and GPU profile to launcher console logs.", color = Color(0xFF64748B), fontSize = 11.sp)
+                        Text("Prints complete JVM arguments, memory map, CPU context, and GPU profile to launcher console logs.", color = Color(0xFF737373), fontSize = 11.sp)
                     }
                 }
             }
@@ -905,7 +905,7 @@ fun InstanceSettingsTab(
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         text = "Detected optimization mods and recommended additions for your Fabric instance:",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.sp
                     )
 
@@ -930,7 +930,7 @@ fun InstanceSettingsTab(
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Window Width (px)", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Window Width (px)", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         EzzTextField(
                             value = windowWidth,
                             onValueChange = { windowWidth = it },
@@ -939,7 +939,7 @@ fun InstanceSettingsTab(
                     }
 
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Window Height (px)", color = Color(0xFF94A3B8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Window Height (px)", color = Color(0xFFA3A3A3), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         EzzTextField(
                             value = windowHeight,
                             onValueChange = { windowHeight = it },
@@ -983,8 +983,8 @@ private fun InfoTile(
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xFF0C0E14))
-            .border(1.dp, if (isWarning) Color(0xFFEF4444) else Color(0xFF1E2330), RoundedCornerShape(8.dp))
+            .background(Color(0xFF0C0C0C))
+            .border(1.dp, if (isWarning) Color(0xFFEF4444) else Color(0xFF222222), RoundedCornerShape(8.dp))
             .padding(12.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -993,11 +993,11 @@ private fun InfoTile(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(label, color = Color(0xFF64748B), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
+                Text(label, color = Color(0xFF737373), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
                 EzzBadge(text = badge)
             }
             Text(value, color = Color.White, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
-            Text(subtitle, color = Color(0xFF94A3B8), fontSize = 11.sp, maxLines = 1)
+            Text(subtitle, color = Color(0xFFA3A3A3), fontSize = 11.sp, maxLines = 1)
         }
     }
 }
@@ -1017,10 +1017,10 @@ private fun PerformanceProfileCard(
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(if (selected) Color(0xFF1A1E29) else if (isHovered) Color(0xFF141720) else Color(0xFF0C0E14))
+            .background(if (selected) Color(0xFF222222) else if (isHovered) Color(0xFF161616) else Color(0xFF0C0C0C))
             .border(
                 1.dp,
-                if (selected) Color.White else if (isHovered) Color(0xFF3B465E) else Color(0xFF1E2330),
+                if (selected) Color.White else if (isHovered) Color(0xFF3A3A3A) else Color(0xFF222222),
                 RoundedCornerShape(8.dp)
             )
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
@@ -1032,14 +1032,14 @@ private fun PerformanceProfileCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(title, color = if (selected) Color.White else Color(0xFFCBD5E1), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(title, color = if (selected) Color.White else Color(0xFFD4D4D4), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 if (selected) {
                     Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
                 } else {
                     EzzBadge(text = badge)
                 }
             }
-            Text(description, color = Color(0xFF94A3B8), fontSize = 11.sp, lineHeight = 14.sp)
+            Text(description, color = Color(0xFFA3A3A3), fontSize = 11.sp, lineHeight = 14.sp)
         }
     }
 }
@@ -1049,10 +1049,10 @@ private fun ModAdvisorBadge(recommendation: io.ezz.launcher.core.minecraft.mods.
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(if (recommendation.isInstalled) Color(0xFF064E3B).copy(alpha = 0.25f) else Color(0xFF141720))
+            .background(if (recommendation.isInstalled) Color(0xFF064E3B).copy(alpha = 0.25f) else Color(0xFF161616))
             .border(
                 1.dp,
-                if (recommendation.isInstalled) Color(0xFF10B981) else Color(0xFF222735),
+                if (recommendation.isInstalled) Color(0xFF10B981) else Color(0xFF292929),
                 RoundedCornerShape(6.dp)
             )
             .padding(horizontal = 10.dp, vertical = 6.dp)
@@ -1070,7 +1070,7 @@ private fun ModAdvisorBadge(recommendation: io.ezz.launcher.core.minecraft.mods.
                 )
                 Text(
                     text = "${recommendation.category} (${recommendation.impact})",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 10.5.sp
                 )
             }
@@ -1086,10 +1086,10 @@ private fun PresetChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(if (selected) Color(0xFF1A1E29) else if (isHovered) Color(0xFF181C28) else Color(0xFF141720))
+            .background(if (selected) Color(0xFF222222) else if (isHovered) Color(0xFF1C1C1C) else Color(0xFF161616))
             .border(
                 1.dp,
-                if (selected) Color.White else if (isHovered) Color(0xFF323A4E) else Color(0xFF222735),
+                if (selected) Color.White else if (isHovered) Color(0xFF3A3A3A) else Color(0xFF292929),
                 RoundedCornerShape(6.dp)
             )
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
@@ -1097,7 +1097,7 @@ private fun PresetChip(label: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             text = label,
-            color = if (selected) Color.White else if (isHovered) Color.White else Color(0xFF94A3B8),
+            color = if (selected) Color.White else if (isHovered) Color.White else Color(0xFFA3A3A3),
             fontSize = 11.5.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
         )
@@ -1110,14 +1110,14 @@ private fun SettingsCard(title: String, content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .padding(18.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(
                 text = title,
-                color = Color(0xFF64748B),
+                color = Color(0xFF737373),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.6.sp
@@ -1135,10 +1135,10 @@ private fun MemoryPresetButton(label: String, selected: Boolean, onClick: () -> 
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(if (selected) Color(0xFF1A1E29) else if (isHovered) Color(0xFF181C28) else Color(0xFF141720))
+            .background(if (selected) Color(0xFF222222) else if (isHovered) Color(0xFF1C1C1C) else Color(0xFF161616))
             .border(
                 1.dp,
-                if (selected) Color.White else if (isHovered) Color(0xFF323A4E) else Color(0xFF222735),
+                if (selected) Color.White else if (isHovered) Color(0xFF3A3A3A) else Color(0xFF292929),
                 RoundedCornerShape(6.dp)
             )
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
@@ -1146,7 +1146,7 @@ private fun MemoryPresetButton(label: String, selected: Boolean, onClick: () -> 
     ) {
         Text(
             text = label,
-            color = if (selected) Color.White else if (isHovered) Color.White else Color(0xFF94A3B8),
+            color = if (selected) Color.White else if (isHovered) Color.White else Color(0xFFA3A3A3),
             fontSize = 12.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
         )
@@ -1161,10 +1161,10 @@ private fun ResolutionPresetButton(label: String, selected: Boolean, onClick: ()
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(if (selected) Color(0xFF1A1E29) else if (isHovered) Color(0xFF181C28) else Color(0xFF141720))
+            .background(if (selected) Color(0xFF222222) else if (isHovered) Color(0xFF1C1C1C) else Color(0xFF161616))
             .border(
                 1.dp,
-                if (selected) Color.White else if (isHovered) Color(0xFF323A4E) else Color(0xFF222735),
+                if (selected) Color.White else if (isHovered) Color(0xFF3A3A3A) else Color(0xFF292929),
                 RoundedCornerShape(6.dp)
             )
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
@@ -1172,7 +1172,7 @@ private fun ResolutionPresetButton(label: String, selected: Boolean, onClick: ()
     ) {
         Text(
             text = label,
-            color = if (selected) Color.White else if (isHovered) Color.White else Color(0xFF94A3B8),
+            color = if (selected) Color.White else if (isHovered) Color.White else Color(0xFFA3A3A3),
             fontSize = 11.5.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
         )

@@ -74,8 +74,8 @@ fun QuickSearchDialog(
             modifier = Modifier
                 .fillMaxWidth(0.95f)
                 .clip(RoundedCornerShape(10.dp))
-                .border(1.dp, Color(0xFF1B1E2D), RoundedCornerShape(10.dp)),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF0E1018))
+                .border(1.dp, Color(0xFF222222), RoundedCornerShape(10.dp)),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFF101010))
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 // Header search
@@ -111,7 +111,7 @@ fun QuickSearchDialog(
                         item {
                             Text(
                                 text = "INSTANCES",
-                                color = Color(0xFFA5B4FC),
+                                color = Color(0xFFD4D4D4),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(vertical = 4.dp)
@@ -123,8 +123,8 @@ fun QuickSearchDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(Color(0xFF10121D))
-                                    .border(1.dp, Color(0xFF1B1E2D), RoundedCornerShape(6.dp))
+                                    .background(Color(0xFF101010))
+                                    .border(1.dp, Color(0xFF222222), RoundedCornerShape(6.dp))
                                     .clickable {
                                         viewModel.selectInstance(inst)
                                         viewModel.navigateTo(NavigationScreen.HOME)
@@ -138,13 +138,13 @@ fun QuickSearchDialog(
                                     Icon(
                                         imageVector = Icons.Default.Apps,
                                         contentDescription = null,
-                                        tint = Color(0xFFA5B4FC),
+                                        tint = Color(0xFFD4D4D4),
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column {
                                         Text(inst.name, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                        Text("Minecraft ${inst.minecraftVersion} • ${inst.loaderType.name}", color = Color(0xFF64748B), fontSize = 11.sp)
+                                        Text("Minecraft ${inst.minecraftVersion} • ${inst.loaderType.name}", color = Color(0xFF737373), fontSize = 11.sp)
                                     }
                                 }
 
@@ -168,7 +168,7 @@ fun QuickSearchDialog(
                         item {
                             Text(
                                 text = "MODS",
-                                color = Color(0xFFA5B4FC),
+                                color = Color(0xFFD4D4D4),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(top = 10.dp, bottom = 4.dp)
@@ -180,8 +180,8 @@ fun QuickSearchDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(Color(0xFF10121D))
-                                    .border(1.dp, Color(0xFF1B1E2D), RoundedCornerShape(6.dp))
+                                    .background(Color(0xFF101010))
+                                    .border(1.dp, Color(0xFF222222), RoundedCornerShape(6.dp))
                                     .clickable {
                                         viewModel.navigateTo(NavigationScreen.INSTANCES)
                                         onDismiss()
@@ -194,13 +194,13 @@ fun QuickSearchDialog(
                                     Icon(
                                         imageVector = Icons.Default.Extension,
                                         contentDescription = null,
-                                        tint = Color(0xFFA5B4FC),
+                                        tint = Color(0xFFD4D4D4),
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column {
                                         Text(mod.name, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                        Text("v${mod.version} • ${mod.id}", color = Color(0xFF64748B), fontSize = 11.sp)
+                                        Text("v${mod.version} • ${mod.id}", color = Color(0xFF737373), fontSize = 11.sp)
                                     }
                                 }
                             }

@@ -65,11 +65,11 @@ fun InstanceCardCompact(
     val isHovered by interaction.collectIsHoveredAsState()
     var isMenuOpen by remember { mutableStateOf(false) }
 
-    val bg = if (isHovered) Color(0xFF141722) else Color(0xFF0E1118)
+    val bg = if (isHovered) Color(0xFF161616) else Color(0xFF101010)
     val border = when {
         isRunning -> Color(0xFF10B981)
-        isHovered -> Color(0xFF2E364F)
-        else -> Color(0xFF1B1F2C)
+        isHovered -> Color(0xFF333333)
+        else -> Color(0xFF242424)
     }
 
     Box(
@@ -126,7 +126,7 @@ fun InstanceCardCompact(
 
                     Text(
                         text = "MC ${instance.minecraftVersion} • ${instance.loaderType.displayName}",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontFamily = FontFamily.Monospace
                     )
@@ -154,7 +154,7 @@ fun InstanceCardCompact(
                     Icon(
                         imageVector = if (instance.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                         contentDescription = "Favorite",
-                        tint = if (instance.isFavorite) Color(0xFFEF4444) else Color(0xFF475569),
+                        tint = if (instance.isFavorite) Color(0xFFEF4444) else Color(0xFF525252),
                         modifier = Modifier.size(15.dp)
                     )
                 }
@@ -163,8 +163,13 @@ fun InstanceCardCompact(
                 val playInteraction = remember { MutableInteractionSource() }
                 val isPlayHovered by playInteraction.collectIsHoveredAsState()
                 val playBg = when {
-                    isRunning -> if (isPlayHovered) Color(0xFFDC2626) else Color(0x26EF4444)
-                    else -> if (isPlayHovered) Color(0xFF7C3AED) else Color(0xFF8B5CF6)
+                    isRunning -> if (isPlayHovered) Color(0xFFDC2626) else Color(0xFF240F0F)
+                    else -> if (isPlayHovered) Color(0xFFE5E5E5) else Color(0xFFFFFFFF)
+                }
+                val playTint = when {
+                    isRunning && !isPlayHovered -> Color(0xFFF87171)
+                    isRunning -> Color.White
+                    else -> Color(0xFF080808)
                 }
 
                 Box(
@@ -181,7 +186,7 @@ fun InstanceCardCompact(
                 ) {
                     if (isLaunching) {
                         CircularProgressIndicator(
-                            color = Color.White,
+                            color = playTint,
                             modifier = Modifier.size(12.dp),
                             strokeWidth = 2.dp
                         )
@@ -189,7 +194,7 @@ fun InstanceCardCompact(
                         Icon(
                             imageVector = if (isRunning) Icons.Default.Stop else Icons.Default.PlayArrow,
                             contentDescription = null,
-                            tint = if (isRunning && !isPlayHovered) Color(0xFFEF4444) else Color.White,
+                            tint = playTint,
                             modifier = Modifier.size(15.dp)
                         )
                     }
@@ -212,7 +217,7 @@ fun InstanceCardCompact(
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "Options",
-                            tint = Color(0xFF94A3B8),
+                            tint = Color(0xFFA3A3A3),
                             modifier = Modifier.size(16.dp)
                         )
                     }

@@ -67,13 +67,21 @@ object ToastManager {
 
     private val scope = CoroutineScope(Dispatchers.Main)
 
+    private val idCounter = java.util.concurrent.atomic.AtomicLong(1L)
+
     fun show(
         title: String,
         description: String? = null,
         type: ToastType = ToastType.INFO,
         durationMs: Long = 4000
     ) {
-        val toast = ToastMessage(title = title, description = description, type = type, durationMs = durationMs)
+        val toast = ToastMessage(
+            id = idCounter.getAndIncrement(),
+            title = title,
+            description = description,
+            type = type,
+            durationMs = durationMs
+        )
         _toasts.value = _toasts.value + toast
 
         scope.launch {
@@ -103,19 +111,19 @@ fun EzzToastHost(
     ) {
         toasts.forEach { toast ->
             val (icon, tintColor, borderColor) = when (toast.type) {
-                ToastType.SUCCESS -> Triple(Icons.Default.CheckCircle, colors.accent, colors.accent.copy(alpha = 0.5f))
-                ToastType.INFO -> Triple(Icons.Default.Info, colors.primary, colors.primary.copy(alpha = 0.5f))
-                ToastType.WARNING -> Triple(Icons.Default.Warning, colors.warning, colors.warning.copy(alpha = 0.5f))
-                ToastType.ERROR -> Triple(Icons.Default.Error, colors.danger, colors.danger.copy(alpha = 0.5f))
+                ToastType.SUCCESS -> Triple(Icons.Default.CheckCircle, io.ezz.launcher.ui.theme.EzzPalette.SuccessFg, io.ezz.launcher.ui.theme.EzzPalette.SuccessBorder)
+                ToastType.INFO -> Triple(Icons.Default.Info, io.ezz.launcher.ui.theme.EzzPalette.Accent, io.ezz.launcher.ui.theme.EzzPalette.BorderStrong)
+                ToastType.WARNING -> Triple(Icons.Default.Warning, io.ezz.launcher.ui.theme.EzzPalette.WarningFg, io.ezz.launcher.ui.theme.EzzPalette.WarningBorder)
+                ToastType.ERROR -> Triple(Icons.Default.Error, io.ezz.launcher.ui.theme.EzzPalette.DangerFg, io.ezz.launcher.ui.theme.EzzPalette.DangerBorder)
             }
 
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(12.dp, RoundedCornerShape(12.dp))
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(colors.surfaceVariant)
-                    .border(1.dp, borderColor, RoundedCornerShape(12.dp))
+                    .shadow(16.dp, RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(io.ezz.launcher.ui.theme.EzzPalette.SecondarySurface)
+                    .border(1.dp, borderColor, RoundedCornerShape(10.dp))
                     .padding(14.dp)
             ) {
                 Row(

@@ -323,17 +323,17 @@ private fun InstancesHeader(
                 text = "Instances",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFFF8FAFC)
+                color = Color(0xFFF5F5F5)
             )
 
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = Color(0xFF161923),
-                border = BorderStroke(1.dp, Color(0xFF2E364A))
+                color = Color(0xFF161616),
+                border = BorderStroke(1.dp, Color(0xFF333333))
             ) {
                 Text(
                     text = "$totalCount ${if (totalCount == 1) "installation" else "installations"}",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -357,8 +357,8 @@ private fun InstancesHeader(
             Box {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = if (loaderFilter != LoaderFilter.ALL) Color(0xFF1E2332) else Color(0xFF10131B),
-                    border = BorderStroke(1.dp, if (loaderFilter != LoaderFilter.ALL) Color(0xFF8B5CF6) else Color(0xFF2E364A)),
+                    color = if (loaderFilter != LoaderFilter.ALL) Color(0xFF242424) else Color(0xFF101010),
+                    border = BorderStroke(1.dp, if (loaderFilter != LoaderFilter.ALL) Color(0xFFFFFFFF) else Color(0xFF333333)),
                     modifier = Modifier
                         .height(38.dp)
                         .clip(RoundedCornerShape(8.dp))
@@ -372,14 +372,14 @@ private fun InstancesHeader(
                     ) {
                         Text(
                             text = loaderFilter.label,
-                            color = if (loaderFilter != LoaderFilter.ALL) Color(0xFFF8FAFC) else Color(0xFF94A3B8),
+                            color = if (loaderFilter != LoaderFilter.ALL) Color(0xFFF5F5F5) else Color(0xFFA3A3A3),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium
                         )
                         Icon(
                             imageVector = Icons.Default.ArrowDropDown,
                             contentDescription = null,
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF737373),
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -389,15 +389,15 @@ private fun InstancesHeader(
                     expanded = isLoaderDropdownOpen,
                     onDismissRequest = { onLoaderDropdownOpenChange(false) },
                     modifier = Modifier
-                        .background(Color(0xFF161923))
-                        .border(1.dp, Color(0xFF2E364A), RoundedCornerShape(8.dp))
+                        .background(Color(0xFF161616))
+                        .border(1.dp, Color(0xFF333333), RoundedCornerShape(8.dp))
                 ) {
                     LoaderFilter.values().forEach { filter ->
                         DropdownMenuItem(
                             text = {
                                 Text(
                                     text = filter.label,
-                                    color = if (loaderFilter == filter) Color(0xFF8B5CF6) else Color(0xFFE2E8F0),
+                                    color = if (loaderFilter == filter) Color(0xFFFFFFFF) else Color(0xFFE5E5E5),
                                     fontSize = 13.sp,
                                     fontWeight = if (loaderFilter == filter) FontWeight.SemiBold else FontWeight.Normal
                                 )
@@ -406,7 +406,7 @@ private fun InstancesHeader(
                                 onLoaderFilterChange(filter)
                                 onLoaderDropdownOpenChange(false)
                             },
-                            colors = MenuDefaults.itemColors(textColor = Color(0xFFE2E8F0))
+                            colors = MenuDefaults.itemColors(textColor = Color(0xFFE5E5E5))
                         )
                     }
                 }
@@ -415,8 +415,8 @@ private fun InstancesHeader(
             // Favorites Filter Button
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = if (favoritesOnly) Color(0x22F43F5E) else Color(0xFF10131B),
-                border = BorderStroke(1.dp, if (favoritesOnly) Color(0xFFF43F5E) else Color(0xFF2E364A)),
+                color = if (favoritesOnly) Color(0x22F43F5E) else Color(0xFF101010),
+                border = BorderStroke(1.dp, if (favoritesOnly) Color(0xFFF43F5E) else Color(0xFF333333)),
                 modifier = Modifier
                     .height(38.dp)
                     .clip(RoundedCornerShape(8.dp))
@@ -431,12 +431,12 @@ private fun InstancesHeader(
                     Icon(
                         imageVector = if (favoritesOnly) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                         contentDescription = "Favorites",
-                        tint = if (favoritesOnly) Color(0xFFF43F5E) else Color(0xFF94A3B8),
+                        tint = if (favoritesOnly) Color(0xFFF43F5E) else Color(0xFFA3A3A3),
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
                         text = "Favorites",
-                        color = if (favoritesOnly) Color(0xFFF43F5E) else Color(0xFF94A3B8),
+                        color = if (favoritesOnly) Color(0xFFF43F5E) else Color(0xFFA3A3A3),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -447,8 +447,8 @@ private fun InstancesHeader(
             Box {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = Color(0xFF10131B),
-                    border = BorderStroke(1.dp, Color(0xFF2E364A)),
+                    color = Color(0xFF101010),
+                    border = BorderStroke(1.dp, Color(0xFF333333)),
                     modifier = Modifier
                         .height(38.dp)
                         .clip(RoundedCornerShape(8.dp))
@@ -462,14 +462,14 @@ private fun InstancesHeader(
                     ) {
                         Text(
                             text = sortOption.label,
-                            color = Color(0xFFE2E8F0),
+                            color = Color(0xFFE5E5E5),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium
                         )
                         Icon(
                             imageVector = Icons.Default.ArrowDropDown,
                             contentDescription = null,
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF737373),
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -479,15 +479,15 @@ private fun InstancesHeader(
                     expanded = isSortDropdownOpen,
                     onDismissRequest = { onSortDropdownOpenChange(false) },
                     modifier = Modifier
-                        .background(Color(0xFF161923))
-                        .border(1.dp, Color(0xFF2E364A), RoundedCornerShape(8.dp))
+                        .background(Color(0xFF161616))
+                        .border(1.dp, Color(0xFF333333), RoundedCornerShape(8.dp))
                 ) {
                     InstanceSort.values().forEach { sort ->
                         DropdownMenuItem(
                             text = {
                                 Text(
                                     text = sort.label,
-                                    color = if (sortOption == sort) Color(0xFF8B5CF6) else Color(0xFFE2E8F0),
+                                    color = if (sortOption == sort) Color(0xFFFFFFFF) else Color(0xFFE5E5E5),
                                     fontSize = 13.sp,
                                     fontWeight = if (sortOption == sort) FontWeight.SemiBold else FontWeight.Normal
                                 )
@@ -496,7 +496,7 @@ private fun InstancesHeader(
                                 onSortOptionChange(sort)
                                 onSortDropdownOpenChange(false)
                             },
-                            colors = MenuDefaults.itemColors(textColor = Color(0xFFE2E8F0))
+                            colors = MenuDefaults.itemColors(textColor = Color(0xFFE5E5E5))
                         )
                     }
                 }
@@ -505,8 +505,8 @@ private fun InstancesHeader(
             // Import Button
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = Color(0xFF161923),
-                border = BorderStroke(1.dp, Color(0xFF2E364A)),
+                color = Color(0xFF161616),
+                border = BorderStroke(1.dp, Color(0xFF333333)),
                 modifier = Modifier
                     .height(38.dp)
                     .clip(RoundedCornerShape(8.dp))
@@ -521,12 +521,12 @@ private fun InstancesHeader(
                     Icon(
                         imageVector = Icons.Default.FileDownload,
                         contentDescription = "Import",
-                        tint = Color(0xFFCBD5E1),
+                        tint = Color(0xFFD4D4D4),
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
                         text = "Import",
-                        color = Color(0xFFCBD5E1),
+                        color = Color(0xFFD4D4D4),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -536,7 +536,7 @@ private fun InstancesHeader(
             // Create Instance CTA
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = Color(0xFF8B5CF6),
+                color = Color(0xFFFFFFFF),
                 modifier = Modifier
                     .height(38.dp)
                     .clip(RoundedCornerShape(8.dp))
@@ -577,8 +577,8 @@ private fun SearchBox(
 ) {
     Surface(
         shape = RoundedCornerShape(8.dp),
-        color = Color(0xFF10131B),
-        border = BorderStroke(1.dp, if (query.isNotEmpty()) Color(0xFF8B5CF6) else Color(0xFF2E364A)),
+        color = Color(0xFF101010),
+        border = BorderStroke(1.dp, if (query.isNotEmpty()) Color(0xFFFFFFFF) else Color(0xFF333333)),
         modifier = modifier.height(38.dp)
     ) {
         Row(
@@ -588,7 +588,7 @@ private fun SearchBox(
             Icon(
                 imageVector = Icons.Default.Search,
                 contentDescription = null,
-                tint = Color(0xFF64748B),
+                tint = Color(0xFF737373),
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -599,7 +599,7 @@ private fun SearchBox(
                 if (query.isEmpty()) {
                     Text(
                         text = "Search instances...",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 13.sp
                     )
                 }
@@ -608,11 +608,11 @@ private fun SearchBox(
                     onValueChange = onQueryChange,
                     singleLine = true,
                     textStyle = TextStyle(
-                        color = Color(0xFFF8FAFC),
+                        color = Color(0xFFF5F5F5),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Normal
                     ),
-                    cursorBrush = SolidColor(Color(0xFF8B5CF6)),
+                    cursorBrush = SolidColor(Color(0xFFFFFFFF)),
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -620,7 +620,7 @@ private fun SearchBox(
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = "Clear",
-                    tint = Color(0xFF94A3B8),
+                    tint = Color(0xFFA3A3A3),
                     modifier = Modifier
                         .size(16.dp)
                         .clip(CircleShape)
@@ -659,8 +659,8 @@ private fun InstanceCard(
     val borderColor by animateColorAsState(
         targetValue = when {
             isRunning -> Color(0xFF10B981)
-            isHovered -> Color(0xFF6366F1)
-            else -> Color(0xFF1E2332)
+            isHovered -> Color(0xFFFFFFFF)
+            else -> Color(0xFF242424)
         },
         animationSpec = tween(150)
     )
@@ -672,7 +672,7 @@ private fun InstanceCard(
 
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = Color(0xFF10131B),
+        color = Color(0xFF101010),
         border = BorderStroke(1.dp, borderColor),
         modifier = Modifier
             .fillMaxWidth()
@@ -693,8 +693,8 @@ private fun InstanceCard(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                Color(0xFF1A1F2E),
-                                Color(0xFF131722)
+                                Color(0xFF222222),
+                                Color(0xFF141414)
                             )
                         )
                     )
@@ -705,7 +705,7 @@ private fun InstanceCard(
                         .fillMaxSize()
                         .background(
                             Brush.radialGradient(
-                                colors = listOf(Color(0x158B5CF6), Color.Transparent),
+                                colors = listOf(Color(0x12FFFFFF), Color.Transparent),
                                 radius = 240f
                             )
                         )
@@ -760,11 +760,11 @@ private fun InstanceCard(
                     Surface(
                         shape = RoundedCornerShape(6.dp),
                         color = Color(0x55000000),
-                        border = BorderStroke(1.dp, Color(0xFF2E364A))
+                        border = BorderStroke(1.dp, Color(0xFF333333))
                     ) {
                         Text(
                             text = instance.loaderType.name,
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFD4D4D4),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -812,7 +812,7 @@ private fun InstanceCard(
                             Icon(
                                 imageVector = Icons.Default.MoreVert,
                                 contentDescription = "More Actions",
-                                tint = Color(0xFFCBD5E1),
+                                tint = Color(0xFFD4D4D4),
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -821,8 +821,8 @@ private fun InstanceCard(
                             expanded = isMenuOpen,
                             onDismissRequest = { isMenuOpen = false },
                             modifier = Modifier
-                                .background(Color(0xFF161923))
-                                .border(1.dp, Color(0xFF2E364A), RoundedCornerShape(8.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF333333), RoundedCornerShape(8.dp))
                         ) {
                             DropdownMenuItem(
                                 text = { Text(if (isRunning) "Stop Instance" else "Play Instance", color = if (isRunning) Color(0xFFEF4444) else Color(0xFF10B981)) },
@@ -839,40 +839,40 @@ private fun InstanceCard(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Open Details / Workspace", color = Color(0xFFF8FAFC)) },
-                                leadingIcon = { Icon(Icons.Default.GridView, null, tint = Color(0xFF94A3B8)) },
+                                text = { Text("Open Details / Workspace", color = Color(0xFFF5F5F5)) },
+                                leadingIcon = { Icon(Icons.Default.GridView, null, tint = Color(0xFFA3A3A3)) },
                                 onClick = {
                                     isMenuOpen = false
                                     onOpenDetails()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Edit Configuration", color = Color(0xFFF8FAFC)) },
-                                leadingIcon = { Icon(Icons.Default.Edit, null, tint = Color(0xFF94A3B8)) },
+                                text = { Text("Edit Configuration", color = Color(0xFFF5F5F5)) },
+                                leadingIcon = { Icon(Icons.Default.Edit, null, tint = Color(0xFFA3A3A3)) },
                                 onClick = {
                                     isMenuOpen = false
                                     onEdit()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Duplicate Instance", color = Color(0xFFF8FAFC)) },
-                                leadingIcon = { Icon(Icons.Default.ContentCopy, null, tint = Color(0xFF94A3B8)) },
+                                text = { Text("Duplicate Instance", color = Color(0xFFF5F5F5)) },
+                                leadingIcon = { Icon(Icons.Default.ContentCopy, null, tint = Color(0xFFA3A3A3)) },
                                 onClick = {
                                     isMenuOpen = false
                                     onDuplicate()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Export Modpack (.mrpack)", color = Color(0xFFF8FAFC)) },
-                                leadingIcon = { Icon(Icons.Default.FileDownload, null, tint = Color(0xFF94A3B8)) },
+                                text = { Text("Export Modpack (.mrpack)", color = Color(0xFFF5F5F5)) },
+                                leadingIcon = { Icon(Icons.Default.FileDownload, null, tint = Color(0xFFA3A3A3)) },
                                 onClick = {
                                     isMenuOpen = false
                                     onExport()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Open Folder", color = Color(0xFFF8FAFC)) },
-                                leadingIcon = { Icon(Icons.Default.FolderOpen, null, tint = Color(0xFF94A3B8)) },
+                                text = { Text("Open Folder", color = Color(0xFFF5F5F5)) },
+                                leadingIcon = { Icon(Icons.Default.FolderOpen, null, tint = Color(0xFFA3A3A3)) },
                                 onClick = {
                                     isMenuOpen = false
                                     onOpenFolder()
@@ -901,7 +901,7 @@ private fun InstanceCard(
                     text = instance.name,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFFF8FAFC),
+                    color = Color(0xFFF5F5F5),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -911,7 +911,7 @@ private fun InstanceCard(
                 Text(
                     text = "Minecraft ${instance.minecraftVersion}",
                     fontSize = 12.sp,
-                    color = Color(0xFF94A3B8)
+                    color = Color(0xFFA3A3A3)
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -923,12 +923,12 @@ private fun InstanceCard(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = Color(0xFF161923),
-                        border = BorderStroke(1.dp, Color(0xFF242C3E))
+                        color = Color(0xFF161616),
+                        border = BorderStroke(1.dp, Color(0xFF292929))
                     ) {
                         Text(
                             text = "${instance.maxMemoryMb / 1024} GB RAM",
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFD4D4D4),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -937,12 +937,12 @@ private fun InstanceCard(
 
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = Color(0xFF161923),
-                        border = BorderStroke(1.dp, Color(0xFF242C3E))
+                        color = Color(0xFF161616),
+                        border = BorderStroke(1.dp, Color(0xFF292929))
                     ) {
                         Text(
                             text = if (instance.javaPath.isNullOrBlank()) "Auto Java" else "Custom Java",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -968,7 +968,7 @@ private fun InstanceCard(
                     // Last played status
                     Text(
                         text = formatLastPlayed(instance.lastPlayedAt),
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Normal
                     )
@@ -976,7 +976,7 @@ private fun InstanceCard(
                     // Dedicated PLAY / STOP Button
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = if (isRunning) Color(0xFFEF4444) else Color(0xFF8B5CF6),
+                        color = if (isRunning) Color(0xFFEF4444) else Color(0xFFFFFFFF),
                         modifier = Modifier
                             .height(30.dp)
                             .clip(RoundedCornerShape(6.dp))
@@ -991,12 +991,12 @@ private fun InstanceCard(
                             Icon(
                                 imageVector = if (isRunning) Icons.Default.Stop else Icons.Default.PlayArrow,
                                 contentDescription = if (isRunning) "Stop" else "Play",
-                                tint = Color.White,
+                                tint = if (isRunning) Color.White else Color(0xFF080808),
                                 modifier = Modifier.size(15.dp)
                             )
                             Text(
                                 text = if (isRunning) "STOP" else "PLAY",
-                                color = Color.White,
+                                color = if (isRunning) Color.White else Color(0xFF080808),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -1028,15 +1028,15 @@ private fun EmptyInstancesState(
         ) {
             Surface(
                 shape = CircleShape,
-                color = Color(0xFF161923),
-                border = BorderStroke(1.dp, Color(0xFF2E364A)),
+                color = Color(0xFF161616),
+                border = BorderStroke(1.dp, Color(0xFF333333)),
                 modifier = Modifier.size(76.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.Default.GridView,
                         contentDescription = null,
-                        tint = Color(0xFF8B5CF6),
+                        tint = Color(0xFFFFFFFF),
                         modifier = Modifier.size(36.dp)
                     )
                 }
@@ -1048,7 +1048,7 @@ private fun EmptyInstancesState(
                 text = "No Minecraft Instances Yet",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFFF8FAFC)
+                color = Color(0xFFF5F5F5)
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -1056,7 +1056,7 @@ private fun EmptyInstancesState(
             Text(
                 text = "Create a clean Minecraft environment or import an existing modpack (.mrpack) from Modrinth or CurseForge.",
                 fontSize = 13.sp,
-                color = Color(0xFF94A3B8),
+                color = Color(0xFFA3A3A3),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 lineHeight = 19.sp
             )
@@ -1068,8 +1068,8 @@ private fun EmptyInstancesState(
             ) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = Color(0xFF161923),
-                    border = BorderStroke(1.dp, Color(0xFF2E364A)),
+                    color = Color(0xFF161616),
+                    border = BorderStroke(1.dp, Color(0xFF333333)),
                     modifier = Modifier
                         .height(40.dp)
                         .clip(RoundedCornerShape(8.dp))
@@ -1084,12 +1084,12 @@ private fun EmptyInstancesState(
                         Icon(
                             imageVector = Icons.Default.FileDownload,
                             contentDescription = null,
-                            tint = Color(0xFFCBD5E1),
+                            tint = Color(0xFFD4D4D4),
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
                             text = "Import Modpack",
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFD4D4D4),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -1098,7 +1098,7 @@ private fun EmptyInstancesState(
 
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = Color(0xFF8B5CF6),
+                    color = Color(0xFFFFFFFF),
                     modifier = Modifier
                         .height(40.dp)
                         .clip(RoundedCornerShape(8.dp))
@@ -1150,15 +1150,15 @@ private fun NoMatchesState(
         ) {
             Surface(
                 shape = CircleShape,
-                color = Color(0xFF161923),
-                border = BorderStroke(1.dp, Color(0xFF2E364A)),
+                color = Color(0xFF161616),
+                border = BorderStroke(1.dp, Color(0xFF333333)),
                 modifier = Modifier.size(64.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.Default.Search,
                         contentDescription = null,
-                        tint = Color(0xFF64748B),
+                        tint = Color(0xFF737373),
                         modifier = Modifier.size(28.dp)
                     )
                 }
@@ -1170,7 +1170,7 @@ private fun NoMatchesState(
                 text = "No matching instances found",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFFF8FAFC)
+                color = Color(0xFFF5F5F5)
             )
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -1185,7 +1185,7 @@ private fun NoMatchesState(
             Text(
                 text = reason,
                 fontSize = 13.sp,
-                color = Color(0xFF94A3B8),
+                color = Color(0xFFA3A3A3),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
 
@@ -1193,8 +1193,8 @@ private fun NoMatchesState(
 
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = Color(0xFF161923),
-                border = BorderStroke(1.dp, Color(0xFF2E364A)),
+                color = Color(0xFF161616),
+                border = BorderStroke(1.dp, Color(0xFF333333)),
                 modifier = Modifier
                     .height(36.dp)
                     .clip(RoundedCornerShape(8.dp))
@@ -1209,12 +1209,12 @@ private fun NoMatchesState(
                     Icon(
                         imageVector = Icons.Default.Refresh,
                         contentDescription = null,
-                        tint = Color(0xFF8B5CF6),
+                        tint = Color(0xFFFFFFFF),
                         modifier = Modifier.size(14.dp)
                     )
                     Text(
                         text = "Reset All Filters",
-                        color = Color(0xFFF8FAFC),
+                        color = Color(0xFFF5F5F5),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -1245,8 +1245,8 @@ private fun DeleteInstanceDialog(
         ) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = Color(0xFF161923),
-                border = BorderStroke(1.dp, Color(0xFF2E364A)),
+                color = Color(0xFF161616),
+                border = BorderStroke(1.dp, Color(0xFF333333)),
                 modifier = Modifier
                     .width(440.dp)
                     .clip(RoundedCornerShape(16.dp))
@@ -1278,12 +1278,12 @@ private fun DeleteInstanceDialog(
                                 text = "Delete Instance?",
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFFF8FAFC)
+                                color = Color(0xFFF5F5F5)
                             )
                             Text(
                                 text = "This action cannot be undone",
                                 fontSize = 12.sp,
-                                color = Color(0xFF94A3B8)
+                                color = Color(0xFFA3A3A3)
                             )
                         }
                     }
@@ -1294,7 +1294,7 @@ private fun DeleteInstanceDialog(
                         text = "Are you sure you want to delete \"${instance.name}\"?",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFFE2E8F0)
+                        color = Color(0xFFE5E5E5)
                     )
 
                     Spacer(modifier = Modifier.height(6.dp))
@@ -1302,7 +1302,7 @@ private fun DeleteInstanceDialog(
                     Text(
                         text = "All associated world saves, installed mods, configs, screenshots, and logs will be permanently deleted from your drive.",
                         fontSize = 13.sp,
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         lineHeight = 18.sp
                     )
 
@@ -1314,8 +1314,8 @@ private fun DeleteInstanceDialog(
                     ) {
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = Color(0xFF10131B),
-                            border = BorderStroke(1.dp, Color(0xFF2E364A)),
+                            color = Color(0xFF101010),
+                            border = BorderStroke(1.dp, Color(0xFF333333)),
                             modifier = Modifier
                                 .height(38.dp)
                                 .clip(RoundedCornerShape(8.dp))
@@ -1328,7 +1328,7 @@ private fun DeleteInstanceDialog(
                             ) {
                                 Text(
                                     text = "Cancel",
-                                    color = Color(0xFFCBD5E1),
+                                    color = Color(0xFFD4D4D4),
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium
                                 )

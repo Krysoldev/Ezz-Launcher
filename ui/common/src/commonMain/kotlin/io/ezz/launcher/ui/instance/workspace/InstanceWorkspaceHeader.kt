@@ -83,12 +83,12 @@ fun InstanceWorkspaceHeader(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color(0xFF131722),
-                        Color(0xFF080A0F)
+                        Color(0xFF141414),
+                        Color(0xFF0A0A0A)
                     )
                 )
             )
-            .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp))
+            .border(1.dp, Color(0xFF242424), RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp))
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
@@ -105,8 +105,8 @@ fun InstanceWorkspaceHeader(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(if (isBackHovered) Color(0xFF1B1F2C) else Color(0xFF10131A))
-                    .border(1.dp, Color(0xFF262C3F), RoundedCornerShape(8.dp))
+                    .background(if (isBackHovered) Color(0xFF242424) else Color(0xFF101010))
+                    .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(8.dp))
                     .clickable(
                         interactionSource = backInteraction,
                         indication = null,
@@ -119,12 +119,12 @@ fun InstanceWorkspaceHeader(
                 Icon(
                     imageVector = Icons.Default.ArrowBack,
                     contentDescription = "Back",
-                    tint = Color(0xFF94A3B8),
+                    tint = Color(0xFFA3A3A3),
                     modifier = Modifier.size(15.dp)
                 )
                 Text(
                     text = "All Instances",
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE5E5E5),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -139,8 +139,8 @@ fun InstanceWorkspaceHeader(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF8B5CF6).copy(alpha = 0.15f))
-                            .border(1.dp, Color(0xFF8B5CF6).copy(alpha = 0.4f), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF1C1C1C))
+                            .border(1.dp, Color(0xFF3A3A3A), RoundedCornerShape(8.dp))
                             .clickable { onOpenActivityDrawer() }
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
@@ -149,13 +149,13 @@ fun InstanceWorkspaceHeader(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             CircularProgressIndicator(
-                                color = Color(0xFF8B5CF6),
+                                color = Color.White,
                                 strokeWidth = 2.dp,
                                 modifier = Modifier.size(12.dp)
                             )
                             Text(
                                 text = "$activeDownloadsCount downloading",
-                                color = Color(0xFFC4B5FD),
+                                color = Color(0xFFF5F5F5),
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -178,8 +178,8 @@ fun InstanceWorkspaceHeader(
                         modifier = Modifier
                             .size(32.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF10131A))
-                            .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF101010))
+                            .border(1.dp, Color(0xFF242424), RoundedCornerShape(8.dp))
                             .clickable(
                                 interactionSource = menuInteraction,
                                 indication = null,
@@ -190,7 +190,7 @@ fun InstanceWorkspaceHeader(
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "Options",
-                            tint = Color(0xFF94A3B8),
+                            tint = Color(0xFFA3A3A3),
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -251,7 +251,7 @@ fun InstanceWorkspaceHeader(
                             modifier = Modifier
                                 .size(24.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFF141824))
+                                .background(Color(0xFF161616))
                                 .clickable(
                                     interactionSource = renameInteraction,
                                     indication = null,
@@ -262,7 +262,7 @@ fun InstanceWorkspaceHeader(
                             Icon(
                                 imageVector = Icons.Default.DriveFileRenameOutline,
                                 contentDescription = "Rename",
-                                tint = Color(0xFF94A3B8),
+                                tint = Color(0xFFA3A3A3),
                                 modifier = Modifier.size(13.dp)
                             )
                         }
@@ -273,7 +273,7 @@ fun InstanceWorkspaceHeader(
                             modifier = Modifier
                                 .size(24.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFF141824))
+                                .background(Color(0xFF161616))
                                 .clickable(
                                     interactionSource = starInteraction,
                                     indication = null,
@@ -284,7 +284,7 @@ fun InstanceWorkspaceHeader(
                             Icon(
                                 imageVector = if (instance.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                 contentDescription = "Favorite",
-                                tint = if (instance.isFavorite) Color(0xFFEF4444) else Color(0xFF64748B),
+                                tint = if (instance.isFavorite) Color(0xFFEF4444) else Color(0xFF737373),
                                 modifier = Modifier.size(14.dp)
                             )
                         }
@@ -299,14 +299,14 @@ fun InstanceWorkspaceHeader(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color(0xFF141722))
-                                .border(1.dp, Color(0xFF262C3F), RoundedCornerShape(4.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 7.dp, vertical = 3.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = instance.minecraftVersion,
-                                color = Color(0xFFCBD5E1),
+                                color = Color(0xFFD4D4D4),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace
@@ -342,20 +342,20 @@ fun InstanceWorkspaceHeader(
                             Row(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(Color(0x228B5CF6))
-                                    .border(1.dp, Color(0x448B5CF6), RoundedCornerShape(6.dp))
+                                    .background(Color(0xFF1C1C1C))
+                                    .border(1.dp, Color(0xFF3A3A3A), RoundedCornerShape(6.dp))
                                     .padding(horizontal = 8.dp, vertical = 3.dp),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 CircularProgressIndicator(
-                                    color = Color(0xFF8B5CF6),
+                                    color = Color.White,
                                     modifier = Modifier.size(10.dp),
                                     strokeWidth = 1.5.dp
                                 )
                                 Text(
                                     text = "LAUNCHING...",
-                                    color = Color(0xFF8B5CF6),
+                                    color = Color.White,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = FontFamily.Monospace

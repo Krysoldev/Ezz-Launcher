@@ -101,7 +101,7 @@ fun InstanceArtworkIcon(
         )
         .border(
             1.dp,
-            if (isEditable && isHovered) Color(0xFF8B5CF6) else Color(0xFF2B2B33),
+            if (isEditable && isHovered) Color(0xFFFFFFFF) else Color(0xFF2E2E2E),
             RoundedCornerShape(cornerRadius)
         )
         .then(
@@ -320,7 +320,7 @@ fun InstanceMetadataRow(
             maxLines = 1,
             softWrap = false
         )
-        Text(text = "•", color = Color(0xFF52525B), fontSize = fontSize, maxLines = 1, softWrap = false)
+        Text(text = "•", color = Color(0xFF737373), fontSize = fontSize, maxLines = 1, softWrap = false)
         Text(
             text = loaderText,
             color = Color.White,
@@ -329,7 +329,7 @@ fun InstanceMetadataRow(
             maxLines = 1,
             softWrap = false
         )
-        Text(text = "•", color = Color(0xFF52525B), fontSize = fontSize, maxLines = 1, softWrap = false)
+        Text(text = "•", color = Color(0xFF737373), fontSize = fontSize, maxLines = 1, softWrap = false)
         Text(
             text = javaText,
             color = Color(0xFFA1A1AA),
@@ -337,17 +337,17 @@ fun InstanceMetadataRow(
             maxLines = 1,
             softWrap = false
         )
-        Text(text = "•", color = Color(0xFF52525B), fontSize = fontSize, maxLines = 1, softWrap = false)
+        Text(text = "•", color = Color(0xFF737373), fontSize = fontSize, maxLines = 1, softWrap = false)
         Text(
             text = ramText,
-            color = Color(0xFF94A3B8),
+            color = Color(0xFFA3A3A3),
             fontSize = fontSize,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             softWrap = false
         )
         if (modCount != null && modCount > 0) {
-            Text(text = "•", color = Color(0xFF52525B), fontSize = fontSize, maxLines = 1, softWrap = false)
+            Text(text = "•", color = Color(0xFF737373), fontSize = fontSize, maxLines = 1, softWrap = false)
             Text(
                 text = "$modCount\u00A0${if (modCount == 1) "Mod" else "Mods"}",
                 color = Color.White,

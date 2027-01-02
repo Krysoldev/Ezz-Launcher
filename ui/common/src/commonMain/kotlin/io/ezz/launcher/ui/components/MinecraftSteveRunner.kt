@@ -221,16 +221,16 @@ fun LaunchProgressTrack(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF131122))
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color(0xFF121212))
             .border(
                 1.dp,
                 when {
-                    hasError -> Color(0xFFEF4444).copy(alpha = 0.6f)
-                    isDisplayFinished -> Color(0xFF10B981).copy(alpha = 0.6f)
-                    else -> Color(0xFF2F2648)
+                    hasError -> Color(0xFFEF4444).copy(alpha = 0.55f)
+                    isDisplayFinished -> Color(0xFF22C55E).copy(alpha = 0.55f)
+                    else -> Color(0xFF292929)
                 },
-                RoundedCornerShape(12.dp)
+                RoundedCornerShape(10.dp)
             )
             .padding(horizontal = 18.dp, vertical = 14.dp)
     ) {
@@ -252,19 +252,14 @@ fun LaunchProgressTrack(
                     // Status Beacon Dot
                     Box(
                         modifier = Modifier
-                            .size(10.dp)
+                            .size(8.dp)
                             .clip(CircleShape)
                             .background(
                                 when {
                                     hasError -> Color(0xFFEF4444)
-                                    isDisplayFinished -> Color(0xFF10B981)
-                                    else -> Color(0xFFA78BFA)
+                                    isDisplayFinished -> Color(0xFF22C55E)
+                                    else -> Color.White
                                 }
-                            )
-                            .shadow(
-                                elevation = 6.dp,
-                                shape = CircleShape,
-                                ambientColor = if (isDisplayFinished) Color(0xFF10B981) else Color(0xFFA78BFA)
                             )
                     )
 
@@ -292,7 +287,7 @@ fun LaunchProgressTrack(
 
                         Text(
                             text = if (isDisplayFinished) "Ready! Have fun playing." else progressState.status.ifBlank { "Processing..." },
-                            color = if (isDisplayFinished) Color(0xFF34D399) else Color(0xFF94A3B8),
+                            color = if (isDisplayFinished) Color(0xFF4ADE80) else Color(0xFFA3A3A3),
                             fontSize = 11.5.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -309,8 +304,8 @@ fun LaunchProgressTrack(
                         text = if (progressState.isIndeterminate && !isDisplayFinished) "" else "$displayPercentage%",
                         color = when {
                             hasError -> Color(0xFFEF4444)
-                            isDisplayFinished -> Color(0xFF10B981)
-                            else -> Color(0xFFA78BFA)
+                            isDisplayFinished -> Color(0xFF22C55E)
+                            else -> Color.White
                         },
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Black,
@@ -323,15 +318,15 @@ fun LaunchProgressTrack(
                             modifier = Modifier
                                 .size(28.dp)
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFF221A36))
-                                .border(1.dp, Color(0xFF3B2E5C), RoundedCornerShape(6.dp))
+                                .background(Color(0xFF1C1C1C))
+                                .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(6.dp))
                                 .clickable(onClick = onCancel),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
                                 contentDescription = "Cancel Launch",
-                                tint = Color(0xFFCBD5E1),
+                                tint = Color(0xFFD4D4D4),
                                 modifier = Modifier.size(15.dp)
                             )
                         }
@@ -359,8 +354,8 @@ fun LaunchProgressTrack(
                         .height(7.dp)
                         .align(Alignment.BottomStart)
                         .clip(RoundedCornerShape(3.5.dp))
-                        .background(Color(0xFF1B1629))
-                        .border(1.dp, Color(0xFF2E2442), RoundedCornerShape(3.5.dp))
+                        .background(Color(0xFF1C1C1C))
+                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(3.5.dp))
                 ) {
                     // Filled Track Progress Line
                     val fillFraction = effectiveProgress.coerceIn(0f, 1f)
@@ -404,7 +399,7 @@ fun LaunchProgressTrack(
                     Icon(
                         imageVector = Icons.Default.SportsScore,
                         contentDescription = "Finish Line",
-                        tint = if (isDisplayFinished) Color(0xFF10B981) else Color(0xFF64748B),
+                        tint = if (isDisplayFinished) Color(0xFF10B981) else Color(0xFF737373),
                         modifier = Modifier.size(22.dp)
                     )
                 }

@@ -65,7 +65,7 @@ fun ConsoleScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF07080A))
+            .background(Color(0xFF080808))
             .padding(26.dp)
     ) {
         // Header
@@ -91,7 +91,7 @@ fun ConsoleScreen(
                 }
                 Text(
                     text = "Live STDOUT and STDERR stream from Minecraft process execution",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 12.sp
                 )
             }
@@ -131,15 +131,15 @@ fun ConsoleScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFF0A0C12))
-                .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(10.dp))
+                .background(Color(0xFF0C0C0C))
+                .border(1.dp, Color(0xFF242424), RoundedCornerShape(10.dp))
                 .padding(14.dp)
         ) {
             if (logs.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
                         text = "No logs yet. Launch an instance to view live output stream.",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 12.sp
                     )
                 }
@@ -151,9 +151,9 @@ fun ConsoleScreen(
                     items(logs) { log ->
                         val logColor = when {
                             log.isError -> Color(0xFFEF4444)
-                            log.message.startsWith("===") -> Color(0xFFA5B4FC)
+                            log.message.startsWith("===") -> Color(0xFFD4D4D4)
                             log.message.contains("WARN", ignoreCase = true) -> Color(0xFFF59E0B)
-                            else -> Color(0xFFCBD5E1)
+                            else -> Color(0xFFD4D4D4)
                         }
                         Text(
                             text = log.message,

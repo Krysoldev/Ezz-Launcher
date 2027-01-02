@@ -139,8 +139,8 @@ fun ModInspectDialog(
                     .width(780.dp)
                     .height(600.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(12.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(12.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -186,7 +186,7 @@ fun ModInspectDialog(
                                         if (projectHit.author.isNotBlank()) {
                                             Text(
                                                 text = "by ${projectHit.author}",
-                                                color = Color(0xFF94A3B8),
+                                                color = Color(0xFFA3A3A3),
                                                 fontSize = 12.sp
                                             )
                                         }
@@ -200,10 +200,10 @@ fun ModInspectDialog(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                                         ) {
-                                            Icon(Icons.Default.Download, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(13.dp))
+                                            Icon(Icons.Default.Download, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(13.dp))
                                             Text(
                                                 text = "${projectHit.downloads} downloads",
-                                                color = Color(0xFF94A3B8),
+                                                color = Color(0xFFA3A3A3),
                                                 fontSize = 11.5.sp,
                                                 fontWeight = FontWeight.Medium
                                             )
@@ -213,10 +213,10 @@ fun ModInspectDialog(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                                         ) {
-                                            Icon(Icons.Default.Favorite, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(13.dp))
+                                            Icon(Icons.Default.Favorite, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(13.dp))
                                             Text(
                                                 text = "${projectHit.follows} followers",
-                                                color = Color(0xFF94A3B8),
+                                                color = Color(0xFFA3A3A3),
                                                 fontSize = 11.5.sp,
                                                 fontWeight = FontWeight.Medium
                                             )
@@ -232,7 +232,7 @@ fun ModInspectDialog(
                                 Icon(
                                     imageVector = Icons.Default.Close,
                                     contentDescription = "Close",
-                                    tint = Color(0xFF94A3B8),
+                                    tint = Color(0xFFA3A3A3),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -248,11 +248,11 @@ fun ModInspectDialog(
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(4.dp))
-                                            .background(Color(0xFF141720))
-                                            .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                            .background(Color(0xFF161616))
+                                            .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                             .padding(horizontal = 7.dp, vertical = 3.dp)
                                     ) {
-                                        Text(cat, color = Color(0xFFCBD5E1), fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
+                                        Text(cat, color = Color(0xFFD4D4D4), fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
@@ -263,8 +263,8 @@ fun ModInspectDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                                 .padding(3.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
@@ -274,7 +274,7 @@ fun ModInspectDialog(
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(6.dp))
-                                        .background(if (isSelected) Color(0xFF1A1E29) else Color.Transparent)
+                                        .background(if (isSelected) Color(0xFF222222) else Color.Transparent)
                                         .border(1.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
                                         .clickable { activeTab = tab }
                                         .padding(vertical = 6.dp),
@@ -282,7 +282,7 @@ fun ModInspectDialog(
                                 ) {
                                     Text(
                                         text = tab.label,
-                                        color = if (isSelected) Color.White else Color(0xFF94A3B8),
+                                        color = if (isSelected) Color.White else Color(0xFFA3A3A3),
                                         fontSize = 12.sp,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                     )
@@ -299,8 +299,8 @@ fun ModInspectDialog(
                             .weight(1f)
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                             .padding(14.dp)
                     ) {
                         when (activeTab) {
@@ -318,7 +318,7 @@ fun ModInspectDialog(
                                     )
                                     Text(
                                         text = projectHit.description.ifBlank { "No summary available for this project." },
-                                        color = Color(0xFFCBD5E1),
+                                        color = Color(0xFFD4D4D4),
                                         fontSize = 13.sp,
                                         lineHeight = 19.sp
                                     )
@@ -331,7 +331,7 @@ fun ModInspectDialog(
                                     )
                                     Text(
                                         text = "• Client side: ${projectHit.clientSide}\n• Server side: ${projectHit.serverSide}",
-                                        color = Color(0xFF94A3B8),
+                                        color = Color(0xFFA3A3A3),
                                         fontSize = 12.sp,
                                         lineHeight = 18.sp
                                     )
@@ -345,7 +345,7 @@ fun ModInspectDialog(
                                     }
                                 } else if (versions.isEmpty()) {
                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text("No compatible versions found for this instance.", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                                        Text("No compatible versions found for this instance.", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                                     }
                                 } else {
                                     LazyColumn(
@@ -367,7 +367,7 @@ fun ModInspectDialog(
                             ModInspectTab.SCREENSHOTS -> {
                                 if (projectHit.gallery.isEmpty()) {
                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text("No screenshots provided for this mod.", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                                        Text("No screenshots provided for this mod.", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                                     }
                                 } else {
                                     LazyColumn(
@@ -380,8 +380,8 @@ fun ModInspectDialog(
                                                     .fillMaxWidth()
                                                     .height(200.dp)
                                                     .clip(RoundedCornerShape(8.dp))
-                                                    .background(Color(0xFF101318))
-                                                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                                                    .background(Color(0xFF101010))
+                                                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                                             ) {
                                                 ModrinthAsyncImage(
                                                     url = galleryUrl,
@@ -466,8 +466,8 @@ private fun VersionRowItem(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(6.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(6.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(6.dp))
             .padding(10.dp)
     ) {
         Row(
@@ -484,7 +484,7 @@ private fun VersionRowItem(
                 )
                 Text(
                     text = "MC: ${version.gameVersions.joinToString(", ")} • ${version.loaders.joinToString(", ") { it.uppercase() }}",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.sp
                 )
             }

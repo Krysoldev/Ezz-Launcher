@@ -165,7 +165,7 @@ fun AdminManagerScreen(
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = "Operator identity: KrysolDev (Microsoft Authenticated • Canonical UUID Enforced)",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.sp
                 )
             }
@@ -217,7 +217,7 @@ fun AdminManagerScreen(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Dismiss",
-                        tint = Color(0xFF94A3B8),
+                        tint = Color(0xFFA3A3A3),
                         modifier = Modifier.size(16.dp).clickable { viewModel.clearAdminActionStatus() }
                     )
                 }
@@ -284,7 +284,7 @@ private fun AdminOverviewTab(
                 value = "${stats.totalReleases}",
                 subtext = "Published builds on GitHub",
                 icon = Icons.Default.NewReleases,
-                accentColor = Color(0xFF6366F1),
+                accentColor = Color(0xFFFFFFFF),
                 modifier = Modifier.weight(1f),
                 onClick = { onNavigateToTab(AdminManagerTab.RELEASES) }
             )
@@ -304,7 +304,7 @@ private fun AdminOverviewTab(
         EzzCard(
             modifier = Modifier.fillMaxWidth(),
             variant = EzzCardVariant.SURFACE,
-            borderColor = Color(0xFF1E2638)
+            borderColor = Color(0xFF292929)
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Row(
@@ -355,7 +355,7 @@ private fun AdminOverviewTab(
             EzzCard(
                 modifier = Modifier.weight(1f),
                 variant = EzzCardVariant.OUTLINED,
-                borderColor = Color(0xFF1E222D)
+                borderColor = Color(0xFF242424)
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     Row(
@@ -365,7 +365,7 @@ private fun AdminOverviewTab(
                     ) {
                         Text(
                             text = "LATEST WINDOWS RELEASE",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -391,7 +391,7 @@ private fun AdminOverviewTab(
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = latest.releaseNotes ?: "No release notes provided.",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 12.sp,
                             maxLines = 3,
                             overflow = TextOverflow.Ellipsis
@@ -404,7 +404,7 @@ private fun AdminOverviewTab(
                     } else {
                         Text(
                             text = "No releases currently found on GitHub.",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 12.sp
                         )
                     }
@@ -427,7 +427,7 @@ private fun AdminMetricCard(
     EzzCard(
         modifier = modifier,
         variant = EzzCardVariant.SURFACE,
-        borderColor = Color(0xFF1E222D),
+        borderColor = Color(0xFF242424),
         onClick = onClick
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -438,7 +438,7 @@ private fun AdminMetricCard(
             ) {
                 Text(
                     text = title,
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 10.5.sp,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 0.5.sp
@@ -472,7 +472,7 @@ private fun AdminMetricCard(
 
             Text(
                 text = subtext,
-                color = Color(0xFF64748B),
+                color = Color(0xFF737373),
                 fontSize = 11.sp
             )
         }
@@ -482,7 +482,7 @@ private fun AdminMetricCard(
 @Composable
 private fun AdminSessionDetail(label: String, value: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
-        Text(text = label, color = Color(0xFF64748B), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+        Text(text = label, color = Color(0xFF737373), fontSize = 10.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(3.dp))
         Text(text = value, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
@@ -536,7 +536,7 @@ private fun AdminReleasesTab(
                 value = if (latestRelease != null) "v${latestRelease.version}" else "None",
                 subtext = if (latestRelease != null) "User update target" else "No release found",
                 icon = Icons.Default.CloudDone,
-                accentColor = Color(0xFF6366F1),
+                accentColor = Color(0xFFFFFFFF),
                 modifier = Modifier.weight(1f),
                 onClick = {}
             )
@@ -546,7 +546,7 @@ private fun AdminReleasesTab(
                 value = "${gitHubReleases.size} Builds",
                 subtext = "Krysoldev/Ezz-Launcher",
                 icon = Icons.Default.CloudUpload,
-                accentColor = Color(0xFF38BDF8),
+                accentColor = Color(0xFFE5E5E5),
                 modifier = Modifier.weight(1f),
                 onClick = {}
             )
@@ -603,15 +603,15 @@ private fun AdminReleasesTab(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color(0xFF0F1218), RoundedCornerShape(6.dp))
+                .background(Color(0xFF121212), RoundedCornerShape(6.dp))
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("VERSION & TITLE", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(2.2f))
-            Text("HOST & STATUS", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1.8f))
-            Text("ARTIFACTS", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(2f))
-            Text("PUBLISHED AT", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1.5f))
-            Text("ACTIONS", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(2.2f))
+            Text("VERSION & TITLE", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(2.2f))
+            Text("HOST & STATUS", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1.8f))
+            Text("ARTIFACTS", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(2f))
+            Text("PUBLISHED AT", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1.5f))
+            Text("ACTIONS", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(2.2f))
         }
 
         // List Content
@@ -653,7 +653,7 @@ private fun AdminReleasesTab(
                         EzzCard(
                             modifier = Modifier.fillMaxWidth(),
                             variant = EzzCardVariant.OUTLINED,
-                            borderColor = if (isLatestTag) Color(0xFF1E3A2F) else Color(0xFF1A1E29)
+                            borderColor = if (isLatestTag) Color(0xFF1E3A2F) else Color(0xFF222222)
                         ) {
                             Row(
                                 modifier = Modifier
@@ -681,7 +681,7 @@ private fun AdminReleasesTab(
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = gh.name ?: "Release ${gh.tagName}",
-                                        color = Color(0xFF94A3B8),
+                                        color = Color(0xFFA3A3A3),
                                         fontSize = 11.5.sp,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
@@ -704,14 +704,14 @@ private fun AdminReleasesTab(
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = "${gh.assets.size} asset(s) attached",
-                                        color = Color(0xFF64748B),
+                                        color = Color(0xFF737373),
                                         fontSize = 11.sp
                                     )
                                 }
 
                                 Text(
                                     text = gh.publishedAt?.take(10) ?: gh.createdAt?.take(10) ?: "Unknown",
-                                    color = Color(0xFF94A3B8),
+                                    color = Color(0xFFA3A3A3),
                                     fontSize = 11.5.sp,
                                     modifier = Modifier.weight(1.5f)
                                 )
@@ -748,16 +748,18 @@ private fun AdminReleasesTab(
     // MODAL: CREATE RELEASE (OFFICIAL RELEASE CENTER)
     // =========================================================================
     if (isCreatingRelease) {
-        var version by remember { mutableStateOf("1.0.2") }
-        var releaseTitle by remember { mutableStateOf("Ezz Launcher 1.0.2") }
+        var version by remember { mutableStateOf("1.0.3") }
+        var releaseTitle by remember { mutableStateOf("Ezz Launcher 1.0.3") }
         var releaseNotes by remember {
             mutableStateOf(
-                """## What's New in Ezz Launcher v1.0.2
-- Removed web, Supabase, and Ezz Skin Mod components
-- Simplified launcher release checking and publishing to GitHub Releases"""
+                """## What's New in Ezz Launcher v1.0.3
+- Complete monochrome black-and-white visual redesign across all screens and dialogs
+- Centralized design tokens (`EzzDesignTokens`) and smoother `EzzMotion` animations
+- Updated startup splash, sidebar indicator alignment, button vertical centering, and Overview spacing
+- Full functionality, accounts, instances, and settings preserved"""
             )
         }
-        var installerPath by remember { mutableStateOf("release/EzzLauncher-Setup-1.0.2.exe") }
+        var installerPath by remember { mutableStateOf("release/EzzLauncher-Setup-1.0.3.exe") }
         var exePath by remember { mutableStateOf("release/EzzLauncher.exe") }
         var isLatest by remember { mutableStateOf(true) }
         var isDraft by remember { mutableStateOf(false) }
@@ -820,7 +822,7 @@ private fun AdminReleasesTab(
                 // Header Note
                 Text(
                     text = "Publish a production release to official GitHub repository (Krysoldev/Ezz-Launcher). All active Ezz Launcher clients will detect this update from GitHub Releases.",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.sp
                 )
 
@@ -831,7 +833,7 @@ private fun AdminReleasesTab(
                         ReleasePipelineBanner(
                             title = "VALIDATING ARTIFACTS & METADATA",
                             message = step.message,
-                            color = Color(0xFF6366F1),
+                            color = Color(0xFFFFFFFF),
                             isLoading = true
                         )
                     }
@@ -839,7 +841,7 @@ private fun AdminReleasesTab(
                         ReleasePipelineBanner(
                             title = "CREATING GITHUB RELEASE",
                             message = step.message,
-                            color = Color(0xFF8B5CF6),
+                            color = Color(0xFFFFFFFF),
                             isLoading = true
                         )
                     }
@@ -848,8 +850,8 @@ private fun AdminReleasesTab(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFF161226))
-                                .border(1.dp, Color(0xFF4C2889), RoundedCornerShape(6.dp))
+                                .background(Color(0xFF141414))
+                                .border(1.dp, Color(0xFF333333), RoundedCornerShape(6.dp))
                                 .padding(14.dp)
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -860,7 +862,7 @@ private fun AdminReleasesTab(
                                 ) {
                                     Text(
                                         text = "UPLOADING ASSETS TO GITHUB (${step.currentFileIndex}/${step.totalFiles})",
-                                        color = Color(0xFFA855F7),
+                                        color = Color(0xFFFFFFFF),
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -873,14 +875,14 @@ private fun AdminReleasesTab(
                                 }
                                 Text(
                                     text = "Uploading ${step.fileName} directly to GitHub Releases...",
-                                    color = Color(0xFFCBD5E1),
+                                    color = Color(0xFFD4D4D4),
                                     fontSize = 11.5.sp
                                 )
                                 LinearProgressIndicator(
                                     progress = { step.progress },
                                     modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
-                                    color = Color(0xFFA855F7),
-                                    trackColor = Color(0xFF261D3B)
+                                    color = Color(0xFFFFFFFF),
+                                    trackColor = Color(0xFF242424)
                                 )
                             }
                         }
@@ -902,7 +904,7 @@ private fun AdminReleasesTab(
                                 }
                                 Text(
                                     text = "Release v${step.version} is now officially published to GitHub Releases. Client launchers can now detect and download the update.",
-                                    color = Color(0xFFCBD5E1),
+                                    color = Color(0xFFD4D4D4),
                                     fontSize = 11.5.sp
                                 )
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -941,7 +943,7 @@ private fun AdminReleasesTab(
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(text = "PARTIAL SUCCESS: CHECK GITHUB RELEASE", color = Color(0xFFF59E0B), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 }
-                                Text(text = step.message, color = Color(0xFFCBD5E1), fontSize = 11.5.sp)
+                                Text(text = step.message, color = Color(0xFFD4D4D4), fontSize = 11.5.sp)
                             }
                         }
                     }
@@ -960,7 +962,7 @@ private fun AdminReleasesTab(
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(text = "RELEASE PUBLISHING FAILED", color = Color(0xFFEF4444), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 }
-                                Text(text = step.error, color = Color(0xFFCBD5E1), fontSize = 11.5.sp)
+                                Text(text = step.error, color = Color(0xFFD4D4D4), fontSize = 11.5.sp)
                             }
                         }
                     }
@@ -968,7 +970,7 @@ private fun AdminReleasesTab(
                         ReleasePipelineBanner(
                             title = "PREPARING RELEASE",
                             message = "Preparing release parameters and security tokens...",
-                            color = Color(0xFF6366F1),
+                            color = Color(0xFFFFFFFF),
                             isLoading = true
                         )
                     }
@@ -977,7 +979,7 @@ private fun AdminReleasesTab(
                 // Version & Title Fields
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Version (Semantic Versioning)", color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                        Text("Version (Semantic Versioning)", color = Color(0xFFA3A3A3), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(4.dp))
                         EzzTextField(
                             value = version,
@@ -986,7 +988,7 @@ private fun AdminReleasesTab(
                                 releaseTitle = "Ezz Launcher ${it.trim().removePrefix("v")}"
                                 installerPath = "release/EzzLauncher-Setup-${it.trim().removePrefix("v")}.exe"
                             },
-                            placeholder = "1.0.2",
+                            placeholder = "1.0.3",
                             modifier = Modifier.fillMaxWidth()
                         )
                         if (!isSemVerValid && version.isNotBlank()) {
@@ -1000,12 +1002,12 @@ private fun AdminReleasesTab(
                     }
 
                     Column(modifier = Modifier.weight(1.5f)) {
-                        Text("Release Title", color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                        Text("Release Title", color = Color(0xFFA3A3A3), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(4.dp))
                         EzzTextField(
                             value = releaseTitle,
                             onValueChange = { releaseTitle = it },
-                            placeholder = "Ezz Launcher 1.0.2",
+                            placeholder = "Ezz Launcher 1.0.3",
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -1013,7 +1015,7 @@ private fun AdminReleasesTab(
 
                 // Release Notes
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    Text("Release Notes (Markdown supported • Seen by end users)", color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                    Text("Release Notes (Markdown supported • Seen by end users)", color = Color(0xFFA3A3A3), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(4.dp))
                     EzzTextField(
                         value = releaseNotes,
@@ -1027,7 +1029,7 @@ private fun AdminReleasesTab(
                 EzzCard(
                     modifier = Modifier.fillMaxWidth(),
                     variant = EzzCardVariant.SURFACE,
-                    borderColor = Color(0xFF1E2638)
+                    borderColor = Color(0xFF292929)
                 ) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(
@@ -1036,13 +1038,13 @@ private fun AdminReleasesTab(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text("PRODUCTION WINDOWS ARTIFACTS", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Black)
-                            Text("Required for live distribution", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                            Text("Required for live distribution", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                         }
 
                         // Artifact 1: Windows Setup Installer
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Primary Installer: ", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text("Primary Installer: ", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                 Spacer(modifier = Modifier.width(6.dp))
                                 if (installerExists) {
                                     EzzBadge(text = "FOUND • ${formatBytes(installerFile.length())}", variant = EzzBadgeVariant.SUCCESS)
@@ -1059,14 +1061,14 @@ private fun AdminReleasesTab(
                             )
                             if (installerSha256 != null) {
                                 Spacer(modifier = Modifier.height(3.dp))
-                                Text("SHA-256: $installerSha256", color = Color(0xFF64748B), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                                Text("SHA-256: $installerSha256", color = Color(0xFF737373), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
                             }
                         }
 
                         // Artifact 2: Standalone Executable
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Standalone EXE: ", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text("Standalone EXE: ", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                 Spacer(modifier = Modifier.width(6.dp))
                                 if (exeExists) {
                                     EzzBadge(text = "FOUND • ${formatBytes(exeFile.length())}", variant = EzzBadgeVariant.SUCCESS)
@@ -1083,7 +1085,7 @@ private fun AdminReleasesTab(
                             )
                             if (exeSha256 != null) {
                                 Spacer(modifier = Modifier.height(3.dp))
-                                Text("SHA-256: $exeSha256", color = Color(0xFF64748B), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                                Text("SHA-256: $exeSha256", color = Color(0xFF737373), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
                             }
                         }
                     }
@@ -1182,7 +1184,7 @@ private fun AdminReleasesTab(
                     Column {
                         Text(text = gh.name ?: gh.tagName, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black)
                         Spacer(modifier = Modifier.height(2.dp))
-                        Text(text = "Published at: ${gh.publishedAt ?: gh.createdAt ?: "Unknown"}", color = Color(0xFF94A3B8), fontSize = 11.5.sp)
+                        Text(text = "Published at: ${gh.publishedAt ?: gh.createdAt ?: "Unknown"}", color = Color(0xFFA3A3A3), fontSize = 11.5.sp)
                     }
                     if (gh.htmlUrl != null) {
                         EzzButton(
@@ -1199,10 +1201,10 @@ private fun AdminReleasesTab(
                 EzzCard(
                     modifier = Modifier.fillMaxWidth(),
                     variant = EzzCardVariant.SURFACE,
-                    borderColor = Color(0xFF1E2638)
+                    borderColor = Color(0xFF292929)
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        Text("RELEASE NOTES", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("RELEASE NOTES", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = gh.body ?: "No release notes available.",
@@ -1213,12 +1215,12 @@ private fun AdminReleasesTab(
                 }
 
                 // Assets Table
-                Text("RELEASE ASSETS (${gh.assets.size})", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("RELEASE ASSETS (${gh.assets.size})", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 gh.assets.forEach { asset ->
                     EzzCard(
                         modifier = Modifier.fillMaxWidth(),
                         variant = EzzCardVariant.OUTLINED,
-                        borderColor = Color(0xFF1E2638)
+                        borderColor = Color(0xFF292929)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -1228,7 +1230,7 @@ private fun AdminReleasesTab(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(text = asset.name, color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
                                 Spacer(modifier = Modifier.height(2.dp))
-                                Text(text = "Size: ${formatBytes(asset.size)} • Downloads: ${asset.downloadCount}", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                                Text(text = "Size: ${formatBytes(asset.size)} • Downloads: ${asset.downloadCount}", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                             }
                             if (asset.browserDownloadUrl != null) {
                                 EzzButton(
@@ -1282,7 +1284,7 @@ private fun ReleasePipelineBanner(
             Column {
                 Text(text = title, color = color, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(2.dp))
-                Text(text = message, color = Color(0xFFCBD5E1), fontSize = 11.5.sp)
+                Text(text = message, color = Color(0xFFD4D4D4), fontSize = 11.5.sp)
             }
         }
     }
@@ -1353,7 +1355,7 @@ private fun AdminSecurityAuditTab(
 
                 Text(
                     text = "Admin Manager access is governed by strict identity verification. Access is permitted if and only if all three conditions are met simultaneously:",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.sp,
                     lineHeight = 18.sp
                 )
@@ -1385,7 +1387,7 @@ private fun AdminSecurityAuditTab(
         EzzCard(
             modifier = Modifier.fillMaxWidth(),
             variant = EzzCardVariant.OUTLINED,
-            borderColor = Color(0xFF1E222D)
+            borderColor = Color(0xFF242424)
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Text(
@@ -1436,7 +1438,7 @@ private fun SecurityCheckItem(title: String, description: String, isPassed: Bool
         Spacer(modifier = Modifier.width(10.dp))
         Column {
             Text(text = title, color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
-            Text(text = description, color = Color(0xFF94A3B8), fontSize = 11.sp)
+            Text(text = description, color = Color(0xFFA3A3A3), fontSize = 11.sp)
         }
     }
 }
@@ -1448,7 +1450,7 @@ private fun AuditRow(label: String, value: String) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = label, color = Color(0xFF94A3B8), fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = label, color = Color(0xFFA3A3A3), fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
         Text(text = value, color = Color.White, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace)
     }
 }

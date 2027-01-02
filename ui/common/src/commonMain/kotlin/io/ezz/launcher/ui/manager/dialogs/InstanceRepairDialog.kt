@@ -71,7 +71,7 @@ fun InstanceRepairDialog(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 if (report == null) {
-                    Text("Running diagnostics...", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                    Text("Running diagnostics...", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                 } else {
                     // Passed Checks
                     if (report!!.passed.isNotEmpty()) {
@@ -107,7 +107,7 @@ fun InstanceRepairDialog(
                 size = EzzButtonSize.SMALL
             )
         },
-        containerColor = Color(0xFF101318),
+        containerColor = Color(0xFF101010),
         shape = RoundedCornerShape(12.dp)
     )
 }
@@ -118,8 +118,8 @@ private fun CheckRow(text: String, tint: Color, icon: ImageVector) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(6.dp))
-            .background(Color(0xFF141720))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(6.dp))
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(6.dp))
             .padding(10.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

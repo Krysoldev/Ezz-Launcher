@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -228,7 +229,7 @@ private fun ActiveSessionSection(
                     }
                     Text(
                         text = "Session Time: ${io.ezz.launcher.core.model.runtime.formatRuntime(elapsed)}",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.5.sp,
                         fontFamily = FontFamily.Monospace
                     )
@@ -261,8 +262,8 @@ private fun InstanceInformationSection(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .padding(16.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -284,7 +285,7 @@ private fun InstanceInformationSection(
                     )
                     Text(
                         text = "INSTANCE ENVIRONMENT & SPECS",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.6.sp
@@ -297,8 +298,8 @@ private fun InstanceInformationSection(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(6.dp))
-                        .background(if (isConfigHovered) Color(0xFF1A1E29) else Color(0xFF141720))
-                        .border(1.dp, if (isConfigHovered) Color.White else Color(0xFF222735), RoundedCornerShape(6.dp))
+                        .background(if (isConfigHovered) Color(0xFF222222) else Color(0xFF161616))
+                        .border(1.dp, if (isConfigHovered) Color.White else Color(0xFF292929), RoundedCornerShape(6.dp))
                         .clickable(
                             interactionSource = configInteraction,
                             indication = null,
@@ -306,7 +307,7 @@ private fun InstanceInformationSection(
                         )
                         .padding(horizontal = 9.dp, vertical = 4.dp)
                 ) {
-                    Text("Configure", color = if (isConfigHovered) Color.White else Color(0xFFCBD5E1), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Configure", color = if (isConfigHovered) Color.White else Color(0xFFD4D4D4), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -315,8 +316,8 @@ private fun InstanceInformationSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF141720))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF161616))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
             ) {
                 InfoRow("Minecraft Version", "v${instance.minecraftVersion}", isEven = true)
                 InfoRow("Mod Loader", "${instance.loaderType.name}${if (!instance.loaderVersion.isNullOrBlank()) " (${instance.loaderVersion})" else ""}", isEven = false)
@@ -368,22 +369,22 @@ private fun InfoRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (isEven) Color(0xFF141720) else Color(0xFF101318))
+            .background(if (isEven) Color(0xFF161616) else Color(0xFF101010))
             .padding(horizontal = 14.dp, vertical = 9.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = label,
-            color = Color(0xFF94A3B8),
+            color = Color(0xFFA3A3A3),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.weight(1f, fill = false)
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
+            modifier = Modifier.weight(1f)
         ) {
             Text(
                 text = value,
@@ -392,7 +393,9 @@ private fun InfoRow(
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                fontFamily = if (isPath) FontFamily.Monospace else FontFamily.Default
+                textAlign = TextAlign.End,
+                fontFamily = if (isPath) FontFamily.Monospace else FontFamily.Default,
+                modifier = Modifier.weight(1f, fill = false)
             )
 
             if (onCopy != null) {
@@ -403,7 +406,7 @@ private fun InfoRow(
                     Icon(
                         imageVector = Icons.Default.ContentCopy,
                         contentDescription = "Copy Path",
-                        tint = Color(0xFFCBD5E1),
+                        tint = Color(0xFFD4D4D4),
                         modifier = Modifier.size(12.dp)
                     )
                 }
@@ -427,8 +430,8 @@ private fun InstanceHealthSection(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .padding(16.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -449,7 +452,7 @@ private fun InstanceHealthSection(
                     )
                     Text(
                         text = "INSTANCE HEALTH & DIAGNOSTICS",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.6.sp
@@ -462,8 +465,8 @@ private fun InstanceHealthSection(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(6.dp))
-                        .background(if (isRepairHovered) Color(0xFF1A1E29) else Color(0xFF141720))
-                        .border(1.dp, if (isRepairHovered) Color.White else Color(0xFF222735), RoundedCornerShape(6.dp))
+                        .background(if (isRepairHovered) Color(0xFF222222) else Color(0xFF161616))
+                        .border(1.dp, if (isRepairHovered) Color.White else Color(0xFF292929), RoundedCornerShape(6.dp))
                         .clickable(
                             interactionSource = repairInteraction,
                             indication = null,
@@ -471,7 +474,7 @@ private fun InstanceHealthSection(
                         )
                         .padding(horizontal = 9.dp, vertical = 4.dp)
                 ) {
-                    Text("Run Diagnostics", color = if (isRepairHovered) Color.White else Color(0xFFCBD5E1), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Run Diagnostics", color = if (isRepairHovered) Color.White else Color(0xFFD4D4D4), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -479,8 +482,8 @@ private fun InstanceHealthSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF141720))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF161616))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -532,7 +535,7 @@ private fun HealthCheckRow(
             )
             Text(
                 text = title,
-                color = Color(0xFFCBD5E1),
+                color = Color(0xFFD4D4D4),
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Medium
             )
@@ -563,8 +566,8 @@ private fun RecentActivitySection(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .padding(16.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -580,7 +583,7 @@ private fun RecentActivitySection(
                 )
                 Text(
                     text = "RECENT ACTIVITY",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.6.sp
@@ -594,14 +597,14 @@ private fun RecentActivitySection(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF141720))
-                        .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                        .background(Color(0xFF161616))
+                        .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                         .padding(16.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = "No recent activity recorded yet. Launch instance or add mods to start.",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 12.sp
                     )
                 }
@@ -689,8 +692,8 @@ private fun ActivityItem(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isHovered) Color(0xFF1A1E29) else Color(0xFF141720))
-            .border(1.dp, if (isHovered) Color.White else Color(0xFF222735), RoundedCornerShape(8.dp))
+            .background(if (isHovered) Color(0xFF222222) else Color(0xFF161616))
+            .border(1.dp, if (isHovered) Color.White else Color(0xFF292929), RoundedCornerShape(8.dp))
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 9.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -705,7 +708,7 @@ private fun ActivityItem(
                 modifier = Modifier
                     .size(26.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(Color(0xFF101318)),
+                    .background(Color(0xFF101010)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp))
@@ -722,7 +725,7 @@ private fun ActivityItem(
                 )
                 Text(
                     text = subtitle,
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 10.5.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -733,11 +736,11 @@ private fun ActivityItem(
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(4.dp))
-                .background(Color(0xFF101318))
-                .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                 .padding(horizontal = 6.dp, vertical = 2.dp)
         ) {
-            Text(tag, color = Color(0xFFCBD5E1), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+            Text(tag, color = Color(0xFFD4D4D4), fontSize = 9.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -758,8 +761,8 @@ private fun ContentStatisticsSection(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .padding(16.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -775,7 +778,7 @@ private fun ContentStatisticsSection(
                 )
                 Text(
                     text = "CONTENT STATISTICS",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.6.sp
@@ -851,8 +854,8 @@ private fun StatCard(
         modifier = modifier
             .scale(scale)
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isHovered) Color(0xFF1A1E29) else Color(0xFF141720))
-            .border(1.dp, if (isHovered) Color.White else Color(0xFF222735), RoundedCornerShape(8.dp))
+            .background(if (isHovered) Color(0xFF222222) else Color(0xFF161616))
+            .border(1.dp, if (isHovered) Color.White else Color(0xFF292929), RoundedCornerShape(8.dp))
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
             .padding(12.dp)
     ) {
@@ -864,7 +867,7 @@ private fun StatCard(
             ) {
                 Text(
                     text = title,
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.5.sp
@@ -872,7 +875,7 @@ private fun StatCard(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = if (isHovered) Color.White else Color(0xFFCBD5E1),
+                    tint = if (isHovered) Color.White else Color(0xFFD4D4D4),
                     modifier = Modifier.size(13.dp)
                 )
             }
@@ -895,14 +898,14 @@ private fun StatCard(
                 ) {
                     Text(
                         text = "Manage",
-                        color = if (isHovered) Color.White else Color(0xFF94A3B8),
+                        color = if (isHovered) Color.White else Color(0xFFA3A3A3),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium
                     )
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                         contentDescription = null,
-                        tint = if (isHovered) Color.White else Color(0xFF94A3B8),
+                        tint = if (isHovered) Color.White else Color(0xFFA3A3A3),
                         modifier = Modifier.size(10.dp)
                     )
                 }
@@ -923,8 +926,8 @@ private fun QuickActionsSection(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .padding(16.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -940,7 +943,7 @@ private fun QuickActionsSection(
                 )
                 Text(
                     text = "QUICK ACTIONS",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.6.sp
@@ -997,8 +1000,8 @@ private fun QuickActionItem(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isHovered) Color(0xFF1A1E29) else Color(0xFF141720))
-            .border(1.dp, if (isHovered) Color.White else Color(0xFF222735), RoundedCornerShape(8.dp))
+            .background(if (isHovered) Color(0xFF222222) else Color(0xFF161616))
+            .border(1.dp, if (isHovered) Color.White else Color(0xFF292929), RoundedCornerShape(8.dp))
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 9.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -1013,7 +1016,7 @@ private fun QuickActionItem(
                 modifier = Modifier
                     .size(28.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(Color(0xFF101318)),
+                    .background(Color(0xFF101010)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
@@ -1028,7 +1031,7 @@ private fun QuickActionItem(
                 )
                 Text(
                     text = description,
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 10.5.sp
                 )
             }
@@ -1037,7 +1040,7 @@ private fun QuickActionItem(
         Icon(
             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
             contentDescription = null,
-            tint = if (isHovered) Color.White else Color(0xFF64748B),
+            tint = if (isHovered) Color.White else Color(0xFF737373),
             modifier = Modifier.size(12.dp)
         )
     }

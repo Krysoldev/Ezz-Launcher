@@ -134,8 +134,8 @@ fun ModsTab(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF10131A))
-                    .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF242424), RoundedCornerShape(8.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -153,10 +153,10 @@ fun ModsTab(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (isActive) Color(0xFF1A182E) else if (isHovered) Color(0xFF161A24) else Color.Transparent)
+                            .background(if (isActive) Color(0xFF1C1C1C) else if (isHovered) Color(0xFF161616) else Color.Transparent)
                             .border(
                                 1.dp,
-                                if (isActive) Color(0xFF8B5CF6) else Color.Transparent,
+                                if (isActive) Color(0xFFFFFFFF) else Color.Transparent,
                                 RoundedCornerShape(6.dp)
                             )
                             .clickable(
@@ -174,7 +174,7 @@ fun ModsTab(
                     ) {
                         Text(
                             text = tab.title,
-                            color = if (isActive) Color.White else if (isHovered) Color(0xFFE2E8F0) else Color(0xFF94A3B8),
+                            color = if (isActive) Color.White else if (isHovered) Color(0xFFE5E5E5) else Color(0xFFA3A3A3),
                             fontSize = 12.5.sp,
                             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium
                         )
@@ -209,8 +209,8 @@ fun ModsTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF8B5CF6).copy(alpha = 0.5f), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFFFFFFFF).copy(alpha = 0.5f), RoundedCornerShape(8.dp))
                     .clickable { viewModel.contentInstallationManager.setFocusedItem(activeInstall) }
                     .padding(12.dp)
             ) {
@@ -225,7 +225,7 @@ fun ModsTab(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             CircularProgressIndicator(
-                                color = Color(0xFF8B5CF6),
+                                color = Color(0xFFFFFFFF),
                                 strokeWidth = 2.dp,
                                 modifier = Modifier.size(12.dp)
                             )
@@ -238,7 +238,7 @@ fun ModsTab(
                         }
                         Text(
                             text = "${activeInstall.progressPercent}%",
-                            color = Color(0xFF8B5CF6),
+                            color = Color(0xFFFFFFFF),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -249,8 +249,8 @@ fun ModsTab(
                             .fillMaxWidth()
                             .height(4.dp)
                             .clip(RoundedCornerShape(2.dp)),
-                        color = Color(0xFF8B5CF6),
-                        trackColor = Color(0xFF141720)
+                        color = Color(0xFFFFFFFF),
+                        trackColor = Color(0xFF161616)
                     )
                 }
             }
@@ -306,7 +306,7 @@ fun ModsTab(
                                     for (missing in missingDependencies) {
                                         Text(
                                             text = "• $missing",
-                                            color = Color(0xFFE2E8F0),
+                                            color = Color(0xFFE5E5E5),
                                             fontSize = 11.5.sp
                                         )
                                     }
@@ -421,8 +421,8 @@ private fun InstalledModsView(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -435,14 +435,14 @@ private fun InstalledModsView(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (isSelected) Color(0xFF1A1E29) else Color.Transparent)
+                            .background(if (isSelected) Color(0xFF222222) else Color.Transparent)
                             .border(1.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
                             .clickable { onFilterChange(key) }
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Text(
                             text = label,
-                            color = if (isSelected) Color.White else Color(0xFF94A3B8),
+                            color = if (isSelected) Color.White else Color(0xFFA3A3A3),
                             fontSize = 12.sp,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                         )
@@ -457,8 +457,8 @@ private fun InstalledModsView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF141720))
-                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF161616))
+                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
                 Row(
@@ -479,11 +479,11 @@ private fun InstalledModsView(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color(0xFF101318))
+                                .background(Color(0xFF101010))
                                 .clickable { onSelectionChange(emptySet()) }
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
-                            Text("Clear Selection", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                            Text("Clear Selection", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                         }
                     }
 
@@ -529,8 +529,8 @@ private fun InstalledModsView(
                     .fillMaxWidth()
                     .height(280.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -551,7 +551,7 @@ private fun InstalledModsView(
                     )
                     Text(
                         text = "Validating mod archives and reading manifests from .minecraft/mods",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.5.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -563,8 +563,8 @@ private fun InstalledModsView(
                     .fillMaxWidth()
                     .height(280.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -576,14 +576,14 @@ private fun InstalledModsView(
                         modifier = Modifier
                             .size(52.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF222735), CircleShape),
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF292929), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Extension,
                             contentDescription = null,
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF737373),
                             modifier = Modifier.size(26.dp)
                         )
                     }
@@ -598,7 +598,7 @@ private fun InstalledModsView(
                             "Install mods from Modrinth or import .jar files into your mods folder."
                         else
                             "Try searching with a different name or clearing your active filters.",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.5.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -692,7 +692,7 @@ private fun InstalledModRow(
         isConflict -> "Incompatible" to Color(0xFFF59E0B)
         isMissingDep -> "Missing Dependency" to Color(0xFFF87171)
         mod.enabled -> "Enabled" to Color(0xFF10B981)
-        else -> "Disabled" to Color(0xFF64748B)
+        else -> "Disabled" to Color(0xFF737373)
     }
 
     val rowInteraction = remember { MutableInteractionSource() }
@@ -706,8 +706,8 @@ private fun InstalledModRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isSelected) Color(0xFF161A26) else if (isRowHovered) Color(0xFF131620) else Color(0xFF101318))
-            .border(1.dp, if (isSelected) Color(0xFF8B5CF6) else if (isRowHovered) Color(0xFF2D3748) else Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+            .background(if (isSelected) Color(0xFF181818) else if (isRowHovered) Color(0xFF141414) else Color(0xFF101010))
+            .border(1.dp, if (isSelected) Color(0xFFFFFFFF) else if (isRowHovered) Color(0xFF333333) else Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
             .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
         Row(
@@ -725,9 +725,9 @@ private fun InstalledModRow(
                     checked = isSelected,
                     onCheckedChange = { onSelectToggle() },
                     colors = CheckboxDefaults.colors(
-                        checkedColor = Color(0xFF8B5CF6),
-                        checkmarkColor = Color.White,
-                        uncheckedColor = Color(0xFF64748B)
+                        checkedColor = Color.White,
+                        checkmarkColor = Color(0xFF080808),
+                        uncheckedColor = Color(0xFF737373)
                     )
                 )
 
@@ -749,7 +749,7 @@ private fun InstalledModRow(
                     ) {
                         Text(
                             text = mod.name,
-                            color = if (mod.enabled) Color.White else Color(0xFF64748B),
+                            color = if (mod.enabled) Color.White else Color(0xFF737373),
                             fontSize = 13.5.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -763,22 +763,22 @@ private fun InstalledModRow(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 5.dp, vertical = 1.dp)
                         ) {
-                            Text(text = instance.loaderType.name, color = Color(0xFFA78BFA), fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
+                            Text(text = instance.loaderType.name, color = Color(0xFFE5E5E5), fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
                         }
 
                         if (mod.version.isNotBlank()) {
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(4.dp))
-                                    .background(Color(0xFF141720))
-                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                     .padding(horizontal = 5.dp, vertical = 1.dp)
                             ) {
-                                Text(text = "v${mod.version}", color = Color(0xFF94A3B8), fontSize = 10.5.sp)
+                                Text(text = "v${mod.version}", color = Color(0xFFA3A3A3), fontSize = 10.5.sp)
                             }
                         }
 
@@ -803,7 +803,7 @@ private fun InstalledModRow(
 
                     Text(
                         text = if (!mod.description.isNullOrBlank()) mod.description!! else mod.fileName,
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 11.5.sp,
                         maxLines = 1
                     )
@@ -821,9 +821,9 @@ private fun InstalledModRow(
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = Color.White,
                         checkedTrackColor = Color(0xFF10B981),
-                        uncheckedThumbColor = Color(0xFF94A3B8),
-                        uncheckedTrackColor = Color(0xFF141720),
-                        uncheckedBorderColor = Color(0xFF222735)
+                        uncheckedThumbColor = Color(0xFFA3A3A3),
+                        uncheckedTrackColor = Color(0xFF161616),
+                        uncheckedBorderColor = Color(0xFF292929)
                     )
                 )
 
@@ -836,7 +836,7 @@ private fun InstalledModRow(
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "Mod Actions",
-                            tint = Color(0xFFCBD5E1),
+                            tint = Color(0xFFD4D4D4),
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -845,8 +845,8 @@ private fun InstalledModRow(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false },
                         modifier = Modifier
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                     ) {
                         DropdownMenuItem(
                             text = { Text(if (mod.enabled) "Disable Mod" else "Enable Mod", color = Color.White, fontSize = 13.sp) },
@@ -854,7 +854,7 @@ private fun InstalledModRow(
                                 Icon(
                                     if (mod.enabled) Icons.Default.ToggleOff else Icons.Default.ToggleOn,
                                     contentDescription = null,
-                                    tint = if (mod.enabled) Color(0xFF94A3B8) else Color(0xFF10B981),
+                                    tint = if (mod.enabled) Color(0xFFA3A3A3) else Color(0xFF10B981),
                                     modifier = Modifier.size(15.dp)
                                 )
                             },
@@ -930,8 +930,8 @@ private fun BrowseModsView(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -946,14 +946,14 @@ private fun BrowseModsView(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (isSelected) Color(0xFF1A1E29) else Color.Transparent)
+                            .background(if (isSelected) Color(0xFF222222) else Color.Transparent)
                             .border(1.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
                             .clickable { viewModel.searchMods(sort = sortKey) }
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Text(
                             text = sortLabel,
-                            color = if (isSelected) Color.White else Color(0xFF94A3B8),
+                            color = if (isSelected) Color.White else Color(0xFFA3A3A3),
                             fontSize = 12.sp,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                         )
@@ -967,7 +967,7 @@ private fun BrowseModsView(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("Filtered for:", color = Color(0xFF94A3B8), fontSize = 11.5.sp)
+            Text("Filtered for:", color = Color(0xFFA3A3A3), fontSize = 11.5.sp)
             FilterBadge(text = "MC ${instance.minecraftVersion}", color = Color.White)
             FilterBadge(text = instance.loaderType.name, color = Color(0xFF10B981))
             FilterBadge(text = "Modrinth", color = Color(0xFF1BD96A))
@@ -989,8 +989,8 @@ private fun BrowseModsView(
                     .fillMaxWidth()
                     .height(240.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -998,7 +998,7 @@ private fun BrowseModsView(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Icon(Icons.Default.Warning, contentDescription = null, tint = Color(0xFFEF4444), modifier = Modifier.size(36.dp))
-                    Text(browseState.error ?: "Error fetching mods from Modrinth", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                    Text(browseState.error ?: "Error fetching mods from Modrinth", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                     EzzButton(
                         text = "Retry",
                         onClick = { viewModel.searchMods() },
@@ -1013,8 +1013,8 @@ private fun BrowseModsView(
                     .fillMaxWidth()
                     .height(240.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -1022,9 +1022,9 @@ private fun BrowseModsView(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.padding(24.dp)
                 ) {
-                    Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(36.dp))
+                    Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF737373), modifier = Modifier.size(36.dp))
                     Text("No results found", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                    Text("Try a different search or clear your active filters.", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                    Text("Try a different search or clear your active filters.", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                     if (searchQuery.isNotBlank()) {
                         Spacer(modifier = Modifier.height(4.dp))
                         EzzButton(
@@ -1096,10 +1096,10 @@ private fun ModrinthModBrowseCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(if (isHovered) Color(0xFF131722) else Color(0xFF101318))
+            .background(if (isHovered) Color(0xFF141414) else Color(0xFF101010))
             .border(
                 1.dp,
-                if (isHovered) Color(0xFF8B5CF6).copy(alpha = 0.5f) else Color(0xFF1A1D26),
+                if (isHovered) Color(0xFFFFFFFF).copy(alpha = 0.5f) else Color(0xFF1F1F1F),
                 RoundedCornerShape(10.dp)
             )
             .clickable(
@@ -1146,7 +1146,7 @@ private fun ModrinthModBrowseCard(
                         if (hit.author.isNotBlank()) {
                             Text(
                                 text = "by ${hit.author}",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 11.5.sp
                             )
                         }
@@ -1154,7 +1154,7 @@ private fun ModrinthModBrowseCard(
 
                     Text(
                         text = hit.description,
-                        color = Color(0xFFCBD5E1),
+                        color = Color(0xFFD4D4D4),
                         fontSize = 12.5.sp,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -1167,25 +1167,25 @@ private fun ModrinthModBrowseCard(
                     ) {
                         Text(
                             text = "${formatDownloads(hit.downloads)} downloads",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium
                         )
 
                         FilterBadge(text = "MC ${instance.minecraftVersion}", color = Color(0xFF10B981))
-                        FilterBadge(text = instance.loaderType.name, color = Color(0xFFA78BFA))
+                        FilterBadge(text = instance.loaderType.name, color = Color(0xFFE5E5E5))
 
                         hit.categories.take(2).forEach { cat ->
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(4.dp))
-                                    .background(Color(0xFF141720))
-                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
                                 Text(
                                     text = cat,
-                                    color = Color(0xFFCBD5E1),
+                                    color = Color(0xFFD4D4D4),
                                     fontSize = 10.sp
                                 )
                             }
@@ -1270,8 +1270,8 @@ private fun FilterBadge(text: String, color: Color) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(4.dp))
-            .background(Color(0xFF141720))
-            .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
             .padding(horizontal = 7.dp, vertical = 2.dp)
     ) {
         Text(text = text, color = color, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)

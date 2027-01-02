@@ -92,8 +92,8 @@ fun ContentInstallationProgressModal(
                 modifier = Modifier
                     .fillMaxWidth(0.58f)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFF0C0E14))
-                    .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(16.dp))
+                    .background(Color(0xFF0C0C0C))
+                    .border(1.dp, Color(0xFF242424), RoundedCornerShape(16.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -121,7 +121,7 @@ fun ContentInstallationProgressModal(
                                 modifier = Modifier
                                     .size(48.dp)
                                     .clip(RoundedCornerShape(10.dp))
-                                    .border(1.dp, Color(0xFF2E364F), RoundedCornerShape(10.dp)),
+                                    .border(1.dp, Color(0xFF333333), RoundedCornerShape(10.dp)),
                                 placeholderIcon = Icons.Default.Extension,
                                 contentScale = ContentScale.Crop
                             )
@@ -135,7 +135,7 @@ fun ContentInstallationProgressModal(
                                 )
                                 Text(
                                     text = "Target Instance: ${item.instanceName} • ${item.versionName}",
-                                    color = Color(0xFF94A3B8),
+                                    color = Color(0xFFA3A3A3),
                                     fontSize = 12.sp
                                 )
                             }
@@ -147,7 +147,7 @@ fun ContentInstallationProgressModal(
                                 modifier = Modifier
                                     .size(28.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFF141722))
+                                    .background(Color(0xFF161616))
                             ) {
                                 Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White, modifier = Modifier.size(16.dp))
                             }
@@ -181,7 +181,7 @@ fun ContentInstallationProgressModal(
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
                                 text = "DEPENDENCY CHAIN (${item.dependencies.size})",
-                                color = Color(0xFF64748B),
+                                color = Color(0xFF737373),
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -191,8 +191,8 @@ fun ContentInstallationProgressModal(
                                     .fillMaxWidth()
                                     .height(140.dp)
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(Color(0xFF10131A))
-                                    .border(1.dp, Color(0xFF1A1F2E), RoundedCornerShape(10.dp))
+                                    .background(Color(0xFF101010))
+                                    .border(1.dp, Color(0xFF222222), RoundedCornerShape(10.dp))
                                     .padding(10.dp),
                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
@@ -267,8 +267,8 @@ private fun StageStepperRow(currentStage: InstallationStage) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xFF10131A))
-            .border(1.dp, Color(0xFF1A1F2E), RoundedCornerShape(8.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF222222), RoundedCornerShape(8.dp))
             .padding(vertical = 8.dp, horizontal = 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -278,8 +278,8 @@ private fun StageStepperRow(currentStage: InstallationStage) {
             val isCurrent = currentStage.stepNumber == stage.stepNumber
             val color = when {
                 isPassed -> Color(0xFF10B981)
-                isCurrent -> Color(0xFF8B5CF6)
-                else -> Color(0xFF475569)
+                isCurrent -> Color(0xFFFFFFFF)
+                else -> Color(0xFF525252)
             }
 
             Row(
@@ -307,7 +307,7 @@ private fun StageStepperRow(currentStage: InstallationStage) {
                 }
                 Text(
                     text = label,
-                    color = if (isPassed || isCurrent) Color.White else Color(0xFF64748B),
+                    color = if (isPassed || isCurrent) Color.White else Color(0xFF737373),
                     fontSize = 11.5.sp,
                     fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium
                 )
@@ -332,13 +332,13 @@ private fun ActiveProgressBlock(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 CircularProgressIndicator(
-                    color = Color(0xFF8B5CF6),
+                    color = Color(0xFFFFFFFF),
                     strokeWidth = 2.dp,
                     modifier = Modifier.size(14.dp)
                 )
                 Text(
                     text = item.stage.label,
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE5E5E5),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -346,7 +346,7 @@ private fun ActiveProgressBlock(
 
             Text(
                 text = "${(animatedProgress * 100).toInt()}%",
-                color = Color(0xFF8B5CF6),
+                color = Color(0xFFFFFFFF),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -358,8 +358,8 @@ private fun ActiveProgressBlock(
                 .fillMaxWidth()
                 .height(6.dp)
                 .clip(RoundedCornerShape(3.dp)),
-            color = Color(0xFF8B5CF6),
-            trackColor = Color(0xFF141722)
+            color = Color(0xFFFFFFFF),
+            trackColor = Color(0xFF161616)
         )
 
         Row(
@@ -369,7 +369,7 @@ private fun ActiveProgressBlock(
         ) {
             Text(
                 text = "${item.downloadedFormatted} / ${item.totalFormatted}",
-                color = Color(0xFF94A3B8),
+                color = Color(0xFFA3A3A3),
                 fontSize = 11.5.sp
             )
             if (item.speedText.isNotBlank()) {
@@ -390,7 +390,7 @@ private fun DependencyRow(dep: InstallationDependencyItem) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(6.dp))
-            .background(Color(0xFF0C0E14))
+            .background(Color(0xFF0C0C0C))
             .padding(horizontal = 10.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -399,20 +399,20 @@ private fun DependencyRow(dep: InstallationDependencyItem) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("•", color = Color(0xFF8B5CF6), fontSize = 14.sp)
+            Text("•", color = Color(0xFFFFFFFF), fontSize = 14.sp)
             Text(dep.name, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             if (dep.versionText != null) {
-                Text(dep.versionText, color = Color(0xFF64748B), fontSize = 11.sp)
+                Text(dep.versionText, color = Color(0xFF737373), fontSize = 11.sp)
             }
         }
 
         val (statusText, statusColor) = when (dep.status) {
             DependencyInstallStatus.VERIFIED_INSTALLED -> "Already Installed ✓" to Color(0xFF10B981)
             DependencyInstallStatus.COMPLETED -> "Installed ✓" to Color(0xFF10B981)
-            DependencyInstallStatus.DOWNLOADING -> "Downloading..." to Color(0xFF38BDF8)
-            DependencyInstallStatus.QUEUED -> "Queued" to Color(0xFF94A3B8)
+            DependencyInstallStatus.DOWNLOADING -> "Downloading..." to Color(0xFFE5E5E5)
+            DependencyInstallStatus.QUEUED -> "Queued" to Color(0xFFA3A3A3)
             DependencyInstallStatus.FAILED -> "Failed" to Color(0xFFEF4444)
-            DependencyInstallStatus.OPTIONAL_SKIPPED -> "Skipped" to Color(0xFF64748B)
+            DependencyInstallStatus.OPTIONAL_SKIPPED -> "Skipped" to Color(0xFF737373)
         }
 
         Text(statusText, color = statusColor, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
@@ -443,7 +443,7 @@ private fun SuccessBanner(item: ContentInstallationItem) {
                 )
                 Text(
                     text = "${item.name} and all required dependencies are ready to play.",
-                    color = Color(0xFFCBD5E1),
+                    color = Color(0xFFD4D4D4),
                     fontSize = 12.5.sp
                 )
             }
@@ -475,12 +475,12 @@ private fun ErrorBanner(item: ContentInstallationItem) {
                 )
                 Text(
                     text = item.errorSummary ?: "An unexpected error occurred during installation.",
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE5E5E5),
                     fontSize = 12.sp
                 )
                 Text(
                     text = "Partial files have been safely rolled back. Your instance files are intact.",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.5.sp
                 )
             }
@@ -494,10 +494,10 @@ private fun CancelledBanner() {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF141722))
-            .border(1.dp, Color(0xFF2E364F), RoundedCornerShape(10.dp))
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF333333), RoundedCornerShape(10.dp))
             .padding(14.dp)
     ) {
-        Text("Installation was cancelled by user.", color = Color(0xFF94A3B8), fontSize = 12.5.sp)
+        Text("Installation was cancelled by user.", color = Color(0xFFA3A3A3), fontSize = 12.5.sp)
     }
 }

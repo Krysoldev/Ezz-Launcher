@@ -92,19 +92,19 @@ fun MainScreen(
                 .fillMaxSize()
                 .background(colors.background)
         ) {
-            // Subtle ambient purple lighting depth at top-right (zero-cost static hardware gradient)
+            // Subtle monochrome ambient top-right lighting depth (zero-cost static hardware gradient)
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         androidx.compose.ui.graphics.Brush.radialGradient(
                             colors = listOf(
-                                Color(0x1A8B5CF6),
-                                Color(0x0A8B5CF6),
+                                Color(0x0DFFFFFF),
+                                Color(0x04FFFFFF),
                                 Color.Transparent
                             ),
-                            center = androidx.compose.ui.geometry.Offset(x = 1050f, y = 100f),
-                            radius = 800f
+                            center = androidx.compose.ui.geometry.Offset(x = 1100f, y = 40f),
+                            radius = 780f
                         )
                     )
             )
@@ -122,12 +122,20 @@ fun MainScreen(
                 )
 
                 Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                    val animEnabled = EzzTheme.state.enableAnimations
                     AnimatedContent(
                         targetState = currentScreen,
                         transitionSpec = {
-                            (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(180)) +
-                             androidx.compose.animation.slideInVertically(androidx.compose.animation.core.tween(180)) { 8 })
-                                .togetherWith(androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(140)))
+                            (androidx.compose.animation.fadeIn(
+                                io.ezz.launcher.ui.theme.EzzMotion.entranceTween(io.ezz.launcher.ui.theme.EzzMotion.PageMs, animEnabled)
+                            ) + androidx.compose.animation.slideInVertically(
+                                io.ezz.launcher.ui.theme.EzzMotion.entranceTween(io.ezz.launcher.ui.theme.EzzMotion.PageMs, animEnabled)
+                            ) { 6 })
+                                .togetherWith(
+                                    androidx.compose.animation.fadeOut(
+                                        io.ezz.launcher.ui.theme.EzzMotion.exitTween(io.ezz.launcher.ui.theme.EzzMotion.MicroMs + 40, animEnabled)
+                                    )
+                                )
                         },
                         label = "MainScreenTransition"
                     ) { screen ->

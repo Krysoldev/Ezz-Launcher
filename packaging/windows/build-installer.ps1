@@ -25,7 +25,7 @@ if (-not $iscc) {
     throw "Inno Setup compiler (ISCC.exe) not found."
 }
 
-Write-Host "=== Building Ezz Launcher Production Installer & Updater (v1.0.2) ===" -ForegroundColor Cyan
+Write-Host "=== Building Ezz Launcher Production Installer & Updater (v1.0.3) ===" -ForegroundColor Cyan
 
 if (-not $SkipGradleBuild) {
     Write-Host "Generating release distributable via Gradle..." -ForegroundColor Yellow
@@ -43,7 +43,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $releaseDir = Join-Path $root "release"
-$setupExe = Join-Path $releaseDir "EzzLauncher-Setup-1.0.2.exe"
+$setupExe = Join-Path $releaseDir "EzzLauncher-Setup-1.0.3.exe"
 $appExe = Join-Path $distDir "EzzLauncher.exe"
 
 Copy-Item -Path $appExe -Destination (Join-Path $releaseDir "EzzLauncher.exe") -Force
@@ -53,4 +53,4 @@ $exeSize = (Get-Item (Join-Path $releaseDir "EzzLauncher.exe")).Length
 
 Write-Host "=== Build Complete ===" -ForegroundColor Cyan
 Write-Host "EzzLauncher.exe: $exeSize bytes" -ForegroundColor White
-Write-Host "EzzLauncher-Setup-1.0.2.exe: $setupSize bytes" -ForegroundColor White
+Write-Host "EzzLauncher-Setup-1.0.3.exe: $setupSize bytes" -ForegroundColor White

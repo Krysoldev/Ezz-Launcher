@@ -136,7 +136,7 @@ fun InstanceManagerScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF07080A))
+            .background(Color(0xFF080808))
     ) {
         // TOP FLEET HEADER
         InstanceFleetHeader(
@@ -259,35 +259,35 @@ fun InstanceManagerScreen(
                             ) {
                                 Text(
                                     text = "INSTANCE",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.weight(2.5f)
                                 )
                                 Text(
                                     text = "MODLOADER",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.weight(1.5f)
                                 )
                                 Text(
                                     text = "PLAYTIME",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.weight(1.2f)
                                 )
                                 Text(
                                     text = "LAST PLAYED",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.weight(1.2f)
                                 )
                                 Text(
                                     text = "ACTIONS",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.weight(1.6f)

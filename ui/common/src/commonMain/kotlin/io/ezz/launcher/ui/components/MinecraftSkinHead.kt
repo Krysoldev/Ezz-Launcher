@@ -59,8 +59,8 @@ fun MinecraftSkinHead(
         modifier = modifier
             .size(size)
             .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xFF141720))
-            .border(1.dp, Color(0xFF262C3D), RoundedCornerShape(8.dp)),
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp)),
         contentAlignment = Alignment.Center
     ) {
         if (imageBitmap != null) {
@@ -77,13 +77,13 @@ fun MinecraftSkinHead(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF161B24)),
+                    .background(Color(0xFF161616)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Default.Person,
                     contentDescription = null,
-                    tint = Color(0xFF64748B),
+                    tint = Color(0xFF737373),
                     modifier = Modifier.size(size * 0.58f)
                 )
             }

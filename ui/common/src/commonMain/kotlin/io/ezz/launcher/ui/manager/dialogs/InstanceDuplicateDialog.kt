@@ -51,7 +51,7 @@ fun InstanceDuplicateDialog(
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(
                     text = "Create a complete copy of '${sourceInstance.name}' with all mods, resource packs, shaders, and configs.",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.5.sp
                 )
 
@@ -74,13 +74,13 @@ fun InstanceDuplicateDialog(
                         onCheckedChange = { includeWorlds = it },
                         colors = CheckboxDefaults.colors(
                             checkedColor = Color.White,
-                            checkmarkColor = Color(0xFF07080A),
-                            uncheckedColor = Color(0xFF64748B)
+                            checkmarkColor = Color(0xFF080808),
+                            uncheckedColor = Color(0xFF737373)
                         )
                     )
                     Text(
                         text = "Include Worlds & Saves (May increase clone time)",
-                        color = Color(0xFFCBD5E1),
+                        color = Color(0xFFD4D4D4),
                         fontSize = 12.5.sp
                     )
                 }
@@ -106,7 +106,7 @@ fun InstanceDuplicateDialog(
                 size = EzzButtonSize.SMALL
             )
         },
-        containerColor = Color(0xFF101318),
+        containerColor = Color(0xFF101010),
         shape = RoundedCornerShape(12.dp)
     )
 }

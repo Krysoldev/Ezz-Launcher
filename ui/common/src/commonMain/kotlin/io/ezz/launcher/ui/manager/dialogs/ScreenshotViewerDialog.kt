@@ -169,7 +169,7 @@ fun ScreenshotViewerDialog(
                         )
                         Text(
                             text = "${SimpleDateFormat("MMM d, yyyy • HH:mm:ss", Locale.getDefault()).format(Date(currentScreenshot.lastModified))} • ${currentScreenshot.fileSizeBytes / 1024} KB • (${currentIndex + 1} of ${allScreenshots.size})",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 12.sp
                         )
                     }
@@ -248,8 +248,8 @@ fun ScreenshotViewerDialog(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Icon(Icons.Default.Image, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(60.dp))
-                            Text("Unable to render image preview", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                            Icon(Icons.Default.Image, contentDescription = null, tint = Color(0xFF737373), modifier = Modifier.size(60.dp))
+                            Text("Unable to render image preview", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                         }
                     }
 
@@ -292,7 +292,7 @@ fun ScreenshotViewerDialog(
                 // Bottom Hint
                 Text(
                     text = "Press Left / Right arrows to navigate • ESC to close",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 11.5.sp
                 )
             }

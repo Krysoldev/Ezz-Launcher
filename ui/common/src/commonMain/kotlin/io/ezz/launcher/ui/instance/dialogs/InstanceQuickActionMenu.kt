@@ -56,8 +56,8 @@ fun InstanceQuickActionMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
         modifier = Modifier
-            .background(Color(0xFF0C0E14))
-            .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(12.dp))
+            .background(Color(0xFF0C0C0C))
+            .border(1.dp, Color(0xFF242424), RoundedCornerShape(12.dp))
     ) {
         // 1. Launch / Stop
         QuickMenuItem(
@@ -74,7 +74,7 @@ fun InstanceQuickActionMenu(
         QuickMenuItem(
             icon = Icons.Default.Settings,
             label = "Open Workspace",
-            tint = Color(0xFF8B5CF6),
+            tint = Color(0xFFFFFFFF),
             onClick = {
                 onDismissRequest()
                 onOpenWorkspace()
@@ -83,14 +83,14 @@ fun InstanceQuickActionMenu(
 
         HorizontalDivider(
             modifier = Modifier.padding(vertical = 4.dp),
-            color = Color(0xFF1B1F2C)
+            color = Color(0xFF242424)
         )
 
         // 3. Open Folder
         QuickMenuItem(
             icon = Icons.Default.FolderOpen,
             label = "Open Instance Folder",
-            tint = Color(0xFF94A3B8),
+            tint = Color(0xFFA3A3A3),
             onClick = {
                 onDismissRequest()
                 onOpenFolder()
@@ -101,7 +101,7 @@ fun InstanceQuickActionMenu(
         QuickMenuItem(
             icon = Icons.Default.ContentCopy,
             label = "Duplicate Instance",
-            tint = Color(0xFF94A3B8),
+            tint = Color(0xFFA3A3A3),
             onClick = {
                 onDismissRequest()
                 onDuplicate()
@@ -112,7 +112,7 @@ fun InstanceQuickActionMenu(
         QuickMenuItem(
             icon = Icons.Default.FileDownload,
             label = "Export as Modpack",
-            tint = Color(0xFF94A3B8),
+            tint = Color(0xFFA3A3A3),
             onClick = {
                 onDismissRequest()
                 onExport()
@@ -123,7 +123,7 @@ fun InstanceQuickActionMenu(
         QuickMenuItem(
             icon = Icons.Default.DriveFileRenameOutline,
             label = "Rename Instance",
-            tint = Color(0xFF94A3B8),
+            tint = Color(0xFFA3A3A3),
             onClick = {
                 onDismissRequest()
                 onRename()
@@ -135,7 +135,7 @@ fun InstanceQuickActionMenu(
             QuickMenuItem(
                 icon = Icons.Default.Image,
                 label = "Change Logo",
-                tint = Color(0xFF94A3B8),
+                tint = Color(0xFFA3A3A3),
                 onClick = {
                     onDismissRequest()
                     onEditLogo()
@@ -147,7 +147,7 @@ fun InstanceQuickActionMenu(
         QuickMenuItem(
             icon = Icons.Default.Build,
             label = "Verify & Repair Files",
-            tint = Color(0xFF94A3B8),
+            tint = Color(0xFFA3A3A3),
             onClick = {
                 onDismissRequest()
                 onRepair()
@@ -156,7 +156,7 @@ fun InstanceQuickActionMenu(
 
         HorizontalDivider(
             modifier = Modifier.padding(vertical = 4.dp),
-            color = Color(0xFF1B1F2C)
+            color = Color(0xFF242424)
         )
 
         // 8. Delete
@@ -191,7 +191,7 @@ private fun QuickMenuItem(
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = label,
-                    color = if (tint == Color(0xFFEF4444)) Color(0xFFEF4444) else Color(0xFFE2E8F0),
+                    color = if (tint == Color(0xFFEF4444)) Color(0xFFEF4444) else Color(0xFFE5E5E5),
                     fontSize = 13.sp
                 )
             }

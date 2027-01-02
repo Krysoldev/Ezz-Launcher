@@ -18,34 +18,38 @@ fun EzzTheme(
     val materialColorScheme = if (colors.isDark) {
         darkColorScheme(
             primary = colors.primary,
-            onPrimary = Color(0xFF0B0F19),
+            onPrimary = colors.onPrimary,
             primaryContainer = colors.surfaceVariant,
             onPrimaryContainer = colors.textPrimary,
             secondary = colors.secondary,
-            onSecondary = Color.White,
+            onSecondary = colors.onPrimary,
             background = colors.background,
             onBackground = colors.textPrimary,
             surface = colors.surface,
             onSurface = colors.textPrimary,
             surfaceVariant = colors.surfaceVariant,
             onSurfaceVariant = colors.textSecondary,
+            outline = colors.border,
+            outlineVariant = colors.borderSubtle,
             error = colors.danger,
             onError = Color.White
         )
     } else {
         lightColorScheme(
             primary = colors.primary,
-            onPrimary = Color.White,
+            onPrimary = colors.onPrimary,
             primaryContainer = colors.surfaceVariant,
             onPrimaryContainer = colors.textPrimary,
             secondary = colors.secondary,
-            onSecondary = Color.White,
+            onSecondary = colors.onPrimary,
             background = colors.background,
             onBackground = colors.textPrimary,
             surface = colors.surface,
             onSurface = colors.textPrimary,
             surfaceVariant = colors.surfaceVariant,
             onSurfaceVariant = colors.textSecondary,
+            outline = colors.border,
+            outlineVariant = colors.borderSubtle,
             error = colors.danger,
             onError = Color.White
         )
@@ -57,6 +61,7 @@ fun EzzTheme(
     ) {
         MaterialTheme(
             colorScheme = materialColorScheme,
+            typography = EzzTypography,
             content = content
         )
     }

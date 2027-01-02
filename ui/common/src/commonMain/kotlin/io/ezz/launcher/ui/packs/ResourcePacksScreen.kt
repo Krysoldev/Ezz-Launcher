@@ -54,7 +54,7 @@ fun ResourcePacksScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF07080A))
+            .background(Color(0xFF080808))
     ) {
         if (instances.isEmpty()) {
             // Empty State
@@ -70,8 +70,8 @@ fun ResourcePacksScreen(
                         modifier = Modifier
                             .size(56.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF222735), RoundedCornerShape(12.dp)),
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF292929), RoundedCornerShape(12.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -91,7 +91,7 @@ fun ResourcePacksScreen(
 
                     Text(
                         text = "Create a Minecraft instance to install and manage Resource Packs.",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 12.sp
                     )
 
@@ -112,8 +112,8 @@ fun ResourcePacksScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color(0xFF0C0E12))
-                        .border(1.dp, Color(0xFF1A1D26))
+                        .background(Color(0xFF0C0C0C))
+                        .border(1.dp, Color(0xFF1F1F1F))
                         .padding(horizontal = 24.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -127,7 +127,7 @@ fun ResourcePacksScreen(
                         )
                         Text(
                             text = "Browse Modrinth texture packs and manage installed packs",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 11.sp
                         )
                     }
@@ -137,8 +137,8 @@ fun ResourcePacksScreen(
                         Row(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                                 .clickable { showInstanceDropdown = true }
                                 .padding(horizontal = 14.dp, vertical = 7.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -153,7 +153,7 @@ fun ResourcePacksScreen(
                             Icon(
                                 imageVector = Icons.Default.ArrowDropDown,
                                 contentDescription = null,
-                                tint = Color(0xFF94A3B8),
+                                tint = Color(0xFFA3A3A3),
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -161,14 +161,14 @@ fun ResourcePacksScreen(
                         DropdownMenu(
                             expanded = showInstanceDropdown,
                             onDismissRequest = { showInstanceDropdown = false },
-                            modifier = Modifier.background(Color(0xFF141720))
+                            modifier = Modifier.background(Color(0xFF161616))
                         ) {
                             instances.forEach { inst ->
                                 DropdownMenuItem(
                                     text = {
                                         Text(
                                             text = inst.name,
-                                            color = if (inst.id == currentInst.id) Color.White else Color(0xFF94A3B8),
+                                            color = if (inst.id == currentInst.id) Color.White else Color(0xFFA3A3A3),
                                             fontWeight = if (inst.id == currentInst.id) FontWeight.Bold else FontWeight.Normal
                                         )
                                     },

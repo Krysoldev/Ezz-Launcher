@@ -64,8 +64,8 @@ fun TopBar(
         modifier = modifier
             .fillMaxWidth()
             .height(54.dp)
-            .background(Color(0xFF07080A))
-            .border(androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1A1D26)))
+            .background(Color(0xFF080808))
+            .border(androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1F1F1F)))
             .padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -121,8 +121,8 @@ fun TopBar(
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(if (isAccountHovered || isAccountSwitcherOpen) Color(0xFF141720) else Color(0xFF0E1015))
-                        .border(1.dp, if (isAccountHovered || isAccountSwitcherOpen) Color(0xFF2E3648) else Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                        .background(if (isAccountHovered || isAccountSwitcherOpen) Color(0xFF161616) else Color(0xFF0E1015))
+                        .border(1.dp, if (isAccountHovered || isAccountSwitcherOpen) Color(0xFF333333) else Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                         .clickable(
                             interactionSource = accountInteraction,
                             indication = null,
@@ -162,7 +162,7 @@ fun TopBar(
                                 AccountType.OFFLINE -> "Offline Account"
                                 null -> "Select Account"
                             },
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 9.5.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -175,13 +175,13 @@ fun TopBar(
                     onDismissRequest = { isAccountSwitcherOpen = false },
                     modifier = Modifier
                         .widthIn(min = 230.dp, max = 280.dp)
-                        .background(Color(0xFF101318))
-                        .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                         .padding(vertical = 4.dp)
                 ) {
                     Text(
                         text = "PLAYER ACCOUNTS",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.6.sp,
@@ -209,13 +209,13 @@ fun TopBar(
                                         Column {
                                             Text(
                                                 text = acc.username,
-                                                color = if (isSelected) Color.White else Color(0xFFCBD5E1),
+                                                color = if (isSelected) Color.White else Color(0xFFD4D4D4),
                                                 fontSize = 12.sp,
                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                             )
                                             Text(
                                                 text = if (acc.type == AccountType.MICROSOFT) "Microsoft" else "Offline",
-                                                color = Color(0xFF64748B),
+                                                color = Color(0xFF737373),
                                                 fontSize = 10.sp
                                             )
                                         }
@@ -239,7 +239,7 @@ fun TopBar(
                     }
 
                     HorizontalDivider(
-                        color = Color(0xFF1A1D26),
+                        color = Color(0xFF1F1F1F),
                         thickness = 1.dp,
                         modifier = Modifier.padding(vertical = 4.dp)
                     )
@@ -260,8 +260,8 @@ fun TopBar(
                     DropdownMenuItem(
                         text = {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Icon(Icons.Default.ManageAccounts, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(15.dp))
-                                Text("Manage Accounts", color = Color(0xFF94A3B8), fontSize = 12.sp)
+                                Icon(Icons.Default.ManageAccounts, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(15.dp))
+                                Text("Manage Accounts", color = Color(0xFFA3A3A3), fontSize = 12.sp)
                             }
                         },
                         onClick = {
@@ -287,8 +287,8 @@ private fun TopBarIconAction(
 
     val bgColor by animateColorAsState(
         targetValue = when {
-            isActive -> Color(0xFF1A1E29)
-            isHovered -> Color(0xFF141720)
+            isActive -> Color(0xFF222222)
+            isHovered -> Color(0xFF161616)
             else -> Color(0xFF0E1015)
         },
         animationSpec = tween(120)
@@ -297,8 +297,8 @@ private fun TopBarIconAction(
     val borderColor by animateColorAsState(
         targetValue = when {
             isActive -> Color.White
-            isHovered -> Color(0xFF2E3648)
-            else -> Color(0xFF1A1D26)
+            isHovered -> Color(0xFF333333)
+            else -> Color(0xFF1F1F1F)
         },
         animationSpec = tween(120)
     )
@@ -319,7 +319,7 @@ private fun TopBarIconAction(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            tint = if (isActive || isHovered) Color.White else Color(0xFF94A3B8),
+            tint = if (isActive || isHovered) Color.White else Color(0xFFA3A3A3),
             modifier = Modifier.size(15.dp)
         )
     }

@@ -93,7 +93,7 @@ fun AccountsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF07080A))
+            .background(Color(0xFF080808))
             .padding(horizontal = 28.dp, vertical = 22.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
@@ -115,7 +115,7 @@ fun AccountsScreen(
                 )
                 Text(
                     text = "Manage your Minecraft identities and profiles",
-                    color = Color(0xFF8B949E),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.5.sp
                 )
             }
@@ -160,7 +160,7 @@ fun AccountsScreen(
             if (accounts.isNotEmpty()) {
                 Text(
                     text = if (accounts.size == 1) "1 account" else "${accounts.size} accounts",
-                    color = Color(0xFF8B949E),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -232,10 +232,10 @@ private fun UnifiedAccountCard(
             .scale(scale)
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(if (isActive) Color(0xFF131122) else if (isHovered) Color(0xFF161A24) else Color(0xFF10131A))
+            .background(if (isActive) Color(0xFF151515) else if (isHovered) Color(0xFF141414) else Color(0xFF101010))
             .border(
                 1.dp,
-                if (isActive) Color(0xFF8B5CF6).copy(alpha = 0.75f) else if (isHovered) Color(0xFF2D3448) else Color(0xFF1B1F2C),
+                if (isActive) Color(0xFF4A4A4A) else if (isHovered) Color(0xFF333333) else Color(0xFF242424),
                 RoundedCornerShape(10.dp)
             )
             .clickable(
@@ -276,18 +276,18 @@ private fun UnifiedAccountCard(
                     ) {
                         Text(
                             text = if (isMicrosoft) "Microsoft Account" else "Offline Account",
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.5.sp
                         )
                         Text(
                             text = "·",
-                            color = Color(0xFF475569),
+                            color = Color(0xFF525252),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = if (isMicrosoft) "Minecraft Java Edition" else "Local Profile",
-                            color = if (isMicrosoft) Color(0xFFA78BFA) else Color(0xFF64748B),
+                            color = if (isMicrosoft) Color(0xFFF5F5F5) else Color(0xFF737373),
                             fontSize = 11.5.sp,
                             fontWeight = if (isMicrosoft) FontWeight.SemiBold else FontWeight.Normal
                         )
@@ -339,7 +339,7 @@ private fun UnifiedAccountCard(
                         modifier = Modifier
                             .size(30.dp)
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (isMenuHovered || menuExpanded) Color(0xFF1A1F2C) else Color.Transparent)
+                            .background(if (isMenuHovered || menuExpanded) Color(0xFF222222) else Color.Transparent)
                             .clickable(
                                 interactionSource = menuInteraction,
                                 indication = null,
@@ -350,7 +350,7 @@ private fun UnifiedAccountCard(
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "Options",
-                            tint = if (isMenuHovered || menuExpanded) Color.White else Color(0xFF8B949E),
+                            tint = if (isMenuHovered || menuExpanded) Color.White else Color(0xFFA3A3A3),
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -359,8 +359,8 @@ private fun UnifiedAccountCard(
                         expanded = menuExpanded,
                         onDismissRequest = { menuExpanded = false },
                         modifier = Modifier
-                            .background(Color(0xFF10131A))
-                            .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF101010))
+                            .border(1.dp, Color(0xFF242424), RoundedCornerShape(8.dp))
                     ) {
                         if (!isActive) {
                             DropdownMenuItem(
@@ -398,7 +398,7 @@ private fun UnifiedAccountCard(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(1.dp)
-                                    .background(Color(0xFF1E2433))
+                                    .background(Color(0xFF242424))
                             )
                         }
 
@@ -436,8 +436,8 @@ private fun EmptyAccountsCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF0C0E12))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(12.dp))
+            .background(Color(0xFF0C0C0C))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(12.dp))
             .padding(horizontal = 24.dp, vertical = 36.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -449,14 +449,14 @@ private fun EmptyAccountsCard(
                 modifier = Modifier
                     .size(52.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF141720))
-                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(12.dp)),
+                    .background(Color(0xFF161616))
+                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(12.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Default.Person,
                     contentDescription = null,
-                    tint = Color(0xFF94A3B8),
+                    tint = Color(0xFFA3A3A3),
                     modifier = Modifier.size(26.dp)
                 )
             }
@@ -473,7 +473,7 @@ private fun EmptyAccountsCard(
                 )
                 Text(
                     text = "Add a Microsoft account or create an offline profile to get started.",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 12.5.sp,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )

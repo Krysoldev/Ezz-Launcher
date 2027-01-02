@@ -87,8 +87,8 @@ fun EditInstanceDialog(
                 .fillMaxWidth(0.95f)
                 .height(540.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF101318))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFF101010))
         ) {
             Column(modifier = Modifier.fillMaxWidth().padding(22.dp)) {
                 // Header
@@ -124,7 +124,7 @@ fun EditInstanceDialog(
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
                                     text = "• Minecraft ${instance.minecraftVersion}",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 12.sp
                                 )
                             }
@@ -154,8 +154,8 @@ fun EditInstanceDialog(
                             .width(180.dp)
                             .fillMaxHeight()
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF0C0E12))
-                            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF0C0C0C))
+                            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                             .padding(6.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
@@ -165,7 +165,7 @@ fun EditInstanceDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(if (isSelected) Color(0xFF1A1E29) else Color.Transparent)
+                                    .background(if (isSelected) Color(0xFF222222) else Color.Transparent)
                                     .then(
                                         if (isSelected) Modifier.border(1.dp, Color.White, RoundedCornerShape(6.dp))
                                         else Modifier
@@ -177,13 +177,13 @@ fun EditInstanceDialog(
                                 Icon(
                                     imageVector = section.icon,
                                     contentDescription = null,
-                                    tint = if (isSelected) Color.White else Color(0xFF64748B),
+                                    tint = if (isSelected) Color.White else Color(0xFF737373),
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Text(
                                     text = section.title,
-                                    color = if (isSelected) Color.White else Color(0xFF94A3B8),
+                                    color = if (isSelected) Color.White else Color(0xFFA3A3A3),
                                     fontSize = 12.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                 )
@@ -197,8 +197,8 @@ fun EditInstanceDialog(
                             .weight(1f)
                             .fillMaxHeight()
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF0C0E12))
-                            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF0C0C0C))
+                            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                             .padding(18.dp)
                     ) {
                         Column(
@@ -271,7 +271,7 @@ fun EditInstanceDialog(
                                             }
                                             Text(
                                                 text = if (!customIconPath.isNullOrBlank()) "Custom icon active" else "Using default 3D block icon",
-                                                color = Color(0xFF64748B),
+                                                color = Color(0xFF737373),
                                                 fontSize = 11.sp
                                             )
                                         }
@@ -280,9 +280,9 @@ fun EditInstanceDialog(
                                     EzzCard(modifier = Modifier.fillMaxWidth()) {
                                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                             Text("Metadata & Location", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                                            Text("Game Version: Minecraft ${instance.minecraftVersion}", color = Color(0xFF94A3B8), fontSize = 11.sp)
-                                            Text("Mod Loader: ${instance.loaderType.name}", color = Color(0xFF94A3B8), fontSize = 11.sp)
-                                            Text("Root: ${viewModel.pathProvider.getInstanceDirectory(instance.id)}", color = Color(0xFF64748B), fontSize = 10.sp)
+                                            Text("Game Version: Minecraft ${instance.minecraftVersion}", color = Color(0xFFA3A3A3), fontSize = 11.sp)
+                                            Text("Mod Loader: ${instance.loaderType.name}", color = Color(0xFFA3A3A3), fontSize = 11.sp)
+                                            Text("Root: ${viewModel.pathProvider.getInstanceDirectory(instance.id)}", color = Color(0xFF737373), fontSize = 10.sp)
                                         }
                                     }
                                 }
@@ -328,7 +328,7 @@ fun EditInstanceDialog(
                                     if (installedMods.isEmpty()) {
                                         Text(
                                             text = "No mods found in this instance. Use the Mods tab or drag .jar files into the mods folder.",
-                                            color = Color(0xFF64748B),
+                                            color = Color(0xFF737373),
                                             fontSize = 12.sp
                                         )
                                     } else {
@@ -337,14 +337,14 @@ fun EditInstanceDialog(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .clip(RoundedCornerShape(4.dp))
-                                                    .background(Color(0xFF141720))
-                                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                                    .background(Color(0xFF161616))
+                                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                                     .padding(horizontal = 10.dp, vertical = 6.dp),
                                                 horizontalArrangement = Arrangement.SpaceBetween,
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Text(mod.name, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                                                Text(mod.version, color = Color(0xFF64748B), fontSize = 11.sp)
+                                                Text(mod.version, color = Color(0xFF737373), fontSize = 11.sp)
                                             }
                                         }
                                     }

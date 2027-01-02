@@ -180,8 +180,8 @@ fun ImportModpackDialog(
             modifier = Modifier
                 .width(520.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF101318))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(12.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(12.dp))
                 .padding(24.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -199,8 +199,8 @@ fun ImportModpackDialog(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp)),
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -221,7 +221,7 @@ fun ImportModpackDialog(
                             )
                             Text(
                                 text = "Modrinth Modpack (*.mrpack)",
-                                color = Color(0xFF64748B),
+                                color = Color(0xFF737373),
                                 fontSize = 11.sp
                             )
                         }
@@ -231,7 +231,7 @@ fun ImportModpackDialog(
                         Icon(
                             Icons.Default.Close,
                             contentDescription = "Close",
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF737373),
                             modifier = Modifier
                                 .size(18.dp)
                                 .clip(CircleShape)
@@ -411,8 +411,8 @@ private fun DropzoneView(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFF07080A))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                .background(Color(0xFF080808))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
                 .clickable { if (!isValidating) onChooseFile() }
                 .padding(32.dp),
             contentAlignment = Alignment.Center
@@ -438,8 +438,8 @@ private fun DropzoneView(
                         modifier = Modifier
                             .size(54.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF222735), CircleShape),
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF292929), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -459,7 +459,7 @@ private fun DropzoneView(
                         )
                         Text(
                             text = "or click to browse local files",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 12.sp
                         )
                     }
@@ -499,8 +499,8 @@ private fun PreviewView(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF07080A))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                .background(Color(0xFF080808))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                 .padding(14.dp)
         ) {
             Row(
@@ -525,7 +525,7 @@ private fun PreviewView(
                             modifier = Modifier
                                 .size(56.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                         )
                     } else {
                         FallbackIcon()
@@ -552,7 +552,7 @@ private fun PreviewView(
                     if (!summary.isNullOrBlank()) {
                         Text(
                             text = summary,
-                            color = Color(0xFF94A3B8),
+                            color = Color(0xFFA3A3A3),
                             fontSize = 11.5.sp,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
@@ -577,7 +577,7 @@ private fun PreviewView(
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 text = "INSTANCE NAME",
-                color = Color(0xFF94A3B8),
+                color = Color(0xFFA3A3A3),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.5.sp
@@ -683,8 +683,8 @@ private fun ImportingProgressView(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFF07080A))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                .background(Color(0xFF080808))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
                 .padding(16.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -713,7 +713,7 @@ private fun ImportingProgressView(
                         .fillMaxWidth()
                         .height(6.dp)
                         .clip(RoundedCornerShape(3.dp))
-                        .background(Color(0xFF1A1D26))
+                        .background(Color(0xFF1F1F1F))
                 ) {
                     Box(
                         modifier = Modifier
@@ -722,7 +722,7 @@ private fun ImportingProgressView(
                             .clip(RoundedCornerShape(3.dp))
                             .background(
                                 Brush.horizontalGradient(
-                                    colors = listOf(Color(0xFFFFFFFF), Color(0xFF94A3B8))
+                                    colors = listOf(Color(0xFFFFFFFF), Color(0xFFA3A3A3))
                                 )
                             )
                     )
@@ -732,7 +732,7 @@ private fun ImportingProgressView(
                 val msg = progress?.message ?: "Preparing modpack import..."
                 Text(
                     text = msg,
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 11.5.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -816,13 +816,13 @@ private fun StageChecklistItem(
                 modifier = Modifier
                     .size(14.dp)
                     .clip(CircleShape)
-                    .border(1.dp, Color(0xFF2E3648), CircleShape)
+                    .border(1.dp, Color(0xFF333333), CircleShape)
             )
         }
 
         Text(
             text = title,
-            color = if (isPassed || isActive) Color.White else Color(0xFF64748B),
+            color = if (isPassed || isActive) Color.White else Color(0xFF737373),
             fontSize = 12.5.sp,
             fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal
         )
@@ -853,8 +853,8 @@ private fun SuccessView(
             modifier = Modifier
                 .size(56.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF141720))
-                .border(1.dp, Color(0xFF222735), CircleShape),
+                .background(Color(0xFF161616))
+                .border(1.dp, Color(0xFF292929), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -878,7 +878,7 @@ private fun SuccessView(
             )
             Text(
                 text = "'$displayName' is ready to launch!",
-                color = Color(0xFF94A3B8),
+                color = Color(0xFFA3A3A3),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium
             )
@@ -939,8 +939,8 @@ private fun FallbackIcon() {
         modifier = Modifier
             .size(56.dp)
             .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xFF141720))
-            .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp)),
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp)),
         contentAlignment = Alignment.Center
     ) {
         Icon(

@@ -32,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FolderOpen
@@ -113,7 +114,7 @@ fun HomeScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF07080A)),
+            .background(Color(0xFF080808)),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -130,8 +131,8 @@ fun HomeScreen(
                 EzzCard(
                     modifier = Modifier.fillMaxWidth(),
                     variant = EzzCardVariant.OUTLINED,
-                    borderColor = Color(0xFF2E3D52),
-                    backgroundColor = Color(0xFF0C1017)
+                    borderColor = Color(0xFF333333),
+                    backgroundColor = Color(0xFF101010)
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
@@ -145,9 +146,9 @@ fun HomeScreen(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Box(
                                     modifier = Modifier
-                                        .size(8.dp)
+                                        .size(7.dp)
                                         .clip(CircleShape)
-                                        .background(Color(0xFF38BDF8))
+                                        .background(Color.White)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Text(
@@ -188,7 +189,7 @@ fun HomeScreen(
                                     Icon(
                                         imageVector = Icons.Default.Close,
                                         contentDescription = "Dismiss",
-                                        tint = Color(0xFF94A3B8),
+                                        tint = Color(0xFFA3A3A3),
                                         modifier = Modifier.size(16.dp).clickable { isUpdateDismissedForSession = true }
                                     )
                                 }
@@ -199,15 +200,15 @@ fun HomeScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(
                                     text = updateDownloadStatus ?: "Preparing update installer...",
-                                    color = Color(0xFF94A3B8),
+                                    color = Color(0xFFA3A3A3),
                                     fontSize = 11.5.sp
                                 )
                                 if (updateDownloadProgress != null) {
                                     LinearProgressIndicator(
                                         progress = { updateDownloadProgress!! },
                                         modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
-                                        color = Color(0xFF38BDF8),
-                                        trackColor = Color(0xFF1E2638)
+                                        color = Color.White,
+                                        trackColor = Color(0xFF242424)
                                     )
                                 }
                             }
@@ -289,7 +290,7 @@ fun HomeScreen(
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = "Release Date: ${latest.publishedAt?.take(10) ?: "Latest"} • Windows Setup",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 11.5.sp
                             )
                         }
@@ -304,12 +305,12 @@ fun HomeScreen(
                     EzzCard(
                         modifier = Modifier.fillMaxWidth(),
                         variant = EzzCardVariant.SURFACE,
-                        borderColor = Color(0xFF1E2638)
+                        borderColor = Color(0xFF292929)
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
                             Text(
                                 text = "WHAT'S NEW",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -342,7 +343,7 @@ fun HomeScreen(
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = "Your Microsoft accounts, offline profiles, instances, mods, worlds, and settings will be completely preserved. The installer will update Ezz Launcher in-place.",
-                                color = Color(0xFFCBD5E1),
+                                color = Color(0xFFD4D4D4),
                                 fontSize = 11.5.sp
                             )
                         }
@@ -352,15 +353,15 @@ fun HomeScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
                                 text = updateDownloadStatus ?: "Preparing update...",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 11.5.sp
                             )
                             if (updateDownloadProgress != null) {
                                 LinearProgressIndicator(
                                     progress = { updateDownloadProgress!! },
                                     modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
-                                    color = Color(0xFF38BDF8),
-                                    trackColor = Color(0xFF1E2638)
+                                    color = Color.White,
+                                    trackColor = Color(0xFF242424)
                                 )
                             }
                         }
@@ -422,7 +423,7 @@ private fun HomeQuickActionsRow(
         HomeQuickActionCard(
             title = "Accounts",
             subtitle = activeAccountName,
-            icon = Icons.Default.Person,
+            icon = Icons.Default.AccountCircle,
             modifier = Modifier.weight(1f),
             onClick = { onNavigate(NavigationScreen.ACCOUNTS) }
         )
@@ -456,10 +457,10 @@ private fun HomeQuickActionCard(
         modifier = modifier
             .scale(scale)
             .clip(RoundedCornerShape(10.dp))
-            .background(if (isHovered) Color(0xFF141824) else Color(0xFF10131A))
+            .background(if (isHovered) Color(0xFF1A1A1A) else Color(0xFF101010))
             .border(
                 1.dp,
-                if (isHovered) Color(0xFF8B5CF6).copy(alpha = 0.65f) else Color(0xFF1B1F2C),
+                if (isHovered) Color(0xFF404040) else Color(0xFF242424),
                 RoundedCornerShape(10.dp)
             )
             .clickable(
@@ -467,7 +468,7 @@ private fun HomeQuickActionCard(
                 indication = null,
                 onClick = onClick
             )
-            .padding(horizontal = 16.dp, vertical = 13.dp)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -477,13 +478,14 @@ private fun HomeQuickActionCard(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(if (isHovered) Color(0x338B5CF6) else Color(0x1F8B5CF6)),
+                    .background(if (isHovered) Color(0xFF262626) else Color(0xFF1C1C1C))
+                    .border(1.dp, if (isHovered) Color(0xFF3A3A3A) else Color(0xFF292929), RoundedCornerShape(8.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = title,
-                    tint = if (isHovered) Color.White else Color(0xFFA78BFA),
+                    tint = if (isHovered) Color.White else Color(0xFFD4D4D4),
                     modifier = Modifier.size(17.dp)
                 )
             }
@@ -498,7 +500,7 @@ private fun HomeQuickActionCard(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.sp,
                     maxLines = 1
                 )
@@ -520,8 +522,8 @@ private fun UserWelcomeCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF10131A))
-            .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF242424), RoundedCornerShape(10.dp))
             .padding(horizontal = 18.dp, vertical = 14.dp)
     ) {
         Row(
@@ -543,10 +545,10 @@ private fun UserWelcomeCard(
                 Column(verticalArrangement = Arrangement.Center) {
                     Text(
                         text = "WELCOME BACK",
-                        color = Color(0xFFA78BFA),
-                        fontSize = 10.5.sp,
+                        color = Color(0xFF737373),
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.8.sp
+                        letterSpacing = 1.sp
                     )
                     Text(
                         text = account?.username ?: "Guest Player",
@@ -565,22 +567,22 @@ private fun UserWelcomeCard(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(if (isMicrosoft) Color(0x268B5CF6) else Color(0xFF161A24))
-                                .border(1.dp, if (isMicrosoft) Color(0xFF6D28D9) else Color(0xFF1B1F2C), RoundedCornerShape(4.dp))
+                                .background(if (isMicrosoft) Color(0xFF1C1C1C) else Color(0xFF161616))
+                                .border(1.dp, if (isMicrosoft) Color(0xFF3A3A3A) else Color(0xFF292929), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 7.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 text = if (isMicrosoft) "Microsoft Account" else "Offline Account",
-                                color = if (isMicrosoft) Color(0xFFDDD6FE) else Color(0xFF94A3B8),
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold
+                                color = if (isMicrosoft) Color(0xFFF5F5F5) else Color(0xFFA3A3A3),
+                                fontSize = 10.5.sp,
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
 
                         val uuidText = account?.uuid?.let { "UUID: ${it.take(18)}..." } ?: "UUID: offline-local-session"
                         Text(
                             text = uuidText,
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -624,8 +626,8 @@ private fun ActiveLaunchTargetCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF10131A))
-            .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(12.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF242424), RoundedCornerShape(12.dp))
             .padding(horizontal = 22.dp, vertical = 20.dp)
     ) {
         if (instance != null) {
@@ -672,10 +674,10 @@ private fun ActiveLaunchTargetCard(
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
                                 text = "ACTIVE INSTANCE",
-                                color = Color(0xFFA78BFA),
-                                fontSize = 10.5.sp,
+                                color = Color(0xFF737373),
+                                fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
-                                letterSpacing = 0.8.sp
+                                letterSpacing = 1.sp
                             )
                             Text(
                                 text = instance.name,
@@ -690,7 +692,7 @@ private fun ActiveLaunchTargetCard(
                             ) {
                                 Text(
                                     text = "Minecraft ${instance.minecraftVersion} • ${instance.loaderType.name}",
-                                    color = Color(0xFFCBD5E1),
+                                    color = Color(0xFFD4D4D4),
                                     fontSize = 12.5.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -706,7 +708,7 @@ private fun ActiveLaunchTargetCard(
 
                                 Text(
                                     text = "•  $lastPlayedStr",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -722,8 +724,8 @@ private fun ActiveLaunchTargetCard(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isHovered) Color(0xFF181C28) else Color(0xFF141720))
-                                .border(1.dp, if (isHovered) Color(0xFF323A4E) else Color(0xFF222735), RoundedCornerShape(8.dp))
+                                .background(if (isHovered) Color(0xFF1C1C1C) else Color(0xFF161616))
+                                .border(1.dp, if (isHovered) Color(0xFF3A3A3A) else Color(0xFF292929), RoundedCornerShape(8.dp))
                                 .clickable(
                                     interactionSource = interactionSource,
                                     indication = null,
@@ -745,7 +747,7 @@ private fun ActiveLaunchTargetCard(
                                 Icon(
                                     imageVector = Icons.Default.ArrowDropDown,
                                     contentDescription = "Switch",
-                                    tint = Color(0xFF94A3B8),
+                                    tint = Color(0xFFA3A3A3),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -755,8 +757,8 @@ private fun ActiveLaunchTargetCard(
                             expanded = isDropdownOpen,
                             onDismissRequest = { isDropdownOpen = false },
                             modifier = Modifier
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(6.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
                         ) {
                             instances.forEach { inst ->
                                 DropdownMenuItem(
@@ -767,13 +769,13 @@ private fun ActiveLaunchTargetCard(
                                         ) {
                                             Text(
                                                 text = inst.name,
-                                                color = if (inst.id == instance.id) Color.White else Color(0xFFCBD5E1),
+                                                color = if (inst.id == instance.id) Color.White else Color(0xFFD4D4D4),
                                                 fontSize = 13.sp,
                                                 fontWeight = if (inst.id == instance.id) FontWeight.Bold else FontWeight.Normal
                                             )
                                             Text(
                                                 text = "(${inst.minecraftVersion} · ${inst.loaderType.name})",
-                                                color = Color(0xFF64748B),
+                                                color = Color(0xFF737373),
                                                 fontSize = 11.5.sp
                                             )
                                         }
@@ -819,14 +821,14 @@ private fun ActiveLaunchTargetCard(
                             if (!isErr) {
                                 CircularProgressIndicator(
                                     modifier = Modifier.size(12.dp),
-                                    color = Color(0xFFA78BFA),
+                                    color = Color.White,
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                             }
                             Text(
                                 text = launchProgress.stage.uppercase(),
-                                color = if (isErr) Color(0xFFEF4444) else Color(0xFFA78BFA),
+                                color = if (isErr) Color(0xFFEF4444) else Color.White,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -835,13 +837,13 @@ private fun ActiveLaunchTargetCard(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(12.dp),
-                                color = Color(0xFFA78BFA),
+                                color = Color.White,
                                 strokeWidth = 2.dp
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "LAUNCHING...",
-                                color = Color(0xFFA78BFA),
+                                color = Color.White,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -897,31 +899,32 @@ private fun ActiveLaunchTargetCard(
                     }
 
                     val scale by animateFloatAsState(
-                        targetValue = if (isPressed) 0.97f else if (isHovered && !isRunning && !isLaunching) 1.025f else 1.0f,
-                        animationSpec = tween(120)
+                        targetValue = if (isPressed) 0.975f else if (isHovered && !isRunning && !isLaunching) 1.015f else 1.0f,
+                        animationSpec = io.ezz.launcher.ui.theme.EzzMotion.standardTween(io.ezz.launcher.ui.theme.EzzMotion.ButtonMs, true)
                     )
 
                     Box(
                         modifier = Modifier
                             .scale(scale)
-                            .clip(RoundedCornerShape(9.dp))
+                            .clip(RoundedCornerShape(8.dp))
                             .background(
                                 when {
-                                    isRunning -> Color(0xFF131122)
-                                    isLaunching -> Color(0xFF261838)
-                                    isHovered -> Color(0xFF7C3AED)
-                                    else -> Color(0xFF8B5CF6)
+                                    isRunning -> Color(0xFF101010)
+                                    isLaunching -> Color(0xFF1C1C1C)
+                                    isPressed -> Color(0xFFD4D4D4)
+                                    isHovered -> Color(0xFFE5E5E5)
+                                    else -> Color(0xFFFFFFFF)
                                 }
                             )
                             .border(
                                 1.dp,
                                 when {
-                                    isRunning -> Color(0xFF10B981)
-                                    isLaunching -> Color(0xFF6D28D9)
-                                    isHovered -> Color(0xFFA78BFA)
-                                    else -> Color(0xFF8B5CF6)
+                                    isRunning -> Color(0xFF22C55E)
+                                    isLaunching -> Color(0xFF3A3A3A)
+                                    isHovered -> Color(0xFFE5E5E5)
+                                    else -> Color(0xFFFFFFFF)
                                 },
-                                RoundedCornerShape(9.dp)
+                                RoundedCornerShape(8.dp)
                             )
                             .clickable(
                                 interactionSource = interactionSource,
@@ -929,7 +932,7 @@ private fun ActiveLaunchTargetCard(
                                 enabled = !isRunning && !isLaunching,
                                 onClick = onLaunch
                             )
-                            .padding(horizontal = 46.dp, vertical = 14.dp),
+                            .padding(horizontal = 46.dp, vertical = 13.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         when {
@@ -942,7 +945,7 @@ private fun ActiveLaunchTargetCard(
                                 Text(
                                     text = prepText,
                                     color = Color.White,
-                                    fontSize = 14.sp,
+                                    fontSize = 13.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 0.6.sp
                                 )
@@ -957,7 +960,7 @@ private fun ActiveLaunchTargetCard(
                                 Text(
                                     text = prepText,
                                     color = Color.White,
-                                    fontSize = 14.sp,
+                                    fontSize = 13.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 0.6.sp
                                 )
@@ -970,16 +973,16 @@ private fun ActiveLaunchTargetCard(
                                     Icon(
                                         imageVector = Icons.Default.PlayArrow,
                                         contentDescription = "Play",
-                                        tint = Color.White,
-                                        modifier = Modifier.size(22.dp)
+                                        tint = Color(0xFF080808),
+                                        modifier = Modifier.size(21.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
                                         text = "PLAY",
-                                        color = Color.White,
-                                        fontSize = 15.sp,
+                                        color = Color(0xFF080808),
+                                        fontSize = 14.5.sp,
                                         fontWeight = FontWeight.Black,
-                                        letterSpacing = 0.8.sp
+                                        letterSpacing = 1.sp
                                     )
                                 }
                             }
@@ -1032,7 +1035,7 @@ private fun ActiveLaunchTargetCard(
                 )
                 Text(
                     text = "Create or select an instance to configure your launch target.",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 13.sp
                 )
                 EzzButton(
@@ -1052,13 +1055,13 @@ private fun TargetPillBadge(text: String) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(Color(0xFF141720))
-            .border(1.dp, Color(0xFF222735), RoundedCornerShape(6.dp))
+            .background(Color(0xFF161616))
+            .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
             .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
         Text(
             text = text,
-            color = Color(0xFFCBD5E1),
+            color = Color(0xFFD4D4D4),
             fontSize = 11.5.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,

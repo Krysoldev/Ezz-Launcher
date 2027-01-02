@@ -1,17 +1,7 @@
 package io.ezz.launcher.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.PointerIcon
-import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -24,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -39,15 +30,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.ezz.launcher.ui.theme.EzzMotion
+import io.ezz.launcher.ui.theme.EzzPalette
+import io.ezz.launcher.ui.theme.EzzRadius
 import io.ezz.launcher.ui.theme.EzzTheme
 
 @Composable
@@ -67,9 +70,10 @@ fun EzzTextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    cornerRadius: Dp = 6.dp
+    cornerRadius: Dp = EzzRadius.sm
 ) {
     val colors = EzzTheme.colors
+    val enableAnim = EzzTheme.state.enableAnimations
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
 
@@ -84,17 +88,31 @@ fun EzzTextField(
             )
         }
 
-        val borderColor = when {
-            error != null -> colors.danger
-            isFocused -> Color(0xFF8B5CF6)
-            else -> Color(0xFF1B1F2C)
-        }
+        val borderColor by animateColorAsState(
+            targetValue = when {
+                error != null -> EzzPalette.Danger
+                isFocused -> EzzPalette.Accent
+                else -> EzzPalette.Border
+            },
+            animationSpec = EzzMotion.standardTween(EzzMotion.MicroMs, enableAnim),
+            label = "EzzTextFieldBorder"
+        )
+        val iconColor by animateColorAsState(
+            targetValue = if (isFocused) EzzPalette.Accent else EzzPalette.MutedText,
+            animationSpec = EzzMotion.standardTween(EzzMotion.MicroMs, enableAnim),
+            label = "EzzTextFieldIcon"
+        )
+        val bgColor by animateColorAsState(
+            targetValue = if (isFocused) EzzPalette.PrimarySurface else colors.inputBackground,
+            animationSpec = EzzMotion.standardTween(EzzMotion.MicroMs, enableAnim),
+            label = "EzzTextFieldBg"
+        )
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(cornerRadius))
-                .background(Color(0xFF0A0C12))
+                .background(bgColor)
                 .border(1.dp, borderColor, RoundedCornerShape(cornerRadius))
                 .padding(horizontal = 12.dp, vertical = 9.dp)
         ) {
@@ -106,7 +124,7 @@ fun EzzTextField(
                     Icon(
                         imageVector = leadingIcon,
                         contentDescription = null,
-                        tint = if (isFocused) Color(0xFF8B5CF6) else Color(0xFF64748B),
+                        tint = iconColor,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -116,7 +134,7 @@ fun EzzTextField(
                     if (value.isEmpty()) {
                         Text(
                             text = placeholder,
-                            color = Color(0xFF64748B),
+                            color = EzzPalette.MutedText,
                             fontSize = 13.sp
                         )
                     }
@@ -126,11 +144,11 @@ fun EzzTextField(
                         onValueChange = onValueChange,
                         modifier = Modifier.fillMaxWidth(),
                         textStyle = TextStyle(
-                            color = Color.White,
+                            color = EzzPalette.PrimaryText,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Normal
                         ),
-                        cursorBrush = SolidColor(Color(0xFF8B5CF6)),
+                        cursorBrush = SolidColor(EzzPalette.Accent),
                         interactionSource = interactionSource,
                         enabled = enabled,
                         readOnly = readOnly,
@@ -160,15 +178,13 @@ fun EzzTextField(
         if (error != null) {
             Text(
                 text = error,
-                color = colors.danger,
+                color = EzzPalette.DangerFg,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(top = 4.dp, start = 2.dp)
             )
         }
     }
 }
-
-
 
 @Composable
 fun EzzSearchField(
@@ -178,19 +194,33 @@ fun EzzSearchField(
     placeholder: String = "Search...",
     onClear: () -> Unit = { onValueChange("") },
     leadingIcon: ImageVector = Icons.Default.Search,
-    cornerRadius: Dp = 8.dp,
+    cornerRadius: Dp = EzzRadius.md,
     focusRequester: FocusRequester? = null
 ) {
+    val enableAnim = EzzTheme.state.enableAnimations
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
 
-    val borderColor = if (isFocused) Color(0xFF8B5CF6) else Color(0xFF1A1D26)
-    val containerColor = Color(0xFF101318)
+    val borderColor by animateColorAsState(
+        targetValue = if (isFocused) EzzPalette.Accent else EzzPalette.Border,
+        animationSpec = EzzMotion.standardTween(EzzMotion.MicroMs, enableAnim),
+        label = "EzzSearchBorder"
+    )
+    val bgColor by animateColorAsState(
+        targetValue = if (isFocused) EzzPalette.SecondarySurface else EzzPalette.PrimarySurface,
+        animationSpec = EzzMotion.standardTween(EzzMotion.MicroMs, enableAnim),
+        label = "EzzSearchBg"
+    )
+    val iconColor by animateColorAsState(
+        targetValue = if (isFocused) EzzPalette.Accent else EzzPalette.MutedText,
+        animationSpec = EzzMotion.standardTween(EzzMotion.MicroMs, enableAnim),
+        label = "EzzSearchIcon"
+    )
 
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(cornerRadius))
-            .background(containerColor)
+            .background(bgColor)
             .border(1.dp, borderColor, RoundedCornerShape(cornerRadius))
             .padding(horizontal = 10.dp, vertical = 7.dp)
             .onPreviewKeyEvent { keyEvent ->
@@ -209,7 +239,7 @@ fun EzzSearchField(
             Icon(
                 imageVector = leadingIcon,
                 contentDescription = null,
-                tint = if (isFocused) Color(0xFF8B5CF6) else Color(0xFF64748B),
+                tint = iconColor,
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -218,7 +248,7 @@ fun EzzSearchField(
                 if (value.isEmpty()) {
                     Text(
                         text = placeholder,
-                        color = Color(0xFF64748B),
+                        color = EzzPalette.MutedText,
                         fontSize = 13.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -232,11 +262,11 @@ fun EzzSearchField(
                         .fillMaxWidth()
                         .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier),
                     textStyle = TextStyle(
-                        color = Color.White,
+                        color = EzzPalette.PrimaryText,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Normal
                     ),
-                    cursorBrush = SolidColor(Color(0xFF8B5CF6)),
+                    cursorBrush = SolidColor(EzzPalette.Accent),
                     interactionSource = interactionSource,
                     singleLine = true
                 )
@@ -248,10 +278,10 @@ fun EzzSearchField(
                     modifier = Modifier
                         .size(18.dp)
                         .clip(CircleShape)
-                        .background(if (isFocused) Color(0xFF1E1B4B) else Color(0xFF1A1E29))
+                        .background(if (isFocused) EzzPalette.HoverSurface else EzzPalette.ElevatedSurface)
                         .clickable {
                             onClear()
-                            focusRequester?.requestFocus()
+                            try { focusRequester?.requestFocus() } catch (_: Throwable) {}
                         }
                         .pointerHoverIcon(PointerIcon.Hand),
                     contentAlignment = Alignment.Center
@@ -259,7 +289,7 @@ fun EzzSearchField(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Clear search",
-                        tint = if (isFocused) Color(0xFFA78BFA) else Color(0xFF94A3B8),
+                        tint = if (isFocused) EzzPalette.Accent else EzzPalette.SecondaryText,
                         modifier = Modifier.size(11.dp)
                     )
                 }

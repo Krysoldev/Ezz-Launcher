@@ -91,7 +91,7 @@ fun AccessDeniedScreen(
 
                 Text(
                     text = "The Admin Manager is a private system accessible exclusively\nto the authorized Microsoft KrysolDev administrator identity.",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 13.sp,
                     textAlign = TextAlign.Center,
                     lineHeight = 19.sp
@@ -101,7 +101,7 @@ fun AccessDeniedScreen(
 
                 Text(
                     text = "Offline accounts and unauthorized Microsoft logins are rejected by security policy.",
-                    color = Color(0xFF64748B),
+                    color = Color(0xFF737373),
                     fontSize = 11.5.sp,
                     textAlign = TextAlign.Center
                 )

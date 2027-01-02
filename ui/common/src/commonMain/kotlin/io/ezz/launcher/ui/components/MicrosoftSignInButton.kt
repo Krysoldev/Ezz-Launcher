@@ -91,16 +91,16 @@ fun MicrosoftSignInButton(
     }
 
     val backgroundColor = when (state) {
-        MicrosoftButtonState.NORMAL -> if (isHovered) Color(0xFFF1F5F9) else Color(0xFFFFFFFF)
-        MicrosoftButtonState.LOADING -> Color(0xFFE2E8F0)
-        MicrosoftButtonState.DISABLED -> Color(0xFF334155)
-        MicrosoftButtonState.SUCCESS -> Color(0xFF10B981)
+        MicrosoftButtonState.NORMAL -> if (isHovered) Color(0xFFE5E5E5) else Color(0xFFFFFFFF)
+        MicrosoftButtonState.LOADING -> Color(0xFFD4D4D4)
+        MicrosoftButtonState.DISABLED -> Color(0xFF262626)
+        MicrosoftButtonState.SUCCESS -> Color(0xFF22C55E)
     }
 
     val textColor = when (state) {
-        MicrosoftButtonState.NORMAL -> Color(0xFF07080A)
-        MicrosoftButtonState.LOADING -> Color(0xFF1E293B)
-        MicrosoftButtonState.DISABLED -> Color(0xFF64748B)
+        MicrosoftButtonState.NORMAL -> Color(0xFF080808)
+        MicrosoftButtonState.LOADING -> Color(0xFF171717)
+        MicrosoftButtonState.DISABLED -> Color(0xFF737373)
         MicrosoftButtonState.SUCCESS -> Color.White
     }
 

@@ -57,8 +57,8 @@ fun InstanceLaunchDock(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color(0xFF090B10))
-            .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+            .background(Color(0xFF0C0C0C))
+            .border(1.dp, Color(0xFF242424), RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
             .padding(horizontal = 24.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -138,13 +138,13 @@ fun InstanceLaunchDock(
                     ) {
                         Text(
                             text = "${dl.stage}: ${dl.currentFile}",
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFD4D4D4),
                             fontSize = 11.sp,
                             fontFamily = FontFamily.Monospace
                         )
                         Text(
                             text = "${(dl.progress * 100).toInt()}% • ${dl.speedText}",
-                            color = Color(0xFF8B5CF6),
+                            color = Color.White,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = FontFamily.Monospace
@@ -157,8 +157,8 @@ fun InstanceLaunchDock(
                             .fillMaxWidth()
                             .height(4.dp)
                             .clip(CircleShape),
-                        color = Color(0xFF8B5CF6),
-                        trackColor = Color(0xFF1B1F2C)
+                        color = Color.White,
+                        trackColor = Color(0xFF242424)
                     )
                 }
             }
@@ -182,12 +182,12 @@ fun InstanceLaunchDock(
                     Icon(
                         imageVector = Icons.Default.Schedule,
                         contentDescription = null,
-                        tint = Color(0xFF64748B),
+                        tint = Color(0xFF737373),
                         modifier = Modifier.size(15.dp)
                     )
                     Text(
                         text = "Total Playtime: ${formatPlaytime(instance.totalPlayTimeSeconds)}",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.sp,
                         fontFamily = FontFamily.Monospace
                     )

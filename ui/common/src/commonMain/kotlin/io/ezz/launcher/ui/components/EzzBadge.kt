@@ -20,6 +20,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.ezz.launcher.core.model.instance.LoaderType
+import io.ezz.launcher.ui.theme.EzzPalette
+import io.ezz.launcher.ui.theme.EzzRadius
 
 enum class EzzBadgeVariant {
     PRIMARY,
@@ -38,21 +40,21 @@ fun EzzBadge(
     dotColor: Color? = null
 ) {
     val (bg, textColor, borderColor, defaultDot) = when (variant) {
-        EzzBadgeVariant.PRIMARY -> Tuple4(Color(0xFF261838), Color(0xFFDDD6FE), Color(0xFF6D28D9), Color(0xFF8B5CF6))
-        EzzBadgeVariant.SUCCESS -> Tuple4(Color(0xFF064E3B).copy(alpha = 0.5f), Color(0xFF34D399), Color(0xFF059669).copy(alpha = 0.4f), Color(0xFF10B981))
-        EzzBadgeVariant.WARNING -> Tuple4(Color(0xFF451A03).copy(alpha = 0.5f), Color(0xFFFBBF24), Color(0xFFB45309).copy(alpha = 0.4f), Color(0xFFF59E0B))
-        EzzBadgeVariant.DANGER -> Tuple4(Color(0xFF450A0A).copy(alpha = 0.5f), Color(0xFFF87171), Color(0xFFDC2626).copy(alpha = 0.4f), Color(0xFFEF4444))
-        EzzBadgeVariant.INFO -> Tuple4(Color(0xFF141720), Color(0xFFCBD5E1), Color(0xFF222735), null)
-        EzzBadgeVariant.NEUTRAL -> Tuple4(Color(0xFF141720), Color(0xFFCBD5E1), Color(0xFF222735), null)
+        EzzBadgeVariant.PRIMARY -> Tuple4(EzzPalette.ElevatedSurface, EzzPalette.Accent, EzzPalette.BorderStrong, EzzPalette.Accent)
+        EzzBadgeVariant.SUCCESS -> Tuple4(EzzPalette.SuccessBg, EzzPalette.SuccessFg, EzzPalette.SuccessBorder, EzzPalette.Success)
+        EzzBadgeVariant.WARNING -> Tuple4(EzzPalette.WarningBg, EzzPalette.WarningFg, EzzPalette.WarningBorder, EzzPalette.Warning)
+        EzzBadgeVariant.DANGER -> Tuple4(EzzPalette.DangerBg, EzzPalette.DangerFg, EzzPalette.DangerBorder, EzzPalette.Danger)
+        EzzBadgeVariant.INFO -> Tuple4(EzzPalette.SecondarySurface, EzzPalette.PrimaryText, EzzPalette.Border, null)
+        EzzBadgeVariant.NEUTRAL -> Tuple4(EzzPalette.SecondarySurface, EzzPalette.SecondaryText, EzzPalette.Border, null)
     }
 
     val finalDot = dotColor ?: defaultDot
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(4.dp))
+            .clip(RoundedCornerShape(EzzRadius.xs))
             .background(bg)
-            .border(1.dp, borderColor, RoundedCornerShape(4.dp))
+            .border(1.dp, borderColor, RoundedCornerShape(EzzRadius.xs))
             .padding(horizontal = 7.dp, vertical = 3.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -70,9 +72,10 @@ fun EzzBadge(
             Text(
                 text = text,
                 color = textColor,
-                fontSize = 11.sp,
+                fontSize = 10.5.sp,
                 fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.2.sp
+                letterSpacing = 0.25.sp,
+                maxLines = 1
             )
         }
     }
@@ -84,16 +87,16 @@ fun EzzLoaderBadge(
     modifier: Modifier = Modifier
 ) {
     val (label, bg, fg, border) = when (loaderType) {
-        LoaderType.VANILLA -> Tuple4("VANILLA", Color(0xFF181818), Color(0xFFD4D4D4), Color(0xFF2D2D2D))
-        LoaderType.FABRIC -> Tuple4("FABRIC", Color(0xFF1A1A1A), Color(0xFFFFFFFF), Color(0xFF383838))
-        LoaderType.OPTIFINE -> Tuple4("OPTIFINE", Color(0xFF1A1A1A), Color(0xFFFFFFFF), Color(0xFF383838))
+        LoaderType.VANILLA -> Tuple4("VANILLA", EzzPalette.SecondarySurface, EzzPalette.SecondaryText, EzzPalette.Border)
+        LoaderType.FABRIC -> Tuple4("FABRIC", EzzPalette.ElevatedSurface, EzzPalette.Accent, EzzPalette.BorderStrong)
+        LoaderType.OPTIFINE -> Tuple4("OPTIFINE", EzzPalette.ElevatedSurface, EzzPalette.Accent, EzzPalette.BorderStrong)
     }
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(4.dp))
+            .clip(RoundedCornerShape(EzzRadius.xs))
             .background(bg)
-            .border(1.dp, border, RoundedCornerShape(4.dp))
+            .border(1.dp, border, RoundedCornerShape(EzzRadius.xs))
             .padding(horizontal = 7.dp, vertical = 3.dp),
         contentAlignment = Alignment.Center
     ) {

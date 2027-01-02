@@ -132,8 +132,8 @@ fun FilesTab(
                     .fillMaxWidth()
                     .height(260.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp)),
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -141,9 +141,9 @@ fun FilesTab(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.padding(24.dp)
                 ) {
-                    Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(36.dp))
+                    Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF737373), modifier = Modifier.size(36.dp))
                     Text("No results found", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                    Text("Try searching with a different folder or file name.", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                    Text("Try searching with a different folder or file name.", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                     if (searchQuery.isNotBlank()) {
                         Spacer(modifier = Modifier.height(4.dp))
                         EzzButton(
@@ -170,8 +170,8 @@ fun FilesTab(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF101318))
-                        .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
                         .padding(14.dp)
                 ) {
                     Row(
@@ -184,8 +184,8 @@ fun FilesTab(
                                 modifier = Modifier
                                     .size(42.dp)
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(Color(0xFF141720))
-                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp)),
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(folder.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
@@ -204,13 +204,13 @@ fun FilesTab(
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(4.dp))
-                                            .background(if (exists) Color(0xFF141720) else Color(0xFFEF4444).copy(alpha = 0.15f))
-                                            .border(1.dp, if (exists) Color(0xFF222735) else Color(0xFFEF4444).copy(alpha = 0.5f), RoundedCornerShape(4.dp))
+                                            .background(if (exists) Color(0xFF161616) else Color(0xFFEF4444).copy(alpha = 0.15f))
+                                            .border(1.dp, if (exists) Color(0xFF292929) else Color(0xFFEF4444).copy(alpha = 0.5f), RoundedCornerShape(4.dp))
                                             .padding(horizontal = 6.dp, vertical = 2.dp)
                                     ) {
                                         Text(
                                             text = if (exists) "$fileCount items" else "Not Created",
-                                            color = if (exists) Color(0xFF94A3B8) else Color(0xFFEF4444),
+                                            color = if (exists) Color(0xFFA3A3A3) else Color(0xFFEF4444),
                                             fontSize = 10.5.sp,
                                             fontWeight = FontWeight.Medium
                                         )
@@ -218,12 +218,12 @@ fun FilesTab(
                                 }
                                 Text(
                                     text = folder.description,
-                                    color = Color(0xFF94A3B8),
+                                    color = Color(0xFFA3A3A3),
                                     fontSize = 12.sp
                                 )
                                 Text(
                                     text = targetDir.absolutePath,
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 10.5.sp,
                                     fontFamily = FontFamily.Monospace,
                                     maxLines = 1
@@ -236,7 +236,7 @@ fun FilesTab(
                                 onClick = { viewModel.platformBridge.copyToClipboard(targetDir.absolutePath) },
                                 modifier = Modifier.size(32.dp)
                             ) {
-                                Icon(Icons.Default.ContentCopy, contentDescription = "Copy Path", tint = Color(0xFF94A3B8), modifier = Modifier.size(16.dp))
+                                Icon(Icons.Default.ContentCopy, contentDescription = "Copy Path", tint = Color(0xFFA3A3A3), modifier = Modifier.size(16.dp))
                             }
 
                             EzzButton(

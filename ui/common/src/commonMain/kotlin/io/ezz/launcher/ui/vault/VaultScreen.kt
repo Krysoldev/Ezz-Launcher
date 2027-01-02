@@ -165,7 +165,7 @@ fun VaultScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF07080A)),
+            .background(Color(0xFF080808)),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -181,8 +181,8 @@ fun VaultScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF101318))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                    .background(Color(0xFF101010))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
                     .padding(horizontal = 20.dp, vertical = 14.dp)
             ) {
                 Row(
@@ -200,7 +200,7 @@ fun VaultScreen(
                         )
                         Text(
                             text = if (currentAccount != null) "Your Minecraft skins • Active for ${currentAccount.username}" else "Your Minecraft skins",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF737373),
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -248,7 +248,7 @@ fun VaultScreen(
                             )
                             Text(
                                 text = "Add or select an offline account to manage your active Minecraft skin.",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 11.5.sp
                             )
                         }
@@ -281,13 +281,13 @@ fun VaultScreen(
                         .background(
                             brush = Brush.radialGradient(
                                 colors = listOf(
-                                    Color(0xFF161A24),
-                                    Color(0xFF10131A),
-                                    Color(0xFF07080A)
+                                    Color(0xFF161616),
+                                    Color(0xFF101010),
+                                    Color(0xFF080808)
                                 )
                             )
                         )
-                        .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(10.dp))
+                        .border(1.dp, Color(0xFF242424), RoundedCornerShape(10.dp))
                 ) {
                     // 3D Player Model Viewport with unique skinKey for instantaneous texture updates
                     MinecraftPlayerModel3DView(
@@ -310,8 +310,8 @@ fun VaultScreen(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(if (isResetHovered) Color(0xFF1E2433) else Color(0xCC10131A))
-                                .border(1.dp, if (isResetHovered) Color(0xFF8B5CF6).copy(alpha = 0.6f) else Color(0xFF1B1F2C), RoundedCornerShape(6.dp))
+                                .background(if (isResetHovered) Color(0xFF242424) else Color(0xCC10131A))
+                                .border(1.dp, if (isResetHovered) Color(0xFFFFFFFF).copy(alpha = 0.6f) else Color(0xFF242424), RoundedCornerShape(6.dp))
                                 .clickable(
                                     interactionSource = resetInteraction,
                                     indication = null,
@@ -321,7 +321,7 @@ fun VaultScreen(
                         ) {
                             Text(
                                 text = "Reset View",
-                                color = if (isResetHovered) Color.White else Color(0xFF94A3B8),
+                                color = if (isResetHovered) Color.White else Color(0xFFA3A3A3),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -331,7 +331,7 @@ fun VaultScreen(
                     // Floating Bottom Controls Hint
                     Text(
                         text = "Drag to rotate  •  Scroll to zoom  •  Double-click a skin below to apply",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier
@@ -346,8 +346,8 @@ fun VaultScreen(
                         .weight(0.38f)
                         .fillMaxHeight()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF10131A))
-                        .border(1.dp, Color(0xFF1B1F2C), RoundedCornerShape(10.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF242424), RoundedCornerShape(10.dp))
                         .padding(20.dp),
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -360,7 +360,7 @@ fun VaultScreen(
                         ) {
                             Text(
                                 text = "SKIN DETAILS",
-                                color = Color(0xFF64748B),
+                                color = Color(0xFF737373),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 letterSpacing = 0.6.sp
@@ -385,13 +385,13 @@ fun VaultScreen(
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(4.dp))
-                                        .background(Color(0xFF141720))
-                                        .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                        .background(Color(0xFF161616))
+                                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                         .padding(horizontal = 8.dp, vertical = 3.dp)
                                 ) {
                                     Text(
                                         text = "INACTIVE",
-                                        color = Color(0xFF64748B),
+                                        color = Color(0xFF737373),
                                         fontSize = 9.5.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -413,7 +413,7 @@ fun VaultScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
                                 text = "Model",
-                                color = Color(0xFF94A3B8),
+                                color = Color(0xFFA3A3A3),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -422,8 +422,8 @@ fun VaultScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(Color(0xFF141720))
-                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(6.dp))
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
                                     .padding(3.dp),
                                 horizontalArrangement = Arrangement.spacedBy(3.dp)
                             ) {
@@ -433,7 +433,7 @@ fun VaultScreen(
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(4.dp))
-                                        .background(if (isSteve) Color(0xFF1E2433) else Color.Transparent)
+                                        .background(if (isSteve) Color(0xFF242424) else Color.Transparent)
                                         .then(if (isSteve) Modifier.border(1.dp, Color.White, RoundedCornerShape(4.dp)) else Modifier)
                                         .clickable {
                                             if (selectedSkin != null) {
@@ -445,7 +445,7 @@ fun VaultScreen(
                                 ) {
                                     Text(
                                         text = "Steve (Classic)",
-                                        color = if (isSteve) Color.White else Color(0xFF94A3B8),
+                                        color = if (isSteve) Color.White else Color(0xFFA3A3A3),
                                         fontSize = 11.5.sp,
                                         fontWeight = if (isSteve) FontWeight.Bold else FontWeight.Normal
                                     )
@@ -455,7 +455,7 @@ fun VaultScreen(
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(4.dp))
-                                        .background(if (!isSteve) Color(0xFF1E2433) else Color.Transparent)
+                                        .background(if (!isSteve) Color(0xFF242424) else Color.Transparent)
                                         .then(if (!isSteve) Modifier.border(1.dp, Color.White, RoundedCornerShape(4.dp)) else Modifier)
                                         .clickable {
                                             if (selectedSkin != null) {
@@ -467,7 +467,7 @@ fun VaultScreen(
                                 ) {
                                     Text(
                                         text = "Alex (Slim)",
-                                        color = if (!isSteve) Color.White else Color(0xFF94A3B8),
+                                        color = if (!isSteve) Color.White else Color(0xFFA3A3A3),
                                         fontSize = 11.5.sp,
                                         fontWeight = if (!isSteve) FontWeight.Bold else FontWeight.Normal
                                     )
@@ -481,10 +481,10 @@ fun VaultScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text("Source", color = Color(0xFF64748B), fontSize = 11.sp)
+                                Text("Source", color = Color(0xFF737373), fontSize = 11.sp)
                                 Text(
                                     text = if (selectedSkin != null) "Local Vault" else "Default Game Asset",
-                                    color = Color(0xFF94A3B8),
+                                    color = Color(0xFFA3A3A3),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -494,10 +494,10 @@ fun VaultScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text("Added", color = Color(0xFF64748B), fontSize = 11.sp)
+                                Text("Added", color = Color(0xFF737373), fontSize = 11.sp)
                                 Text(
                                     text = formatDate(selectedSkin?.createdAt ?: 0L),
-                                    color = Color(0xFF94A3B8),
+                                    color = Color(0xFFA3A3A3),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -586,7 +586,7 @@ fun VaultScreen(
                         } else {
                             Text(
                                 text = "Select or import a custom skin to apply.",
-                                color = Color(0xFF64748B),
+                                color = Color(0xFF737373),
                                 fontSize = 11.sp
                             )
                         }
@@ -623,8 +623,8 @@ fun VaultScreen(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color(0xFF141720))
-                                .border(1.dp, Color(0xFF222735), RoundedCornerShape(4.dp))
+                                .background(Color(0xFF161616))
+                                .border(1.dp, Color(0xFF292929), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
@@ -644,8 +644,8 @@ fun VaultScreen(
                             .fillMaxWidth()
                             .weight(1f)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF101318))
-                            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF101010))
+                            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                             .padding(horizontal = 24.dp, vertical = 12.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -662,7 +662,7 @@ fun VaultScreen(
                                 )
                                 Text(
                                     text = "Import a Minecraft skin to create your first custom player.",
-                                    color = Color(0xFF64748B),
+                                    color = Color(0xFF737373),
                                     fontSize = 11.5.sp
                                 )
                             }
@@ -714,8 +714,8 @@ fun VaultScreen(
                                 .width(130.dp)
                                 .fillMaxHeight()
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isAddCardHovered) Color(0xFF181C28) else Color(0xFF101318))
-                                .border(1.dp, if (isAddCardHovered) Color(0xFF323A4E) else Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                                .background(if (isAddCardHovered) Color(0xFF1C1C1C) else Color(0xFF101010))
+                                .border(1.dp, if (isAddCardHovered) Color(0xFF3A3A3A) else Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                                 .clickable(
                                     interactionSource = addCardInteraction,
                                     indication = null,
@@ -731,8 +731,8 @@ fun VaultScreen(
                                     modifier = Modifier
                                         .size(32.dp)
                                         .clip(CircleShape)
-                                        .background(Color(0xFF141720))
-                                        .border(1.dp, Color(0xFF222735), CircleShape),
+                                        .background(Color(0xFF161616))
+                                        .border(1.dp, Color(0xFF292929), CircleShape),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
@@ -744,7 +744,7 @@ fun VaultScreen(
                                 }
                                 Text(
                                     text = "+ Import",
-                                    color = if (isAddCardHovered) Color.White else Color(0xFF94A3B8),
+                                    color = if (isAddCardHovered) Color.White else Color(0xFFA3A3A3),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -785,7 +785,7 @@ fun VaultScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xCC07080A))
+                    .background(Color(0xC8000000))
                     .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {},
                 contentAlignment = Alignment.Center
             ) {
@@ -793,8 +793,8 @@ fun VaultScreen(
                     modifier = Modifier
                         .width(360.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF101318))
-                        .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
                         .padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
@@ -849,7 +849,7 @@ fun VaultScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xCC07080A))
+                    .background(Color(0xC8000000))
                     .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {},
                 contentAlignment = Alignment.Center
             ) {
@@ -857,8 +857,8 @@ fun VaultScreen(
                     modifier = Modifier
                         .width(360.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF101318))
-                        .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+                        .background(Color(0xFF101010))
+                        .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
                         .padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
@@ -871,7 +871,7 @@ fun VaultScreen(
 
                     Text(
                         text = "This skin will be removed from your Vault. If active, it will automatically fall back to Steve.",
-                        color = Color(0xFF94A3B8),
+                        color = Color(0xFFA3A3A3),
                         fontSize = 12.5.sp
                     )
 
@@ -906,7 +906,7 @@ fun VaultScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xCC07080A))
+                    .background(Color(0xC8000000))
                     .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {},
                 contentAlignment = Alignment.Center
             ) {
@@ -976,7 +976,7 @@ private fun ImportPreviewModal(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xCC07080A))
+            .background(Color(0xC8000000))
             .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {},
         contentAlignment = Alignment.Center
     ) {
@@ -984,8 +984,8 @@ private fun ImportPreviewModal(
             modifier = Modifier
                 .width(420.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF101318))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(12.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(12.dp))
                 .padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -1004,7 +1004,7 @@ private fun ImportPreviewModal(
                 Icon(
                     Icons.Default.Close,
                     contentDescription = "Close",
-                    tint = Color(0xFF64748B),
+                    tint = Color(0xFF737373),
                     modifier = Modifier
                         .size(20.dp)
                         .clip(CircleShape)
@@ -1019,7 +1019,7 @@ private fun ImportPreviewModal(
                     .height(200.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .background(Color(0xFF0A0C10))
-                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
             ) {
                 MinecraftPlayerModel3DView(
                     skinBytes = pending.bytes,
@@ -1033,7 +1033,7 @@ private fun ImportPreviewModal(
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text = "Skin Name",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -1049,7 +1049,7 @@ private fun ImportPreviewModal(
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text = "Model",
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFA3A3A3),
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -1058,8 +1058,8 @@ private fun ImportPreviewModal(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(6.dp))
-                        .background(Color(0xFF141720))
-                        .border(1.dp, Color(0xFF222735), RoundedCornerShape(6.dp))
+                        .background(Color(0xFF161616))
+                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(6.dp))
                         .padding(3.dp),
                     horizontalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
@@ -1069,7 +1069,7 @@ private fun ImportPreviewModal(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(if (isSteve) Color(0xFF1E2433) else Color.Transparent)
+                            .background(if (isSteve) Color(0xFF242424) else Color.Transparent)
                             .then(if (isSteve) Modifier.border(1.dp, Color.White, RoundedCornerShape(4.dp)) else Modifier)
                             .clickable { selectedModel = SkinModelType.STEVE }
                             .padding(vertical = 6.dp),
@@ -1077,7 +1077,7 @@ private fun ImportPreviewModal(
                     ) {
                         Text(
                             text = "Steve (4px Classic)",
-                            color = if (isSteve) Color.White else Color(0xFF94A3B8),
+                            color = if (isSteve) Color.White else Color(0xFFA3A3A3),
                             fontSize = 11.sp,
                             fontWeight = if (isSteve) FontWeight.Bold else FontWeight.Normal
                         )
@@ -1087,7 +1087,7 @@ private fun ImportPreviewModal(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(if (!isSteve) Color(0xFF1E2433) else Color.Transparent)
+                            .background(if (!isSteve) Color(0xFF242424) else Color.Transparent)
                             .then(if (!isSteve) Modifier.border(1.dp, Color.White, RoundedCornerShape(4.dp)) else Modifier)
                             .clickable { selectedModel = SkinModelType.ALEX }
                             .padding(vertical = 6.dp),
@@ -1095,7 +1095,7 @@ private fun ImportPreviewModal(
                     ) {
                         Text(
                             text = "Alex (3px Slim)",
-                            color = if (!isSteve) Color.White else Color(0xFF94A3B8),
+                            color = if (!isSteve) Color.White else Color(0xFFA3A3A3),
                             fontSize = 11.sp,
                             fontWeight = if (!isSteve) FontWeight.Bold else FontWeight.Normal
                         )
@@ -1153,10 +1153,10 @@ private fun SkinCard(
     )
 
     val borderColor = when {
-        isSelected -> Color(0xFF8B5CF6)
+        isSelected -> Color(0xFFFFFFFF)
         isActive -> Color(0xFF10B981)
-        isHovered -> Color(0xFF2D3448)
-        else -> Color(0xFF1B1F2C)
+        isHovered -> Color(0xFF333333)
+        else -> Color(0xFF242424)
     }
 
     Box(
@@ -1165,7 +1165,7 @@ private fun SkinCard(
             .fillMaxHeight()
             .scale(scale)
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isSelected) Color(0xFF131122) else if (isHovered) Color(0xFF161A24) else Color(0xFF10131A))
+            .background(if (isSelected) Color(0xFF141414) else if (isHovered) Color(0xFF161616) else Color(0xFF101010))
             .border(if (isSelected || isActive) 1.5.dp else 1.dp, borderColor, RoundedCornerShape(8.dp))
             .combinedClickable(
                 interactionSource = interactionSource,
@@ -1218,7 +1218,7 @@ private fun SkinCard(
                 } else {
                     Text(
                         text = if (skin.modelType == SkinModelType.ALEX) "Alex (3px)" else "Steve (4px)",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF737373),
                         fontSize = 9.5.sp
                     )
                 }

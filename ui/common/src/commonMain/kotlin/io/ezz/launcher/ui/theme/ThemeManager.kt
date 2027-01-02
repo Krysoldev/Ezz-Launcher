@@ -1,14 +1,12 @@
 package io.ezz.launcher.ui.theme
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 enum class ThemePreset(val displayName: String) {
@@ -43,102 +41,114 @@ data class EzzColorScheme(
     val textDisabled: Color,
     val border: Color,
     val borderLight: Color,
-    val borderStrong: Color
+    val borderStrong: Color,
+    val onPrimary: Color = if (isDark) Color(0xFF080808) else Color(0xFFFFFFFF),
+    val hoverSurface: Color = if (isDark) Color(0xFF242424) else Color(0xFFE5E5E5),
+    val borderSubtle: Color = if (isDark) Color(0xFF1C1C1C) else Color(0xFFECECEC)
 )
 
 object EzzThemePresets {
-    // Official Ezz Dark Desktop Theme (Obsidian, Charcoal, Crisp White & Purple Accent)
+    // Premium Black & White Monochrome Desktop Theme
     val BlackAndWhite = EzzColorScheme(
         isDark = true,
-        background = Color(0xFF07080A),
-        surface = Color(0xFF0C0E14),
-        surfaceVariant = Color(0xFF10131A),
-        surfaceLight = Color(0xFF161A24),
-        cardBackground = Color(0xFF10131A),
-        elevatedCard = Color(0xFF161A24),
-        inputBackground = Color(0xFF0A0C12),
-        primary = Color(0xFF8B5CF6),       // Vibrant Purple Accent CTA
-        primaryHover = Color(0xFF7C3AED),  // Deep Purple Hover
-        primaryGlow = Color(0x338B5CF6),
-        secondary = Color(0xFF94A3B8),
-        accent = Color(0xFF8B5CF6),        // Signature Purple Accent
-        accentHover = Color(0xFF7C3AED),
-        accentGlow = Color(0x338B5CF6),
-        success = Color(0xFF10B981),       // Subtle Emerald Green
-        warning = Color(0xFFF59E0B),       // Subtle Amber Warning
-        danger = Color(0xFFEF4444),        // Subtle Red Danger
-        dangerGlow = Color(0x22EF4444),
-        textPrimary = Color(0xFFFFFFFF),
-        textSecondary = Color(0xFF94A3B8),
-        textMuted = Color(0xFF64748B),
-        textDisabled = Color(0xFF475569),
-        border = Color(0xFF1B1F2C),
-        borderLight = Color(0xFF242A3B),
-        borderStrong = Color(0xFF37405A)
+        background = EzzPalette.Background,           // #080808
+        surface = EzzPalette.PrimarySurface,          // #101010
+        surfaceVariant = EzzPalette.SecondarySurface, // #161616
+        surfaceLight = EzzPalette.ElevatedSurface,    // #1C1C1C
+        cardBackground = EzzPalette.PrimarySurface,   // #101010
+        elevatedCard = EzzPalette.ElevatedSurface,    // #1C1C1C
+        inputBackground = Color(0xFF0C0C0C),
+        primary = EzzPalette.Accent,                  // #FFFFFF
+        primaryHover = EzzPalette.AccentHover,        // #E5E5E5
+        primaryGlow = EzzPalette.AccentWash,
+        secondary = EzzPalette.SecondaryText,         // #A3A3A3
+        accent = EzzPalette.Accent,                   // #FFFFFF
+        accentHover = EzzPalette.AccentHover,         // #E5E5E5
+        accentGlow = EzzPalette.AccentWash,
+        success = EzzPalette.Success,                 // #22C55E
+        warning = EzzPalette.Warning,                 // #F59E0B
+        danger = EzzPalette.Danger,                   // #EF4444
+        dangerGlow = EzzPalette.DangerBg,
+        textPrimary = EzzPalette.PrimaryText,         // #F5F5F5
+        textSecondary = EzzPalette.SecondaryText,     // #A3A3A3
+        textMuted = EzzPalette.MutedText,             // #737373
+        textDisabled = EzzPalette.DisabledText,       // #525252
+        border = EzzPalette.Border,                   // #292929
+        borderLight = Color(0xFF333333),
+        borderStrong = EzzPalette.BorderStrong,       // #3A3A3A
+        onPrimary = EzzPalette.OnAccent,              // #080808
+        hoverSurface = EzzPalette.HoverSurface,       // #242424
+        borderSubtle = EzzPalette.BorderSubtle        // #1C1C1C
     )
 
     val Obsidian = EzzColorScheme(
         isDark = true,
-        background = Color(0xFF050608),
-        surface = Color(0xFF0A0C12),
-        surfaceVariant = Color(0xFF0E1118),
-        surfaceLight = Color(0xFF141722),
-        cardBackground = Color(0xFF0E1118),
-        elevatedCard = Color(0xFF141722),
-        inputBackground = Color(0xFF08090E),
-        primary = Color(0xFF8B5CF6),
-        primaryHover = Color(0xFF7C3AED),
-        primaryGlow = Color(0x338B5CF6),
-        secondary = Color(0xFF94A3B8),
-        accent = Color(0xFF8B5CF6),
-        accentHover = Color(0xFF7C3AED),
-        accentGlow = Color(0x338B5CF6),
-        success = Color(0xFF10B981),
+        background = Color(0xFF050505),
+        surface = Color(0xFF0C0C0C),
+        surfaceVariant = Color(0xFF121212),
+        surfaceLight = Color(0xFF181818),
+        cardBackground = Color(0xFF0C0C0C),
+        elevatedCard = Color(0xFF181818),
+        inputBackground = Color(0xFF080808),
+        primary = Color(0xFFF5F5F5),
+        primaryHover = Color(0xFFE0E0E0),
+        primaryGlow = Color(0x12FFFFFF),
+        secondary = Color(0xFFA3A3A3),
+        accent = Color(0xFFF5F5F5),
+        accentHover = Color(0xFFE0E0E0),
+        accentGlow = Color(0x12FFFFFF),
+        success = Color(0xFF22C55E),
         warning = Color(0xFFF59E0B),
         danger = Color(0xFFEF4444),
         dangerGlow = Color(0x22EF4444),
-        textPrimary = Color(0xFFF8FAFC),
-        textSecondary = Color(0xFF94A3B8),
-        textMuted = Color(0xFF64748B),
-        textDisabled = Color(0xFF475569),
-        border = Color(0xFF161A26),
-        borderLight = Color(0xFF202638),
-        borderStrong = Color(0xFF2E374E)
+        textPrimary = Color(0xFFF5F5F5),
+        textSecondary = Color(0xFFA3A3A3),
+        textMuted = Color(0xFF737373),
+        textDisabled = Color(0xFF525252),
+        border = Color(0xFF222222),
+        borderLight = Color(0xFF2C2C2C),
+        borderStrong = Color(0xFF3D3D3D),
+        onPrimary = Color(0xFF050505),
+        hoverSurface = Color(0xFF1F1F1F),
+        borderSubtle = Color(0xFF181818)
     )
 
     val FrostMono = EzzColorScheme(
         isDark = false,
-        background = Color(0xFFF1F5F9),
+        background = Color(0xFFF7F7F7),
         surface = Color(0xFFFFFFFF),
-        surfaceVariant = Color(0xFFE2E8F0),
-        surfaceLight = Color(0xFFCBD5E1),
+        surfaceVariant = Color(0xFFF0F0F0),
+        surfaceLight = Color(0xFFE5E5E5),
         cardBackground = Color(0xFFFFFFFF),
-        elevatedCard = Color(0xFFF8FAFC),
-        inputBackground = Color(0xFFF1F5F9),
-        primary = Color(0xFF7C3AED),
-        primaryHover = Color(0xFF6D28D9),
-        primaryGlow = Color(0x227C3AED),
-        secondary = Color(0xFF475569),
-        accent = Color(0xFF7C3AED),
-        accentHover = Color(0xFF6D28D9),
-        accentGlow = Color(0x227C3AED),
-        success = Color(0xFF059669),
+        elevatedCard = Color(0xFFFAFAFA),
+        inputBackground = Color(0xFFF5F5F5),
+        primary = Color(0xFF0A0A0A),
+        primaryHover = Color(0xFF262626),
+        primaryGlow = Color(0x14000000),
+        secondary = Color(0xFF525252),
+        accent = Color(0xFF0A0A0A),
+        accentHover = Color(0xFF262626),
+        accentGlow = Color(0x14000000),
+        success = Color(0xFF16A34A),
         warning = Color(0xFFD97706),
         danger = Color(0xFFDC2626),
-        dangerGlow = Color(0x22DC2626),
-        textPrimary = Color(0xFF0F172A),
-        textSecondary = Color(0xFF64748B),
-        textMuted = Color(0xFF94A3B8),
-        textDisabled = Color(0xFFCBD5E1),
-        border = Color(0xFFE2E8F0),
-        borderLight = Color(0xFFCBD5E1),
-        borderStrong = Color(0xFF94A3B8)
+        dangerGlow = Color(0x1ADC2626),
+        textPrimary = Color(0xFF0A0A0A),
+        textSecondary = Color(0xFF525252),
+        textMuted = Color(0xFF737373),
+        textDisabled = Color(0xFFA3A3A3),
+        border = Color(0xFFE5E5E5),
+        borderLight = Color(0xFFD4D4D4),
+        borderStrong = Color(0xFFA3A3A3),
+        onPrimary = Color(0xFFFFFFFF),
+        hoverSurface = Color(0xFFEBEBEB),
+        borderSubtle = Color(0xFFEEEEEE)
     )
 }
 
 class ThemeState {
     var preset by mutableStateOf(ThemePreset.EZZ_BLACK_WHITE)
-    var cardCornerRadius by mutableStateOf(8.dp)
+    var cardCornerRadius by mutableStateOf(EzzRadius.md)
     var enableAnimations by mutableStateOf(true)
     var isCompactDensity by mutableStateOf(true)
 

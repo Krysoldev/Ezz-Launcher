@@ -67,10 +67,16 @@ fun <T> EzzTabs(
         items.forEach { tab ->
             val isSelected = tab.value == selectedItem
             val bg by animateColorAsState(
-                targetValue = if (isSelected) colors.surfaceVariant else Color.Transparent
+                targetValue = if (isSelected) colors.elevatedCard else Color.Transparent,
+                animationSpec = io.ezz.launcher.ui.theme.EzzMotion.standardTween(io.ezz.launcher.ui.theme.EzzMotion.MicroMs, EzzTheme.state.enableAnimations)
+            )
+            val borderCol by animateColorAsState(
+                targetValue = if (isSelected) colors.borderLight else Color.Transparent,
+                animationSpec = io.ezz.launcher.ui.theme.EzzMotion.standardTween(io.ezz.launcher.ui.theme.EzzMotion.MicroMs, EzzTheme.state.enableAnimations)
             )
             val fg by animateColorAsState(
-                targetValue = if (isSelected) colors.primary else colors.textSecondary
+                targetValue = if (isSelected) colors.textPrimary else colors.textSecondary,
+                animationSpec = io.ezz.launcher.ui.theme.EzzMotion.standardTween(io.ezz.launcher.ui.theme.EzzMotion.MicroMs, EzzTheme.state.enableAnimations)
             )
 
             val interactionSource = remember { MutableInteractionSource() }
@@ -79,6 +85,7 @@ fun <T> EzzTabs(
                 modifier = Modifier
                     .clip(RoundedCornerShape(6.dp))
                     .background(bg)
+                    .border(1.dp, borderCol, RoundedCornerShape(6.dp))
                     .clickable(
                         interactionSource = interactionSource,
                         indication = null,

@@ -56,8 +56,8 @@ fun DownloadProgressOverlay(
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp, vertical = 12.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(colors.cardBackground)
-                    .border(1.dp, colors.primary.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
+                    .background(colors.surface)
+                    .border(1.dp, colors.borderLight, RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
                 Row(

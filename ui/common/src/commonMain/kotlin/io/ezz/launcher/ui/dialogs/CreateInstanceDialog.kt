@@ -249,8 +249,8 @@ fun CreateInstanceDialog(
                 .widthIn(min = 960.dp, max = 1060.dp)
                 .heightIn(min = 640.dp, max = 740.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFF101318))
-                .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(16.dp))
+                .background(Color(0xFF101010))
+                .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(16.dp))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -313,8 +313,8 @@ fun CreateInstanceDialog(
                                         modifier = Modifier
                                             .size(36.dp)
                                             .clip(RoundedCornerShape(8.dp))
-                                            .background(Color(0xFF141720))
-                                            .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                                            .background(Color(0xFF161616))
+                                            .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                                             .clickable(onClick = onDismiss),
                                         contentAlignment = Alignment.Center
                                     ) {
@@ -344,7 +344,7 @@ fun CreateInstanceDialog(
                                         }
                                         Text(
                                             text = "Set up an isolated instance with custom loader, memory, and runtime settings",
-                                            color = Color(0xFF64748B),
+                                            color = Color(0xFF737373),
                                             fontSize = 11.5.sp
                                         )
                                     }
@@ -418,8 +418,8 @@ fun CreateInstanceDialog(
                                                 modifier = Modifier
                                                     .size(72.dp)
                                                     .clip(RoundedCornerShape(12.dp))
-                                                    .background(Color(0xFF141720))
-                                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(12.dp))
+                                                    .background(Color(0xFF161616))
+                                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(12.dp))
                                                     .clickable {
                                                         viewModel.openFilePicker(
                                                             title = "Select Instance Icon",
@@ -452,7 +452,7 @@ fun CreateInstanceDialog(
                                                 modifier = Modifier.weight(1f),
                                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                                             ) {
-                                                Text("Instance Name", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                                Text("Instance Name", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                                                 EzzTextField(
                                                     value = name,
                                                     onValueChange = {
@@ -469,7 +469,7 @@ fun CreateInstanceDialog(
                                                 ) {
                                                     Text(
                                                         text = if (customIconFile != null) "Custom Icon: ${customIconFile?.name}" else "Click square to upload PNG / JPG / WEBP",
-                                                        color = Color(0xFF64748B),
+                                                        color = Color(0xFF737373),
                                                         fontSize = 10.sp
                                                     )
                                                     if (customIconFile != null) {
@@ -525,17 +525,17 @@ fun CreateInstanceDialog(
                                                     modifier = Modifier
                                                         .fillMaxWidth()
                                                         .clip(RoundedCornerShape(8.dp))
-                                                        .background(Color(0xFF141720))
-                                                        .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                                                        .background(Color(0xFF161616))
+                                                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                                                         .padding(horizontal = 12.dp, vertical = 8.dp),
                                                     horizontalArrangement = Arrangement.SpaceBetween,
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
-                                                    Text("Fabric Loader Version", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                                                    Text("Fabric Loader Version", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Medium)
                                                     if (isLoadingFabricLoaders) {
                                                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                                             CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 1.5.dp, color = Color.White)
-                                                            Text("Resolving compatible loader...", color = Color(0xFF64748B), fontSize = 11.sp)
+                                                            Text("Resolving compatible loader...", color = Color(0xFF737373), fontSize = 11.sp)
                                                         }
                                                     } else if (fabricLoaders.isEmpty()) {
                                                         Text("No compatible Fabric loader for $selectedMcVersion", color = Color(0xFFEF5350), fontSize = 11.sp, fontWeight = FontWeight.Bold)
@@ -554,13 +554,13 @@ fun CreateInstanceDialog(
                                                     modifier = Modifier
                                                         .fillMaxWidth()
                                                         .clip(RoundedCornerShape(8.dp))
-                                                        .background(Color(0xFF141720))
-                                                        .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                                                        .background(Color(0xFF161616))
+                                                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                                                         .padding(horizontal = 12.dp, vertical = 8.dp),
                                                     horizontalArrangement = Arrangement.SpaceBetween,
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
-                                                    Text("OptiFine Edition", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                                                    Text("OptiFine Edition", color = Color(0xFFA3A3A3), fontSize = 11.sp, fontWeight = FontWeight.Medium)
                                                     if (!isSupported) {
                                                         Text("Not supported for $selectedMcVersion", color = Color(0xFFEF5350), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                                     } else {
@@ -621,14 +621,14 @@ fun CreateInstanceDialog(
                                                     .fillMaxWidth()
                                                     .height(130.dp)
                                                     .clip(RoundedCornerShape(8.dp))
-                                                    .background(Color(0xFF141720))
-                                                    .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                                                    .background(Color(0xFF161616))
+                                                    .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                                             ) {
                                                 if (isManifestLoading) {
                                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                             CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = Color.White)
-                                                            Text("Loading official version manifest...", color = Color(0xFF64748B), fontSize = 11.sp)
+                                                            Text("Loading official version manifest...", color = Color(0xFF737373), fontSize = 11.sp)
                                                         }
                                                     }
                                                 } else if (manifestError != null && filteredVersions.isEmpty()) {
@@ -647,7 +647,7 @@ fun CreateInstanceDialog(
                                                     }
                                                 } else if (filteredVersions.isEmpty()) {
                                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                                        Text("No versions match '$versionSearchQuery'", color = Color(0xFF64748B), fontSize = 11.sp)
+                                                        Text("No versions match '$versionSearchQuery'", color = Color(0xFF737373), fontSize = 11.sp)
                                                     }
                                                 } else {
                                                     LazyColumn(modifier = Modifier.fillMaxSize().padding(4.dp)) {
@@ -658,7 +658,7 @@ fun CreateInstanceDialog(
                                                                 modifier = Modifier
                                                                     .fillMaxWidth()
                                                                     .clip(RoundedCornerShape(6.dp))
-                                                                    .background(if (isSelected) Color(0xFF1A1E29) else Color.Transparent)
+                                                                    .background(if (isSelected) Color(0xFF222222) else Color.Transparent)
                                                                     .border(1.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
                                                                     .clickable { selectedMcVersion = ver.id }
                                                                     .padding(horizontal = 10.dp, vertical = 5.dp),
@@ -668,7 +668,7 @@ fun CreateInstanceDialog(
                                                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                                                     Text(
                                                                         text = ver.id,
-                                                                        color = if (isSelected) Color.White else Color(0xFFCBD5E1),
+                                                                        color = if (isSelected) Color.White else Color(0xFFD4D4D4),
                                                                         fontSize = 12.sp,
                                                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                                                     )
@@ -685,8 +685,8 @@ fun CreateInstanceDialog(
                                                                 }
 
                                                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                                                    Text("Java $reqJava", color = Color(0xFF64748B), fontSize = 10.sp)
-                                                                    Text(ver.releaseTime.take(10), color = Color(0xFF475569), fontSize = 10.sp)
+                                                                    Text("Java $reqJava", color = Color(0xFF737373), fontSize = 10.sp)
+                                                                    Text(ver.releaseTime.take(10), color = Color(0xFF525252), fontSize = 10.sp)
                                                                     if (isSelected) {
                                                                         Icon(Icons.Default.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(12.dp))
                                                                     }
@@ -709,7 +709,7 @@ fun CreateInstanceDialog(
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Column {
-                                                    Text("Java Environment", color = Color(0xFF64748B), fontSize = 10.sp)
+                                                    Text("Java Environment", color = Color(0xFF737373), fontSize = 10.sp)
                                                     Text("Recommended: Java $requiredJavaMajor (${JavaCompatibility.getJavaRequirementDescription(requiredJavaMajor)})", color = Color.White, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                                                 }
                                                 Box(
@@ -733,24 +733,24 @@ fun CreateInstanceDialog(
                                                     Box(
                                                         modifier = Modifier
                                                             .clip(RoundedCornerShape(4.dp))
-                                                            .background(if (isAuto) Color(0xFF1A1E29) else Color(0xFF141720))
-                                                            .border(1.dp, if (isAuto) Color.White else Color(0xFF222735), RoundedCornerShape(4.dp))
+                                                            .background(if (isAuto) Color(0xFF222222) else Color(0xFF161616))
+                                                            .border(1.dp, if (isAuto) Color.White else Color(0xFF292929), RoundedCornerShape(4.dp))
                                                             .clickable { selectedJavaPath = null }
                                                             .padding(horizontal = 8.dp, vertical = 4.dp)
                                                     ) {
-                                                        Text("Auto Runtime", color = if (isAuto) Color.White else Color(0xFF94A3B8), fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                                                        Text("Auto Runtime", color = if (isAuto) Color.White else Color(0xFFA3A3A3), fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                                                     }
                                                     detectedJavaRuntimes.take(2).forEach { jvm ->
                                                         val isJvmSel = selectedJavaPath == jvm.path.toString()
                                                         Box(
                                                             modifier = Modifier
                                                                 .clip(RoundedCornerShape(4.dp))
-                                                                .background(if (isJvmSel) Color(0xFF1A1E29) else Color(0xFF141720))
-                                                                .border(1.dp, if (isJvmSel) Color.White else Color(0xFF222735), RoundedCornerShape(4.dp))
+                                                                .background(if (isJvmSel) Color(0xFF222222) else Color(0xFF161616))
+                                                                .border(1.dp, if (isJvmSel) Color.White else Color(0xFF292929), RoundedCornerShape(4.dp))
                                                                 .clickable { selectedJavaPath = jvm.path.toString() }
                                                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                                                         ) {
-                                                            Text("Java ${jvm.majorVersion}", color = if (isJvmSel) Color.White else Color(0xFF94A3B8), fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                                                            Text("Java ${jvm.majorVersion}", color = if (isJvmSel) Color.White else Color(0xFFA3A3A3), fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                                                         }
                                                     }
                                                 }
@@ -763,7 +763,7 @@ fun CreateInstanceDialog(
                                                     horizontalArrangement = Arrangement.SpaceBetween,
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
-                                                    Text("Maximum Memory Allocation", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                                                    Text("Maximum Memory Allocation", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                                                     Text("${(maxRamMb / 1024).toInt()} GB (${maxRamMb.toInt()} MB)", color = Color.White, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                                                 }
                                                 Slider(
@@ -774,7 +774,7 @@ fun CreateInstanceDialog(
                                                     colors = SliderDefaults.colors(
                                                         thumbColor = Color.White,
                                                         activeTrackColor = Color.White,
-                                                        inactiveTrackColor = Color(0xFF222735)
+                                                        inactiveTrackColor = Color(0xFF292929)
                                                     ),
                                                     modifier = Modifier.fillMaxWidth()
                                                 )
@@ -794,13 +794,13 @@ fun CreateInstanceDialog(
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                                    Icon(Icons.Default.Tune, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(15.dp))
+                                                    Icon(Icons.Default.Tune, contentDescription = null, tint = Color(0xFFA3A3A3), modifier = Modifier.size(15.dp))
                                                     Text("Resolution & JVM Flags", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                                 }
                                                 Icon(
                                                     imageVector = if (isAdvancedExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                                                     contentDescription = null,
-                                                    tint = Color(0xFF94A3B8),
+                                                    tint = Color(0xFFA3A3A3),
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                             }
@@ -1019,14 +1019,14 @@ private fun StudioProgressView(
             } else {
                 CircularProgressIndicator(modifier = Modifier.size(44.dp), strokeWidth = 3.dp, color = Color.White)
                 Text("Creating $instanceName...", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Black, letterSpacing = 0.4.sp)
-                Text("Minecraft $minecraftVersion • ${loaderType.name}", color = Color(0xFF64748B), fontSize = 12.sp)
+                Text("Minecraft $minecraftVersion • ${loaderType.name}", color = Color(0xFF737373), fontSize = 12.sp)
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF141720))
-                        .border(1.dp, Color(0xFF222735), RoundedCornerShape(8.dp))
+                        .background(Color(0xFF161616))
+                        .border(1.dp, Color(0xFF292929), RoundedCornerShape(8.dp))
                         .padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -1036,7 +1036,7 @@ private fun StudioProgressView(
                     StudioProgressStepRow("4. Finalizing local registration", isDone = currentStep > 4, isActive = currentStep == 4)
                 }
 
-                Text(progressText, color = Color(0xFF94A3B8), fontSize = 11.sp)
+                Text(progressText, color = Color(0xFFA3A3A3), fontSize = 11.sp)
             }
         }
     }
@@ -1051,7 +1051,7 @@ private fun StudioProgressStepRow(label: String, isDone: Boolean, isActive: Bool
     ) {
         Text(
             text = label,
-            color = if (isDone || isActive) Color.White else Color(0xFF64748B),
+            color = if (isDone || isActive) Color.White else Color(0xFF737373),
             fontSize = 11.5.sp,
             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal
         )
@@ -1087,7 +1087,7 @@ private fun StudioSuccessView(
             Text("INSTANCE CREATED SUCCESSFULLY", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Black, letterSpacing = 0.6.sp)
             Text(
                 text = "${instance.name} is ready with Minecraft ${instance.minecraftVersion} (${instance.loaderType.name})",
-                color = Color(0xFF64748B),
+                color = Color(0xFF737373),
                 fontSize = 12.sp
             )
 
@@ -1133,14 +1133,14 @@ private fun StudioCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF101318))
-            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(10.dp))
+            .background(Color(0xFF101010))
+            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(10.dp))
             .padding(14.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = title,
-                color = Color(0xFF64748B),
+                color = Color(0xFF737373),
                 fontSize = 10.5.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.6.sp
@@ -1159,8 +1159,8 @@ private fun StudioLoaderCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val bg by animateColorAsState(if (isSelected) Color(0xFF1A1E29) else Color(0xFF141720))
-    val borderCol by animateColorAsState(if (isSelected) Color.White else Color(0xFF222735))
+    val bg by animateColorAsState(if (isSelected) Color(0xFF222222) else Color(0xFF161616))
+    val borderCol by animateColorAsState(if (isSelected) Color.White else Color(0xFF292929))
 
     Box(
         modifier = modifier
@@ -1179,7 +1179,7 @@ private fun StudioLoaderCard(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = if (isSelected) Color.White else Color(0xFF64748B),
+                    tint = if (isSelected) Color.White else Color(0xFF737373),
                     modifier = Modifier.size(15.dp)
                 )
                 if (isSelected) {
@@ -1193,13 +1193,13 @@ private fun StudioLoaderCard(
             }
             Text(
                 text = title,
-                color = if (isSelected) Color.White else Color(0xFFCBD5E1),
+                color = if (isSelected) Color.White else Color(0xFFD4D4D4),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold
             )
             Text(
                 text = description,
-                color = if (isSelected) Color(0xFFE2E8F0) else Color(0xFF64748B),
+                color = if (isSelected) Color(0xFFE5E5E5) else Color(0xFF737373),
                 fontSize = 9.5.sp,
                 maxLines = 1
             )
@@ -1214,7 +1214,7 @@ private fun StudioMetaRow(label: String, value: String) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = label, color = Color(0xFF64748B), fontSize = 10.5.sp)
-        Text(text = value, color = Color(0xFFE2E8F0), fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = label, color = Color(0xFF737373), fontSize = 10.5.sp)
+        Text(text = value, color = Color(0xFFE5E5E5), fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
     }
 }

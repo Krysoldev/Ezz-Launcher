@@ -69,7 +69,7 @@ fun WorldBackupRestoreDialog(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("${backups.size} backup archive(s)", color = Color(0xFF94A3B8), fontSize = 12.sp)
+                    Text("${backups.size} backup archive(s)", color = Color(0xFFA3A3A3), fontSize = 12.sp)
                     EzzButton(
                         text = "Create Backup Now",
                         onClick = { viewModel.backupWorld(world.folderName) },
@@ -85,11 +85,11 @@ fun WorldBackupRestoreDialog(
                             .fillMaxWidth()
                             .height(140.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF141720))
-                            .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp)),
+                            .background(Color(0xFF161616))
+                            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("No previous backups found for this world", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                        Text("No previous backups found for this world", color = Color(0xFFA3A3A3), fontSize = 13.sp)
                     }
                 } else {
                     LazyColumn(
@@ -102,8 +102,8 @@ fun WorldBackupRestoreDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(Color(0xFF141720))
-                                    .border(1.dp, Color(0xFF1A1D26), RoundedCornerShape(8.dp))
+                                    .background(Color(0xFF161616))
+                                    .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
                                     .padding(12.dp)
                             ) {
                                 Row(
@@ -113,7 +113,7 @@ fun WorldBackupRestoreDialog(
                                 ) {
                                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                         Text(text = dateStr, color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
-                                        Text(text = "${bkp.sizeBytes / 1024 / 1024} MB • ${bkp.fileName}", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                                        Text(text = "${bkp.sizeBytes / 1024 / 1024} MB • ${bkp.fileName}", color = Color(0xFFA3A3A3), fontSize = 11.sp)
                                     }
 
                                     EzzButton(
@@ -138,7 +138,7 @@ fun WorldBackupRestoreDialog(
                 size = EzzButtonSize.SMALL
             )
         },
-        containerColor = Color(0xFF101318),
+        containerColor = Color(0xFF101010),
         shape = RoundedCornerShape(12.dp)
     )
 }
